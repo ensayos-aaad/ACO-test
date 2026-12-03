@@ -1,0 +1,132 @@
+{
+ "config": "configs/default.yaml",
+ "capturas": {
+  "en_vivo_a_cuadro0.png": {
+   "tamano_px": [
+    572,
+    678
+   ],
+   "texto_estado_al_pedir": "cuadro 0 de 0 calculados (en vivo) · en pausa · 8 cuadros/s",
+   "texto_estado_al_terminar": "cuadro 0 de 0 calculados (en vivo) · en pausa · 8 cuadros/s",
+   "cuadro": 0,
+   "ultimo_calculado": 0,
+   "boton_reproducir": "▶",
+   "terminado": false,
+   "nota": "recién abierta, en pausa"
+  },
+  "en_vivo_b_reproduciendo.png": {
+   "tamano_px": [
+    572,
+    678
+   ],
+   "texto_estado_al_pedir": "cuadro 389 de 389 calculados (en vivo) · reproduciendo · 8 cuadros/s",
+   "texto_estado_al_terminar": "cuadro 389 de 389 calculados (en vivo) · reproduciendo · 8 cuadros/s",
+   "cuadro": 389,
+   "ultimo_calculado": 389,
+   "boton_reproducir": "⏸",
+   "terminado": false,
+   "nota": "reproduciendo, cuadro >= 380"
+  },
+  "en_vivo_d_atras.png": {
+   "tamano_px": [
+    572,
+    678
+   ],
+   "texto_estado_al_pedir": "cuadro 384 de 389 calculados (en vivo) · en pausa · 8 cuadros/s",
+   "texto_estado_al_terminar": "cuadro 384 de 389 calculados (en vivo) · en pausa · 8 cuadros/s",
+   "cuadro": 384,
+   "ultimo_calculado": 389,
+   "boton_reproducir": "▶",
+   "terminado": false,
+   "nota": "tras pausar y pulsar ◀ 5 veces"
+  },
+  "en_vivo_c_final.png": {
+   "tamano_px": [
+    572,
+    678
+   ],
+   "texto_estado_al_pedir": "cuadro 760 de 760 · en pausa · 8 cuadros/s",
+   "texto_estado_al_terminar": "cuadro 760 de 760 · en pausa · 8 cuadros/s",
+   "cuadro": 760,
+   "ultimo_calculado": 760,
+   "boton_reproducir": "▶",
+   "terminado": true,
+   "nota": "tras ⏭"
+  }
+ },
+ "terminal_abrir": {
+  "args": [
+   "visor",
+   "--config",
+   "configs/default.yaml",
+   "--en-vivo"
+  ],
+  "stdout": "Abriendo el visor en vivo (el ensayo se calcula mientras se mira)...\n",
+  "stderr": "",
+  "codigo": "sigue abierta a los 6 s (se mató)"
+ },
+ "terminal_hilos": {
+  "args": [
+   "visor",
+   "--config",
+   "configs/default.yaml",
+   "--en-vivo",
+   "--motor",
+   "hilos"
+  ],
+  "stdout": "",
+  "stderr": "Error: --en-vivo usa el motor determinista; no se puede con --motor hilos\n",
+  "codigo": 2
+ },
+ "terminal_hilos_sincronos": {
+  "args": [
+   "visor",
+   "--config",
+   "configs/default.yaml",
+   "--en-vivo",
+   "--motor",
+   "hilos_sincronos"
+  ],
+  "stdout": "",
+  "stderr": "Error: --en-vivo usa el motor determinista; no se puede con --motor hilos_sincronos\n",
+  "codigo": 2
+ },
+ "semilla": 2026,
+ "n_agentes": 6,
+ "titulo": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · en vivo",
+ "geometria": "572x648+0+0",
+ "pantalla": [
+  1366,
+  768
+ ],
+ "segundos_hasta_mitad": 51.5,
+ "segundos_fin": 0.95,
+ "resultado": {
+  "motivo": "verificada",
+  "ticks_total": 760,
+  "verificada": true,
+  "largo_verificado": 20,
+  "largo_optimo": 8,
+  "ruta_verificada_len": 21,
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 73,
+   "rutas_enviadas": 5,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 5,
+   "rutas_heredadas": 5,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "modo_madre": "pista_de_baile"
+ }
+}

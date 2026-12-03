@@ -15,7 +15,8 @@ copia en software del sistema que algún día correrá en microcontroladores ESP
 
 El **visor de repetición** es una ventana para mirar un ensayo de ese gemelo. Primero corre el ensayo entero, en
 segundos. Después te deja recorrerlo **cuadro a cuadro**: hacia adelante, hacia atrás, saltando a cualquier momento o
-reproduciéndolo como una película. No muestra el ensayo mientras ocurre: eso será otro visor, todavía no hecho.
+reproduciéndolo como una película. Si quieres ver el ensayo mientras se calcula, sin esperar a que termine, el mismo
+visor tiene un **modo en vivo**, que se abre con `--en-vivo` (sección 8).
 
 Un **tick** es un paso del reloj del gemelo: el turno en que las agentes deciden y actúan. El **cuadro** *t* muestra el
 mundo al empezar el tick *t*. El cuadro 0 es el inicio y el último es el estado final.
@@ -146,12 +147,15 @@ no cambia.
 
 Debajo está el **deslizador**: arrástralo para ir a cualquier cuadro. Moverlo pone la reproducción en pausa.
 
-La última línea es el **estado**: `cuadro i de N · en pausa` (o `reproduciendo`) `· V cuadros/s`.
+La última línea es el **estado**: `cuadro i de N · en pausa` (o `reproduciendo`) `· V cuadros/s`. En el modo en vivo,
+mientras el ensayo no termina, dice `cuadro i de N calculados (en vivo)` (sección 8.2).
 
 Detalles que conviene saber, leídos en el código:
 
-- Si reproduces estando en el último cuadro, empieza otra vez desde el 0.
-- Al llegar al último cuadro, por cualquier camino, la reproducción se detiene.
+- Si reproduces estando en el último cuadro, empieza otra vez desde el 0 (en vivo, solo cuando el ensayo ya terminó;
+  antes, sigue calculando: sección 8.2).
+- Al llegar al último cuadro, por cualquier camino, la reproducción se detiene (en vivo, solo al último cuadro del
+  ensayo, no al último calculado).
 - Los botones y el deslizador no se quedan con el teclado: después de usarlos, las teclas siguen funcionando. Después de
   elegir una velocidad en el selector, el teclado vuelve a la ventana.
 - Entre cuadro y cuadro hay 1000, 500, 250 o 125 milisegundos, según la velocidad. En la máquina de desarrollo, la
@@ -175,12 +179,12 @@ Detalles que conviene saber, leídos en el código:
 | Rótulo sobre el mapa | `tick T · asentadas K`: el tick y cuántas agentes ya se quedaron en la meta |
 | Rótulo del último cuadro | `tick T`, cómo terminó y las rutas: "camino verificado · ruta L / óptima O"; si no verificó, solo "· óptima O" |
 | Línea de estado, debajo de los controles | El cuadro, si reproduce o está en pausa, y la velocidad |
-| Título de la ventana | El archivo de configuración, la semilla y el modo de la madre |
+| Título de la ventana | El archivo de configuración, la semilla y el modo de la madre; en vivo, además, `· en vivo` |
 
 Algunas cosas que se prestan a confusión:
 
-- **La escala del verde es fija para todo el ensayo.** El verde más intenso corresponde a la feromona más alta que hubo
-  en cualquier momento de ese ensayo. Por eso, en el ensayo por defecto, el mapa del final se ve más claro que el de la
+- **La escala del verde es fija para todo el ensayo.** En la repetición, el verde más intenso corresponde a la feromona
+  más alta que hubo en cualquier momento de ese ensayo (en vivo es otra, sección 8.2). Por eso, en el ensayo por defecto, el mapa del final se ve más claro que el de la
   mitad. La configuración tiene evaporación (`rho` = 0,01), que es una explicación probable; no se midió por separado.
 - **La caja de la madre no cambia de un cuadro a otro.** Dice en qué modo está la madre, no lo que la madre sabe.
 - **Sin madre no hay caja.** Si el modo es `ausente`, la caja no se dibuja y el mapa queda más grande.
@@ -197,7 +201,8 @@ completo del mismo tamaño. Para este manual no se probó a mano maximizarla ni 
 
 **Tarda en abrir.** Es normal que pasen varios segundos sin nada en pantalla: primero se corre el ensayo. El mensaje
 "Ensayo listo…" avisa de que la ventana viene. En la máquina de prueba, entre 3,6 y 5,6 segundos en total (medido el
-2026-12-03; antes de F-037, entre 6 y 14,4).
+2026-12-03; antes de F-037, entre 6 y 14,4). En el modo en vivo no aparece "Ensayo listo…" y la ventana tarda menos
+(sección 8.1).
 
 **El teclado no responde.** Las teclas van a la ventana que tiene el foco. Prueba haciendo clic sobre el dibujo (es lo
 habitual en Windows; no se midió para este manual). Si dejaste abierta la lista del selector de velocidad, elige un valor
@@ -208,7 +213,8 @@ programa; nadie las ha pulsado todavía en una prueba registrada con un teclado 
 **Faltan los acentos o sale un error de codificación.** Repite el comando con `-X utf8`, como está arriba.
 
 **Aparece una línea que empieza por `Error:`.** Por el código, así avisa el gemelo de una configuración que no existe o
-que no es válida. Revisa la ruta que diste en `--config`.
+que no es válida. Revisa la ruta que diste en `--config`. En el modo en vivo también aparece si se pide `--motor hilos`
+o `hilos_sincronos` (sección 8.1).
 
 **El resultado cambia de una vez a otra.** El gemelo tiene varios *motores*, maneras de ejecutar a las agentes. El de
 por defecto da siempre lo mismo con la misma semilla, y también `--motor hilos_sincronos` (medido con las semillas 2026 y
@@ -227,7 +233,8 @@ verificadora fallida en la otra. Son solo dos: bastan para ver que cambia, no pa
 ## 7. Sesión de práctica
 
 Cada ejercicio trae el comando, una pregunta y la respuesta medida, escondida hasta que la abras. Todos se corren desde
-`gemelo/`, con el motor por defecto: el resultado es el mismo cada vez.
+`gemelo/`, con el motor por defecto: el resultado es el mismo cada vez. El ejercicio 8, del modo en vivo, está en la
+sección 8.5.
 
 ### Ejercicio 1. Otra semilla
 
@@ -402,10 +409,258 @@ columnas `ticks_asentadas`, `largo_verificado` y `largo_optimo`), con los que pu
   `rescate` o `difusion` (la clave está en la sección `madre:`). ¿Cambia la caja de la madre? ¿Cambia el resultado? Para
   este manual solo se capturó el modo pista de baile.
 
+## 8. Modo en vivo
+
+Hay dos maneras de mirar un hormiguero. Una es ver la grabación de un día entero: puedes adelantarla, volver atrás o
+saltar al final, porque todo ya pasó. La otra es acercarse al vidrio de un hormiguero de cristal mientras las hormigas
+caminan: lo que ves está ocurriendo ahora, y nadie puede mostrarte lo que todavía no hicieron.
+
+Las secciones anteriores describen la grabación: el visor corre el ensayo entero y después te lo deja recorrer. El
+**modo en vivo** es el vidrio: el gemelo calcula el ensayo tick a tick mientras lo miras, sin esperar a que termine. La
+ventana, los botones y el dibujo son los mismos; cambia de dónde salen los cuadros. Este modo pasó la revisión de QA, el
+control de calidad externo del proyecto: veredicto PASA en las rondas 006 y 007.
+
+### 8.1 Abrirlo
+
+Desde la carpeta `gemelo/`, la misma orden de la sección 2 con `--en-vivo` al final:
+
+```
+python -X utf8 -m aco_gemelo visor --config configs/default.yaml --en-vivo
+```
+
+La terminal escribe:
+
+```
+Abriendo el visor en vivo (el ensayo se calcula mientras se mira)...
+```
+
+Aquí **no aparece** "Ensayo listo…": el ensayo todavía no se ha corrido; se irá calculando en la ventana.
+
+¿Cuánto tarda? En la máquina de prueba, con esta configuración, el mensaje apareció a 0,5 segundos de dar la orden en las
+3 repeticiones, y la ventana quedó dibujada a 3,2, 3,3 y 3,2 segundos. La misma configuración en repetición, medida el
+mismo día con el mismo método, tardó entre 4,6 y 5,1 segundos. Esas cifras se midieron antes del cambio del tick por
+delante (sección 8.2); el revisor midió de nuevo con el código actual, a las 15:15 -0500 del 2026-12-03: la ventana en
+vivo, a 2,9 · 2,9 · 3,1 s, y en repetición, a 4,3 · 4,3 · 4,2 s. En vivo no hace falta correr el ensayo entero antes de
+abrir; cuánto de la diferencia se debe a eso no se midió por separado, y el estado de la máquina no se controló.
+
+**Solo funciona con el motor por defecto**, el determinista (si no escribes `--motor`, es el que se usa). Con los otros
+dos, la orden no abre la ventana y escribe un error:
+
+```
+Error: --en-vivo usa el motor determinista; no se puede con --motor hilos
+```
+
+o, con `--motor hilos_sincronos`:
+
+```
+Error: --en-vivo usa el motor determinista; no se puede con --motor hilos_sincronos
+```
+
+En los dos casos el programa termina con el **código 2**: el número con que un programa le avisa al sistema que acabó
+con un error (un script que lo llame puede leerlo).
+
+Para terminar, cierra la ventana, como en la repetición. Cerrarla detiene el temporizador que va pidiendo los ticks
+(lo comprueban las pruebas del gemelo).
+
+### 8.2 Qué cambia frente a la repetición
+
+**El título avisa.** Termina en `· en vivo`:
+`Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · en vivo`.
+
+**La línea de estado cuenta lo calculado, no el total.** Dice `cuadro i de N calculados (en vivo)`. Aquí *N* no es el
+último cuadro del ensayo, como en la repetición: es el último que el visor puede mostrarte hasta ahora (por dentro, el
+gemelo ya tiene calculado uno más, que mostrará en el paso siguiente). El total no se conoce hasta que el ensayo termina.
+Por eso, recién abierta, la ventana dice `cuadro 0 de 0 calculados (en vivo)`, y el deslizador aparece en el extremo
+derecho: su recorrido va de 0 a 0.
+
+**Reproduciendo desde el borde, el cuadro que ves es el último disponible.** La línea dice, por ejemplo, `cuadro 389 de 389
+calculados`. Cada paso de la reproducción muestra el cuadro que el gemelo ya tenía listo y le pide el tick siguiente, como
+quien mira por el vidrio.
+
+**Volver atrás no calcula nada.** El segundo botón (tecla **←**), el primero (tecla **Inicio**) y el deslizador te
+llevan a cuadros que ya están calculados, sin pedir ninguno nuevo. Entonces *i* queda por debajo de *N*:
+`cuadro 384 de 389 calculados`. Si avanzas otra vez con **→**, recorres primero lo ya calculado; solo al llegar al borde
+cada pulsación calcula un tick más. Y si vuelves a reproducir, la reproducción pasa por lo ya calculado y sigue
+calculando: no se detiene en el borde mientras el ensayo no haya terminado.
+
+**El último botón calcula todo lo que falta.** El quinto botón (tecla **Fin**) no salta a un final que ya existe: le
+pide al gemelo que calcule, de una vez, todos los ticks que faltan hasta que el ensayo termine. Mientras lo hace, la
+ventana no responde (sección 8.4).
+
+**Al terminar, la línea de estado pierde "(en vivo)".** En el ensayo por defecto queda
+`cuadro 760 de 760 · en pausa · 8 cuadros/s`, igual que en la repetición. El **título**, en cambio, conserva
+`· en vivo` hasta que cierres la ventana.
+
+**Los colores pueden no coincidir con la repetición, aunque los datos sí.** En la repetición, el verde más intenso
+corresponde a la feromona más alta de todo el ensayo (sección 5). En vivo ese máximo no se conoce hasta el final, así que
+la escala es fija: `tau_max`, el tope de feromona que puede tener una celda (1,0 en `configs/default.yaml`). En el ensayo
+por defecto la feromona más alta fue de unas 0,64 (medido por el revisor), así que en vivo ninguna celda llega al verde
+más intenso. Los datos de cada cuadro son los mismos que en la repetición, pero el mismo cuadro se ve con un verde más
+claro.
+
+**El ensayo es el mismo.** Calcular de a un tick no cambia el resultado. Un script del repositorio lo comprueba en 84
+ensayos (tres configuraciones, semillas 0, 1, 2 y 7 y siete variantes; entre ellos salen los cuatro modos de la madre y
+tres maneras de terminar): el resultado calculado tick a tick fue igual, campo por campo, al del ensayo corrido entero, y
+los cuadros en vivo iguales a los de la repetición. QA lo repitió en la ronda 007 (84 de 84). Antes del cambio del tick
+por delante, el revisor comparó por su cuenta el resultado (no los cuadros) en 108 casos, también iguales. El ensayo por
+defecto en vivo terminó como en
+la repetición: `verificada`, 760 ticks, ruta 20 frente a una óptima de 8, y la madre envió 73 mensajes `RECLUTA`.
+
+### 8.3 Las capturas
+
+Las cuatro son pantallazos reales del ensayo por defecto (semilla 2026, madre en pista de baile), tomados en una sola
+corrida, en este orden: recién abierta; reproduciendo; tras pausar y volver atrás; tras pulsar el último botón.
+
+**Recién abierta (cuadro 0).**
+
+![Ventana en vivo recién abierta: título terminado en «en vivo», las seis agentes apiladas en I con la etiqueta 6, mapa en blanco, rótulo «tick 0 · asentadas 0», deslizador en el extremo derecho y línea de estado «cuadro 0 de 0 calculados (en vivo) · en pausa · 8 cuadros/s»](imagenes/visor/en_vivo_a_cuadro0.png)
+
+Qué mirar: el título termina en `· en vivo`; la línea de abajo dice `cuadro 0 de 0 calculados (en vivo)`; el deslizador
+está pegado a la derecha, porque de 0 a 0 no hay recorrido. El dibujo es el mismo del paso 1 de la sección 3.
+
+**Reproduciendo (cuadro 389).**
+
+![Ventana en vivo reproduciendo: agentes repartidas por el mapa, feromona verde clara casi en todas las celdas, rótulo «tick 389 · asentadas 0», tercer botón con el dibujo de pausa y línea de estado «cuadro 389 de 389 calculados (en vivo) · reproduciendo · 8 cuadros/s»](imagenes/visor/en_vivo_b_reproduciendo.png)
+
+Qué mirar: `cuadro 389 de 389`, los dos números iguales: reproduciendo desde el borde, el cuadro que ves es el último
+disponible. El tercer botón muestra el dibujo de pausa. La captura se pidió en el cuadro 380, pero mientras el script
+traía la ventana al frente para fotografiarla (espera al menos medio segundo) la reproducción siguió corriendo, y salió
+el 389.
+
+**Tras pausar y volver cinco cuadros (cuadro 384).**
+
+![Ventana en vivo en pausa tras retroceder: agentes en otras posiciones, rótulo «tick 384 · asentadas 0», deslizador un poco a la izquierda del extremo y línea de estado «cuadro 384 de 389 calculados (en vivo) · en pausa · 8 cuadros/s»](imagenes/visor/en_vivo_d_atras.png)
+
+Qué mirar: `cuadro 384 de 389`. El 389 no cambió: volver atrás no calculó nada nuevo. El deslizador quedó un poco a la
+izquierda del extremo. Las agentes están en otras posiciones que en la captura anterior; es lo esperado, porque es otro
+cuadro.
+
+**Tras pulsar el último botón (cuadro 760).**
+
+![Ventana en vivo al terminar: ruta verde punteada con rodeos de I a F, la V ámbar y el 6 junto a F, rótulo «tick 760 · camino verificado · ruta 20 / óptima 8», fondo verde muy claro y línea de estado «cuadro 760 de 760 · en pausa · 8 cuadros/s»; el título conserva «en vivo»](imagenes/visor/en_vivo_c_final.png)
+
+Qué mirar: la línea de estado ya no dice "calculados (en vivo)", pero el título sí conserva `· en vivo`. El rótulo es el
+del paso 5 de la sección 3: `tick 760 · camino verificado · ruta 20 / óptima 8`. Compárala con esa captura: el fondo verde
+de esta se ve todavía más claro que en esa captura, que ya era clara (sección 5), por la escala fija de la sección 8.2.
+En esta corrida, pasar del cuadro 389 al 760 (371 cuadros nuevos) tomó 0,95 segundos contando el dibujo del final, con
+la ventana quieta mientras tanto; es una sola medición.
+
+### 8.4 Problemas conocidos
+
+**Con un ensayo largo, el último botón congela la ventana.** El quinto botón (o **Fin**) calcula todo lo que falta sin
+devolverle el control a la ventana: mientras calcula, no responde a nada. Con el ensayo por defecto se nota poco (los
+0,95 segundos de arriba). Con un ensayo largo, sí. QA lo midió con una variante de la configuración por defecto
+(semilla 0, cada agente con 500 viajes y un límite de 6000 ticks, que el ensayo alcanzó en los tres casos) y, según QA,
+sin otros procesos pesados corriendo a la vez. Con la versión actual del visor, la ventana quedó bloqueada:
+
+| Modo de la madre | Ventana bloqueada |
+|---|---|
+| `ausente` | 13,600 s |
+| `pista_de_baile` | 14,757 s |
+| `rescate` | 15,635 s |
+
+En los tres casos, al terminar, la ventana quedó en pausa y sin el temporizador activo. Antes de la corrección de la
+ronda 006 (la que hizo que el visor calcule un tick por delante de lo que muestra), las cifras con 6000 ticks habían sido de 12,2 a 13,2 segundos (QA) y de
+10,9 segundos (el revisor, una corrida en modo `ausente`). Las de la ronda 007 salieron más altas. Con una medición por
+modo y sin controlar el estado de la máquina, no se sabe si la diferencia es real: el revisor, alternando el código de
+antes y el de ahora sin ventana (modo `ausente`, dos corridas de cada uno), midió 10,3 y 10,7 s antes y 11,0 y 10,5 s
+ahora, sin una diferencia sistemática. Lo práctico: si el ensayo es largo y pulsas **Fin**, espera; la ventana no se
+colgó.
+
+**El tiempo de apertura.** De 3,2 a 3,3 segundos hasta ver la ventana, en 3 repeticiones en una sola máquina, antes del
+cambio del tick por delante; con el código actual, el revisor midió 2,9 · 2,9 · 3,1 s (sección 8.1). En otra máquina
+puede ser distinto.
+
+**La velocidad a 8 cuadros por segundo puede quedarse corta.** En la medición de la opción B, a 1, 2 y 4 cuadros/s la
+velocidad real en vivo fue de 0,96 a 1,00, de 1,90 a 2,02 y de 3,61 a 3,96. A 8 fue más irregular: de 4,79 a 7,74 en
+unas corridas y de 7,06 a 7,64 en otras; no se midió por qué. Mediciones posteriores dieron 7,70–7,73 (revisor) y 7,75
+y 7,69 (QA, ronda 006). Esas cifras son de antes del cambio del tick por delante y
+no se volvieron a medir.
+
+**Lo que nadie ha probado en vivo:**
+
+- El momento en que el ensayo termina solo mientras se reproduce: no se capturó (en la corrida de las capturas se llegó
+  al final con el último botón). Las pruebas del gemelo comprueban que al terminar no se calcula ningún tick de más.
+- Qué pasa si un tick falla a mitad del ensayo: ni Desarrollo ni QA lo probaron.
+- Otra pantalla, otra escala u otro sistema operativo: como el resto de este manual, solo Windows 10 a 1366 × 768.
+
+### 8.5 Ejercicio 8. ¿Termina igual en vivo?
+
+```
+python -X utf8 -m aco_gemelo visor --config configs/default.yaml --en-vivo
+```
+
+Pulsa la **barra espaciadora** y deja reproducir unos segundos. Páusala y pulsa **←** cinco veces. Luego pulsa **Fin**.
+
+**Pregunta:** después de las cinco **←**, ¿por qué los dos números de la línea de estado son distintos? Después de
+**Fin**, ¿termina el ensayo igual que en el recorrido guiado de la sección 3? ¿Qué desaparece de la línea de estado y qué
+se queda en el título?
+
+<details><summary>Ver la respuesta</summary>
+
+Tras las cinco **←**, el primer número es el cuadro que ves y el segundo el último que el visor puede mostrarte hasta
+ahora; volver atrás no calcula nada, así que el segundo no cambia. En la corrida medida decía `cuadro 384 de 389 calculados (en vivo) · en pausa ·
+8 cuadros/s`. Tus números dependerán de cuándo pausaste.
+
+Tras **Fin**, la ventana se queda quieta un momento (0,95 segundos en la corrida medida, contando el dibujo del final) y
+llega al cuadro 760:
+`tick 760 · camino verificado · ruta 20 / óptima 8`, el mismo final de la repetición. La línea de estado pasa a
+`cuadro 760 de 760 · en pausa · 8 cuadros/s`, sin "calculados (en vivo)"; el título sigue terminando en `· en vivo`. El
+verde se verá más claro que en la captura del paso 5 (sección 8.2).
+
+Un matiz honesto: en la pantalla esto se comprobó una sola vez, pulsando **Fin** desde el cuadro 384. Que el final no
+dependa de cuándo pulses **Fin** lo sostienen las comparaciones de la sección 8.2, que piden los ticks de a uno y
+comparan con el ensayo corrido entero.
+
+</details>
+
+### 8.6 Afirmación → fuente (sección 8)
+
+| Afirmación | Fuente |
+|---|---|
+| Orden `--en-vivo`, mensaje exacto de la terminal, sin "Ensayo listo" | `gemelo/docs/informes/evidencia_manual_en_vivo.md` §3; `imagenes/visor/medidas_en_vivo.json` (`terminal_abrir`) |
+| Errores exactos con `--motor hilos` y `hilos_sincronos`, código 2 | `evidencia_manual_en_vivo.md` §3; `medidas_en_vivo.json` (`terminal_hilos`, `terminal_hilos_sincronos`); `PLAN-MEJORAS.md` F2, B-5 |
+| Sin `--motor`, la orden en vivo abre la ventana | `medidas_en_vivo.json` (`terminal_abrir`: sin `--motor`, la ventana seguía abierta a los 6 s) |
+| Apertura: mensaje a 0,5 s, ventana a 3,2 · 3,3 · 3,2 s; repetición A 4,6–5,1 s; máquina no controlada; medidas a las 11:43, antes del tick por delante | `gemelo/docs/informes/evidencia_manual_visor.md` §4 (actualización de la sesión 7, filas "A default" y "A en vivo"); `gemelo/docs/informes/revision_manual_en_vivo.md` (evidencia, "Apertura") |
+| Apertura medida de nuevo con el código actual (15:15 -0500): en vivo 2,9 · 2,9 · 3,1 s; repetición A 4,3 · 4,3 · 4,2 s | `revision_manual_en_vivo.md` (evidencia, "Apertura, medida de nuevo"; H9.4) |
+| QA dio PASA al modo en vivo en las rondas 006 y 007 | `.handoff/rondas/006-reporte_qa.md` y `007-reporte_qa.md` (veredicto global); `PLAN-MEJORAS.md` F2 |
+| La repetición corre el ensayo entero antes de abrir; en vivo no | `gemelo/docs/informes/evidencia_en_vivo.md`, B-4 ("Primer cuadro") |
+| Cerrar la ventana detiene el temporizador | `PLAN-MEJORAS.md` F2, B-4; `evidencia_en_vivo.md`, B-4 (lo cubren las pruebas) |
+| Título con `· en vivo`, también al final | `medidas_en_vivo.json` (`titulo`); `evidencia_manual_en_vivo.md` §2 |
+| Textos de la línea de estado de las cuatro capturas | `medidas_en_vivo.json` (`capturas[*].texto_estado_al_pedir`) |
+| *N* es el último que el visor puede mostrar; por dentro hay uno más calculado; "0 de 0" al abrir; deslizador de 0 a 0 | `evidencia_manual_en_vivo.md` §2 y §4; `revision_manual_en_vivo.md` H1 (con `26 de 31`, `sim.tick` = 32) |
+| Reproduciendo desde el borde, i = N; el gemelo va un tick por delante | `medidas_en_vivo.json` (389 de 389); `fuentes.py`, docstring de `EnsayoEnVivo` |
+| Las frases de §4, §5 y §6 que no valían en vivo (reiniciar desde 0, detenerse en el último, estado, título, escala, apertura, `Error:`) | `revision_manual_en_vivo.md` H2 (`reproductor.py`, `alternar` e `ir_a` con `completo=False`) |
+| La reproducción y → en el borde piden ticks al gemelo | `gemelo/aco_gemelo/visor/ventana.py` (docstring del módulo); `.handoff/rondas/007-reporte_qa.md`, punto 5 |
+| ←, Inicio y el deslizador no calculan de más; → recorre primero lo calculado | `.handoff/rondas/007-reporte_qa.md`, punto 5; `evidencia_en_vivo.md`, B-4; `PLAN-MEJORAS.md` F2, B-4 |
+| Al reproducir de nuevo no se detiene en el borde si el ensayo no terminó | `evidencia_en_vivo.md`, mutante m3 y su prueba `test_el_reproductor_en_vivo_no_se_detiene_en_el_ultimo_calculado` |
+| El último botón (tecla Fin) calcula todo lo que falta y bloquea la ventana | `evidencia_en_vivo.md`, B-4 y "Límite conocido"; `ventana.py` (`<End>` → `fin`) |
+| Al terminar desaparece "calculados (en vivo)" | `medidas_en_vivo.json` (`en_vivo_c_final.png`); `evidencia_manual_en_vivo.md` §2 |
+| Escala fija `tau_max` en vivo, máximo del ensayo en la repetición; datos iguales, píxeles quizá no | `PLAN-MEJORAS.md` F2, B-5; `evidencia_en_vivo.md`, B-5 |
+| `tau_max` = 1,0, tope de feromona por celda; feromona más alta del ensayo por defecto ≈ 0,64; en vivo el verde es más claro | `revision_manual_en_vivo.md` H5 (`mundo.py:185`, `configs/default.yaml:17`; media de verde − rojo 12,3 frente a 9,0) |
+| El final en vivo, todavía más claro que el del paso 5, que ya era claro | `revision_manual_en_vivo.md` H5 ("Relacionado"); `evidencia_manual_en_vivo.md` §4 |
+| 84 ensayos iguales (3 configuraciones × semillas 0, 1, 2 y 7 × 7 variantes; salen 4 modos y 3 motivos) | `evidencia_en_vivo.md`, B-1; `revision_manual_en_vivo.md` H3 |
+| 108 casos del revisor: solo el resultado, antes del tick por delante | `evidencia_en_vivo.md`, B-1; `revision_manual_en_vivo.md` H3 |
+| QA repitió la comparación: 84 de 84 | `.handoff/rondas/007-reporte_qa.md`, resumen y punto 4 |
+| Final en vivo: verificada, 760 ticks, ruta 20 / óptima 8, 73 `RECLUTA` | `medidas_en_vivo.json` (`resultado`); `evidencia_manual_en_vivo.md` §2 |
+| Orden de la corrida de capturas; captura (b) en el 389 porque la reproducción siguió mientras el script traía la ventana (espera de al menos 0,5 s) | `evidencia_manual_en_vivo.md` §1 y §2; `revision_manual_en_vivo.md` H6.1 (`capturar_en_vivo.py`, `al_frente`) |
+| 384 de 389 tras cinco ←; deslizador a la izquierda del extremo | `medidas_en_vivo.json` (`en_vivo_d_atras.png`); `evidencia_manual_en_vivo.md` §2 |
+| ⏭ del cuadro 389 al 760 (371 cuadros nuevos) en 0,95 s contando el dibujo del final (una medición) | `medidas_en_vivo.json` (`segundos_fin`); `evidencia_manual_en_vivo.md` §2; `revision_manual_en_vivo.md` H6.2 |
+| ⏭ con 6000 ticks: 13,600 / 14,757 / 15,635 s, según QA sin otros procesos pesados, cierre en pausa | `.handoff/rondas/007-reporte_qa.md` (resumen y punto 7, tabla de la medición); `revision_manual_en_vivo.md` H8 |
+| Comparación del revisor sin ventana (`ausente`, 2 corridas): 10,3 y 10,7 s antes, 11,0 y 10,5 s ahora, sin diferencia sistemática | `revision_manual_en_vivo.md` H4 |
+| Configuración de esa medición (semilla 0, 500 viajes, límite 6000, motivo `limite`) | `.handoff/rondas/007-reporte_qa.md` (sección "Medición solicitada") |
+| Antes del cambio: 12,2–13,2 s (QA) y 10,9 s (revisor, `ausente`) | `evidencia_en_vivo.md`, B-4; `.handoff/rondas/007-reporte_qa.md` (columna "Referencia ronda 006") |
+| Velocidad real en vivo a 1/2/4/8 cuadros/s, anterior al tick por delante | `evidencia_en_vivo.md`, B-4 (tabla y "Después de la ronda 006 de QA") |
+| A 8 cuadros/s, mediciones posteriores: 7,70–7,73 (revisor), 7,75 y 7,69 (QA, ronda 006) | `evidencia_en_vivo.md`, B-4 ("Medición del revisor"); `.handoff/rondas/006-reporte_qa.md` (default y aleatorio); `revision_manual_en_vivo.md` H7 |
+| Fin del ensayo sin ticks de más (pruebas); no capturado en pantalla | `evidencia_manual_en_vivo.md` §4; `evidencia_en_vivo.md` (pruebas `test_h2_*`) |
+| Un tick que falla a mitad del ensayo: no probado | `.handoff/rondas/007-reporte_qa.md` ("Lo que no se pudo comprobar") |
+
 ## Lo que aprendimos
 
-- El visor corre un ensayo completo y lo muestra cuadro a cuadro: el cuadro *t* es el mundo al empezar el tick *t*, y la
-  ruta de la verificadora solo se dibuja en el último.
+- En repetición, el visor corre un ensayo completo y lo muestra cuadro a cuadro: el cuadro *t* es el mundo al empezar el
+  tick *t*, y la ruta de la verificadora solo se dibuja en el último. En vivo, lo calcula mientras lo miras y llega al
+  mismo final; cambian la línea de estado, el título, quizá el tono del verde y lo que hacen el último botón y la
+  reproducción al llegar al borde.
 - Con el motor por defecto, la misma orden da siempre el mismo ensayo, así que las respuestas de los ejercicios se pueden
   comprobar. Con `--motor hilos` y madre, no.
 - Un par de ensayos se puede mirar con atención, pero no sirve para concluir si la madre ayuda o estorba.
@@ -416,7 +671,9 @@ columnas `ticks_asentadas`, `largo_verificado` y `largo_optimo`), con los que pu
   Windows 10 a 1366 × 768.
 - Cómo responde con un teclado y un ratón reales en manos de una persona: los atajos se leyeron en el código y se
   probaron con eventos generados por programa.
-- Qué muestran los modos `rescate` y `difusion` en el visor: no se capturaron.
+- Qué muestran los modos `rescate` y `difusion` en el visor (no se capturaron) y qué hace la ventana en vivo si un tick
+  falla a mitad del ensayo (nadie lo probó). Tampoco si el bloqueo del último botón con 6000 ticks cambió de verdad entre
+  la ronda 006 y la 007 (las cifras de QA subieron; una comparación corta del revisor sin ventana no mostró diferencia).
 
 ## Fuentes
 
@@ -435,3 +692,10 @@ columnas `ticks_asentadas`, `largo_verificado` y `largo_optimo`), con los que pu
 - Lista abierta del selector y teclas: `gemelo/docs/informes/revision_qa004.md` (H4).
 - Puente doble y C3: `gemelo/configs/puente_doble.yaml`, `oraculo/RESULTADOS.md` (C3).
 - Madre y significación: `FAILURES.md` (F-018, F-022).
+- Modo en vivo (sección 8): `gemelo/docs/informes/evidencia_manual_en_vivo.md`,
+  `gemelo/docs/divulgacion/imagenes/visor/medidas_en_vivo.json` y las capturas `en_vivo_*.png`;
+  `gemelo/docs/informes/evidencia_manual_visor.md` §4 (apertura, sesión 7); `gemelo/docs/informes/evidencia_en_vivo.md`
+  (B-1 a B-5, velocidad, bloqueo de ⏭); `.handoff/rondas/007-reporte_qa.md` (bloqueo con 6000 ticks, puntos 4, 5 y 7);
+  `PLAN-MEJORAS.md` (F2, criterios B-1 a B-5); `.handoff/rondas/006-reporte_qa.md` (veredicto y velocidad);
+  `gemelo/docs/informes/revision_manual_en_vivo.md` (mediciones y redacción del revisor: apertura con el código actual,
+  `tau_max`, comparación del bloqueo, H1 a H9). Detalle frase por frase en la tabla de la sección 8.6.

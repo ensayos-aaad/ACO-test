@@ -82,7 +82,7 @@ entregable y el revisor puede verificarla siguiéndola desde cero. Al hacer el 1
 Orden elegido por el operador: **A → B → pygame → artefacto 16 (NetLogo)**.
 
 - [x] **F1 (A)** Visor de repetición: Tkinter + matplotlib incrustado. `visual/` sin el modo "Agg" global; `cuadros()` en un módulo sin dependencias gráficas. Ronda 004 de QA (NO PASA, F-034) y su corrección, ronda 005.
-- [ ] **F2 (B)** Visor en vivo: el motor expone "avanzar un tick" y el visor lo pide con su temporizador. Ronda 006.
+- [x] **F2 (B)** Visor en vivo: el motor expone "avanzar un tick" y el visor lo pide con su temporizador. Criterios B-1 a B-5 PASA (revisor, `revision_B.md`). Ronda 006 de QA: PASA con H1 y H2 leves (F-039), corregidos (fuente un tick por delante); ronda 007 de QA: **PASA**, 0 hallazgos nuevos.
 
   **Criterios de B, declarados antes de implementar (2026-12-03 06:59 -0500):**
   - **B-1 Mismo ensayo.** `Simulacion.avanzar()` llamado tick a tick hasta que termina da un `Resultado` **igual campo a
@@ -98,5 +98,5 @@ Orden elegido por el operador: **A → B → pygame → artefacto 16 (NetLogo)**
   - **B-5 Límites declarados.** En vivo solo con el motor determinista (con otro, error claro). La escala de color de la
     feromona en vivo es fija, `tau_max` del mundo, porque el máximo del ensayo no se conoce hasta el final: los **datos**
     son iguales a los de la repetición (B-2), los **píxeles** pueden no serlo.
-- [ ] **F3** Visor en pygame sobre los mismos datos (antes, comprobar que se instala sin mover el entorno). Ronda 007.
+- [ ] **F3** Visor en pygame sobre los mismos datos (antes, comprobar que se instala sin mover el entorno). Ronda 008 (la 007 fue la corrección de la 006).
 

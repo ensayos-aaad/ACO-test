@@ -212,6 +212,15 @@ las dos IA en dos vueltas y lo aprobó el operador (ADR-004 en `DECISIONS.md`; r
 - **Las dos revisiones siguen complementándose:** en la ronda 004 el revisor interno encontró antes de entregar los
   controles fuera de la pantalla y una velocidad prometida que no se cumplía (F-033); QA encontró después lo que esa
   corrección dejó sin cubrir (F-034).
+- **Visor en vivo (rondas 006 y 007, sesión 7):**
+  - Antes de entregar, el revisor dio PASA a los criterios B-1 a B-5. Además encontró una afirmación de Claude sobre un
+    mecanismo que no se había medido (F-037), y eso pasó aunque estaba en uso la tabla "afirmación → fuente", la acción
+    Kaizen de esa sesión.
+  - QA dio PASA con dos hallazgos leves de comportamiento (H1 y H2) que ni Claude ni el revisor habían visto.
+  - El revisor los reprodujo y propuso la corrección. Al revisarla, encontró que la prueba de H1 en la ventana no
+    detectaba el defecto (H-A).
+  - QA verificó la corrección en la ronda 007: PASA, sin hallazgos nuevos.
+  - Otra vez, cada verificación encontró algo que la otra no había visto.
 
 ## 7. Ajustes propuestos al protocolo
 
