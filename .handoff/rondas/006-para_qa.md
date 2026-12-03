@@ -1,8 +1,8 @@
 # Ronda 006 — entrega de Desarrollo a QA
 
 - **Fecha y hora:** 2026-12-03 11:45 -0500
-- **Commit base:** `cc92c26`. Los cambios de esta ronda están **sin commit**, en el árbol de trabajo (salvo que el operador
-  apruebe un commit antes de pasarte el turno; en ese caso, el commit lo indica `.handoff/ESTADO.md`).
+- **Commit base:** `cc92c26`. **Los cambios de esta ronda están en el commit `7ae56b1`** (aprobado por el operador antes de
+  pasarte el turno); esta línea se agregó en un commit posterior que solo toca registros.
 - **Quién entrega:** Claude (orquestadora)
 - **Revisión interna previa:** criterios B-1 a B-5 **PASA**; la evidencia escrita, **NO PASA** por redacción (H1–H7),
   corregida con la redacción del revisor (`gemelo/docs/informes/revision_B.md`). Las correcciones no tuvieron otra pasada

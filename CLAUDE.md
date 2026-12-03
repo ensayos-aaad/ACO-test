@@ -58,7 +58,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 
 ## Para retomar (estado al 2026-12-03 11:46 -0500)
 
-**SESIÓN 7 EN CURSO, SIN COMMIT (leer primero).** Todo lo de la sesión 7 está en el árbol de trabajo sobre `cc92c26`:
+**SESIÓN 7 (leer primero).** Lo de la sesión 7 está en el commit `7ae56b1` (aprobado por el operador), sobre `cc92c26`:
 - **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (107 filas, columna "¿Lo entiendo?" vacía, para el
   operador): el revisor dio NO PASA (`gemelo/docs/informes/revision_mapa.md`), el divulgador lo corrigió con su redacción;
   **sin segunda pasada del revisor**. Hallazgos confirmados a registrar en `FAILURES.md` (aún no se hizo): I10 sin
@@ -72,7 +72,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 - **B lista para QA (estado 2026-12-03 11:46 -0500):** suite completa tras las correcciones en PASA (434 + 7 + 125, `comparar.py
   --completo`, 09:14); manual 07 con los tiempos de apertura medidos de nuevo (`medir_apertura.py`); F-037 y F-038 en
   `FAILURES.md`; entrega **`.handoff/rondas/006-para_qa.md` escrita**; `CHANGELOG.md` (sesión 7) y `ARTEFACTOS.md` al día.
-  **Falta:** (1) que el operador apruebe el commit y pase el turno a QA (ronda 006); (2) retrospectiva Kaizen de la sesión 7
+  **Falta:** (1) que el operador pase el turno a QA en `.handoff/ESTADO.md` (ronda 006; commit ya aprobado y hecho); (2) retrospectiva Kaizen de la sesión 7
   en `KAIZEN.md` al cerrar (dato clave: la tabla "afirmación → fuente" no evitó H1, F-037; además dos horas estimadas que
   la orquestadora corrigió antes de guardar); (3) tras el reporte de QA, el manual del modo en vivo (el 07 aún dice que no
   existe); (4) segunda pasada del revisor al mapa 08 (opcional).
@@ -180,6 +180,9 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-03 11:48 -0500
+- El operador aprueba el commit ("si, procede"): `7ae56b1` (opción B lista para QA, mapa técnico, F-037, F-038) y push. Falta que el operador pase el turno a QA en `.handoff/ESTADO.md` (ronda 006); la entrega cita el commit.
 
 ### 2026-12-03 11:46 -0500
 - Opción B lista para QA: suite completa en PASA tras las correcciones del revisor; tiempos de apertura del manual 07 medidos de nuevo (de 6–15 s a 3,6–5,6 s, sin separar el efecto del cambio del estado de la máquina); F-037 (statsmodels en el primer tick; afirmación de un mecanismo no medido) y F-038 (hallazgos del mapa) en `FAILURES.md`; entrega `.handoff/rondas/006-para_qa.md`; `CHANGELOG.md` y `ARTEFACTOS.md` al día. Sin commit: espera la aprobación del operador.
