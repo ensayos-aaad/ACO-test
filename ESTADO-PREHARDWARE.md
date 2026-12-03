@@ -1,6 +1,6 @@
 # Estado del gemelo de software antes de pasar al hardware
 
-**Fecha:** 2026-11-25 (primera versión: 2026-11-17) · **Preparado por:** Claude Opus 5.5, a pedido del operador ·
+**Fecha:** 2026-12-02 (primera versión: 2026-11-17) · **Preparado por:** Claude Opus 5.5, a pedido del operador ·
 **Repositorio:** `ensayos-aaad/ACO-test`
 
 Este documento resume dónde está la implementación en software (fase 1 del gemelo), qué hallazgos dejó, qué
@@ -9,7 +9,7 @@ El detalle de cada punto está en los archivos enlazados.
 
 ## 1. Resumen ejecutivo
 
-- **El gemelo de software funciona de punta a punta y se reprodujo desde cero en la máquina de desarrollo** (en otra máquina u otro sistema operativo: NO PROBADO): mundo en cuadrícula, 6 agentes, madre con 4 modos, protocolo binario/JSON, tres motores, métricas, visualización, experimentos en lote y un notebook que explica un ensayo. La guía [`gemelo/REPRODUCIR.md`](gemelo/REPRODUCIR.md) la siguieron el revisor y el QA externo, este último desde un clon limpio y con un entorno conda nuevo (ronda 003).
+- **El gemelo de software funciona de punta a punta y se reprodujo desde cero en la máquina de desarrollo** (en otra máquina u otro sistema operativo: NO PROBADO): mundo en cuadrícula, 6 agentes, madre con 4 modos, protocolo binario/JSON, tres motores, métricas, visualización, experimentos en lote, un notebook que explica un ensayo y un visor para ver un ensayo cuadro a cuadro en una ventana (opción A de la decisión K, PASA de QA en la ronda 005). La guía [`gemelo/REPRODUCIR.md`](gemelo/REPRODUCIR.md) la siguieron el revisor y el QA externo, este último desde un clon limpio y con un entorno conda nuevo (ronda 003).
 - **Fidelidad con la referencia** (notebooks del puente doble, PROMPT-ZERO): **C1, C2, C4 y C5 pasan; C3 no pasa**,
   con la causa documentada (pocas decisiones y percepción de solo 16 niveles). C6 lo evalúa el operador.
 - **Hipótesis de `resumen.pdf`** (el rescate reduce la varianza del tiempo de convergencia): **no queda apoyada** con la
@@ -36,9 +36,9 @@ Avance = criterios de aceptación en PASA ÷ total (definición de `ARTEFACTOS.m
 | 8 | Motores (determinista, de hilos y de hilos sincronizados) | Hecho | 100 % | El de hilos imita la asincronía de los micros; el sincronizado da lo mismo que el determinista |
 | 9 | Configuración YAML + línea de comandos | Hecho | 100 % | Semillas validadas (F-029, F-030) |
 | 10 | Métricas (convergencia, calidad, conocimiento, bytes) | Hecho | 100 % | El conteo de bytes estima el tráfico real |
-| 11 | Visualización (PNG, GIF, MP4) | Hecho | 100 % | |
+| 11 | Visualización (PNG, GIF, MP4) | Hecho | 100 % | Desde el 2026-12-02, también el visor de repetición (`python -m aco_gemelo visor`, §2.7 de la guía). No es un criterio del artefacto: es la opción A de la decisión K |
 | 12 | Oráculo del puente doble + comparación C1–C5 | Hecho | 100 % | |
-| 13 | Pruebas automáticas | Hecho | 100 % | 350 del gemelo + 7 del oráculo en PASA, más 98 del QA externo |
+| 13 | Pruebas automáticas | Hecho | 100 % | 366 del gemelo + 7 del oráculo en PASA, más 125 del QA externo |
 | 14 | Experimentos en lote | Hecho | 100 % | Planes `modos` y `rescate` (480 ensayos) |
 | 15 | Notebook de análisis | Hecho | 100 % | Un ensayo explicado, el mapa de la madre, el tamaño de los mensajes y el tráfico |
 | 16 | Demostración con NetLogo + puente Python | Por hacer | 0 % | **Es el paso intermedio hacia el hardware** (fase 2) |
@@ -76,6 +76,9 @@ Avance = criterios de aceptación en PASA ÷ total (definición de `ARTEFACTOS.m
 - [x] **F-029** Una semilla inválida en el archivo rompía `run --semilla` y los planes (regresión, la atrapó el QA externo) → corregido.
 - [x] **F-030** Una semilla negativa repetía en silencio el **mundo** de la positiva → se rechaza.
 - [x] **F-031** El comparador de la guía no veía cambios de color en el PNG → corregido antes de entregarla a QA.
+- [x] **F-033** El visor dejaba los controles fuera de una pantalla de 1366 × 768 y prometía una velocidad que no daba → corregido antes de entregarlo a QA (revisión interna).
+- [x] **F-034** Al achicar la ventana, el repintado del visor omitía la caja de la madre y la leyenda, y la guía afirmaba "idéntico a cualquier tamaño" sin haberlo medido por debajo del umbral (la atrapó QA, ronda 004) → corregido; ronda 005 PASA.
+- [ ] **F-032** Pregunta de diseño sin decidir: en el hardware, ¿la percepción es local (sensores del mismo chip) o viaja desde el mundo virtual (PC o RPi) por algún enlace? Afecta a B2. La decide el operador.
 - [ ] **F-015 / F-017** Con ramas desiguales, el gemelo converge a la rama **larga** en ~1 de cada 3 ensayos (oráculo: 5 %). **Causa sin comprobar.**
 - [ ] **F-019** La hipótesis de `resumen.pdf` no queda apoyada; la mejora del rescate en el mundo aleatorio (27/30 frente a 18/30, p corregido 0,092) no resiste la corrección por comparaciones múltiples.
 - [ ] **F-010 / F-018** La verificadora todavía falla en 3 a 12 de cada 30 ensayos, según el modo y el mundo (rastros cruzados y callejones).
@@ -94,7 +97,7 @@ Avance = criterios de aceptación en PASA ÷ total (definición de `ARTEFACTOS.m
 
 - [x] **F-004, F-006, F-007** Fallas de proceso de Claude (apertura de sesión, horas estimadas, archivo no inventariado) → corregidas.
 - [x] **ADR-004** Desde el 2026-11-25, un segundo modelo (Gemini) hace de QA externo por rondas en `.handoff/`; en la ronda 001 atrapó una regresión que la revisión interna no vio (F-029).
-- [ ] **F-028 / F-030** Los textos explicativos de Claude tienden a afirmar más de lo que el dato sostiene; hasta ahora lo ha atrapado el revisor (F-028, F-030, F-031), no las pruebas, y QA no objetó la frase de F-030. Es un patrón vigente.
+- [ ] **F-028 / F-030** Los textos explicativos de Claude tienden a afirmar más de lo que el dato sostiene; lo ha atrapado sobre todo el revisor (F-028, F-030 a F-033, F-035), no las pruebas; QA no objetó la frase de F-030, pero en la ronda 004 atrapó una de la guía (F-034). Es un patrón vigente.
 - [ ] Las decisiones de las rondas 1–3 (A–G, I1–I15, J1–J8) se aprobaron "con bendición", con carga cognitiva alta (`ASSUMPTIONS.md`): **están pendientes de revisión**.
 
 ## 4. Aspectos que bloquean el paso al hardware
@@ -106,7 +109,7 @@ Avance = criterios de aceptación en PASA ÷ total (definición de `ARTEFACTOS.m
 | B3 | **Lenguaje del agente sin decidir: MicroPython o C++** | El prompt del simulador dice MicroPython; la referencia (ejemplos 3–6) usa C++ con PlatformIO, ya probado. Faltan `esptool` y `mpremote` si es MicroPython. Ligado a B2: si el formato es binario, el agente debe codificar y decodificar los mensajes con los mismos bits que la tabla única del gemelo (artefacto 3), que hoy solo existe en Python | Operador |
 | B4 | **Inventario de hardware sin verificar** | La RPi no está en `CHECKLIST-ENTORNO.md`; la cantidad de ESP32 (4–6 según `resumen.pdf`) no se ha confirmado | Operador |
 | B5 | **Percepción de 4 bits** | Con muchas decisiones se satura (F-015, F-017). La decisión J8 la dejó para el hardware: 4 bits lineales, 4 bits logarítmicos u 8 bits cambian el tamaño de PERCEPCION (18 → 23 B) | Operador, con datos de F-017 |
-| B6 | **Paso intermedio sin hacer (artefacto 16)** | La demostración con el mundo en NetLogo y los agentes en Python por mensajes es donde se prueba el protocolo **fuera de la memoria**, antes de los micros | Siguiente en el plan, después del bloque E |
+| B6 | **Paso intermedio sin hacer (artefacto 16)** | La demostración con el mundo en NetLogo y los agentes en Python por mensajes es donde se prueba el protocolo **fuera de la memoria**, antes de los micros | Va después del visor en vivo (ronda 006) y del visor en pygame (ronda 007), en el orden que eligió el operador (decisión K: A → B → pygame → NetLogo); se retrasa respecto a la meta de diciembre, con su aceptación |
 
 **No bloquean, pero conviene cerrarlos antes:** `paho-mqtt` no está instalado (fase 2); los mensajes entre agentes
 (`BALIZA`, `ALERTA`, `SIGUEME`) y `STOP` no están implementados (decisión E1: "mundo + balizas"); el tráfico de las
@@ -129,7 +132,12 @@ Anaconda → `import serial` y el par de puertos COM1 ↔ COM2, y faltan Wokwi y
 
 ## 6. Siguiente
 
-1. **Bloque E** de `PLAN-MEJORAS.md`: registros (E1, qué se tomó de Gemini; E2, este documento; E3 y E4).
+1. **Interfaz gráfica** (decisión K, bloque F de `PLAN-MEJORAS.md`): la opción A, el visor de repetición, está hecha; siguen
+   el visor en vivo (B, ronda 006: el motor avanza tick a tick y debe dar exactamente lo mismo que el ensayo entero) y el
+   visor en pygame (ronda 007, si se instala sin mover el entorno).
 2. **Artefacto 16:** demostración con el mundo en NetLogo y los agentes en Python, comunicados por el protocolo (posible ronda de QA).
+   Queda pendiente E1 del bloque E (qué se tomó de Gemini).
 3. Revisar con el operador los bloqueantes B1–B4 y lo aprobado "con bendición".
 4. Idea del operador en `IDEAS.md` (2026-11-25): organizar el proceso experimental y de replicación con MLflow o una herramienta similar.
+5. Ideas del operador en `IDEAS.md` (2026-12-02), a discutir al terminar A, B y pygame: un agente supervisor (o un tablero único de
+   tareas), y medir la deuda técnica y trazar lo que usa la IA (bases conceptuales, librerías, técnicas).

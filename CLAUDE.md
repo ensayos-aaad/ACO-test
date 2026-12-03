@@ -37,7 +37,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `referencia/`     | Copia de solo lectura de `UdeA-IoT/ESP-ACO` @ `3c48648` (ver `PROCEDENCIA.md`) |
 | `CONTEXT.md`      | Inventario de la referencia, parámetros, oráculos, vacíos (I1–I16), NetLogo/hormigas (§5), agentes AIMA (§6), `resumen.pdf` (§7), enfoque del gemelo (§8) |
 | `DECISIONS.md`    | Decisiones en formato ADR (ADR-001 y ADR-002 propuestas; ADR-003 y ADR-004 aprobadas) |
-| `FAILURES.md`     | Registro de fallas y hallazgos (F-001 a F-034); nunca se borra |
+| `FAILURES.md`     | Registro de fallas y hallazgos (F-001 a F-036); nunca se borra |
 | `ASSUMPTIONS.md`  | Suposiciones y sesgos declarados (A-001 a A-004)             |
 | `CHANGELOG.md`    | Cambios por sesión                                           |
 | `CHECKLIST-ENTORNO.md` | Software necesario: instalado `[x]` / falta `[ ]`       |
@@ -45,6 +45,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `DECISIONES-PRUEBA.md` | Preguntas de diseño con todas las opciones: ✅ elegida / ❌ descartada |
 | `ARTEFACTOS.md`   | Los 17 artefactos de software (→ `gemelo/`), su estado, su avance y los requisitos de reproducción |
 | `ESTADO-PREHARDWARE.md` | Estado antes del hardware: avance, checklist de hallazgos, bloqueantes B1–B6 y exploraciones X1–X8 |
+| `KAIZEN.md`       | Retrospectivas de sesión (PROMPT-ZERO §4): 3 puntos + si se sostuvo lo anterior; recurrencia de fallas por tipo |
 | `IDEAS.md`        | Cuaderno de asociación libre del operador (sin filtro; las ideas no se corrigen) |
 | `USO-DEL-PROTOCOLO.md` | Evaluación del método de trabajo con IA en este proyecto (caso 3, junto a Irán–EE. UU. y la elección en Colombia): qué guió, qué evitó, qué salió mal |
 | `PLAN-MEJORAS.md` | Plan de correcciones y mejoras (bloques A–E) tras el análisis de Gemini; A1–A3 y C4 hechos |
@@ -55,40 +56,49 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
 
-## Para retomar (estado al 2026-11-25 20:27 -0500)
+## Para retomar (estado al 2026-12-02 22:12 -0500)
 
 **Dónde quedamos.** Fase 1 del gemelo de software casi completa: 15 de 17 artefactos hechos (1, 3–15 y 17; el 2,
 protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA (92 %)**. Guía de reproducción en
-`gemelo/REPRODUCIR.md`. Bloques A, B + C y D cerrados. **Desde el 2026-11-25 se
-trabaja en pares con QA externo (Gemini en Antigravity, ADR-004, `.handoff/README.md`).**
+`gemelo/REPRODUCIR.md`. Bloques A, B + C y D del plan cerrados. **Desde el 2026-11-25 se trabaja en pares con QA externo
+(Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `77d0628`.
 
-**Relevo con QA, en curso:**
-- Ronda 000 (prueba en seco): PASA, con commit (`ffcf646`).
-- Ronda 001 (semillas negativas rechazadas y reproducibilidad entre procesos): QA dio NO PASA (H1–H4); H1 y H3.2 eran
-  regresión de Claude que el revisor no vio (**F-029**).
-- **Ronda 002 (correcciones): PASA de QA**, sin hallazgos nuevos. Rondas 001 y 002 cerradas con commit (ver historial).
-- **Ronda 003 (artefacto 17, guía de reproducción): PASA de QA**, que la siguió desde un clon limpio y con un entorno
-  conda nuevo. Cerrada con commit.
+**Relevo con QA** (`.handoff/rondas/`), todas cerradas con commit:
+- 000 prueba en seco: PASA · 001 semillas y reproducibilidad: NO PASA (F-029, regresión de Claude que el revisor no vio)
+  · 002 correcciones: PASA · 003 guía de reproducción (artefacto 17): PASA · 004 visor de repetición: NO PASA (F-034)
+  · 005 correcciones del visor: **PASA**.
 - Pruebas: **366 del gemelo + 7 del oráculo** en PASA; las **125 de QA** (`.handoff/pruebas_qa/`) pasan y se quedan ahí
-  como regresión de QA, **sin incorporar** a `gemelo/tests/` (decisión del operador pendiente; la orquestadora lo
-  recomendó así). Los 18 CSV publicados siguen idénticos.
+  como regresión de QA, **sin incorporar** a `gemelo/tests/` (recomendación de la orquestadora). Nada publicado cambió.
 
 **Criterios de PROMPT-ZERO** (`oraculo/RESULTADOS.md`): C1 PASA · C2 PASA · **C3 NO PASA** (causa documentada,
 `oraculo/INVESTIGACION-C3.md`, decisión J8) · C4 PASA · C5 PASA · C6 NO PROBADO (lo evalúa el operador).
 
-**Siguiente paso (decisión K, 2026-12-02):** interfaz gráfica para ver la colonia, en el orden **A → B → pygame →
-artefacto 16 (NetLogo)** (bloque F de `PLAN-MEJORAS.md`): A, visor de repetición con Tkinter + matplotlib (ronda 004 de QA);
-B, visor en vivo (ronda 005); pygame (ronda 006). Queda pendiente E1 del bloque E. El artefacto 16 se retrasa respecto a la
-meta de diciembre (aceptado por el operador).
+**Siguiente paso (decisión K de `DECISIONES-PRUEBA.md`, bloque F de `PLAN-MEJORAS.md`):** interfaz gráfica para ver la
+colonia, en el orden elegido por el operador **A → B → pygame → artefacto 16 (NetLogo)**.
+- **A, visor de repetición: hecho** (`python -m aco_gemelo visor --config ...`; `aco_gemelo/visor/`, `aco_gemelo/cuadros.py`).
+- **B, visor en vivo: próxima sesión, ronda 006.** El motor debe exponer "avanzar un tick" (refactorización 2: hoy
+  `Simulacion.correr()` corre el ensayo entero) y la ventana pedírselo con su temporizador; probar que avanzar tick a tick
+  da exactamente lo mismo que correr el ensayo entero (y los 18 CSV publicados idénticos).
+- **pygame: ronda 007.** Antes, comprobar sin instalar nada que haya una versión para Python 3.12 en Windows compatible con
+  el entorno fijado; si solo se consigue por pip y mueve versiones, consultar al operador.
+- Luego el artefacto 16 (NetLogo), que se retrasa respecto a la meta de diciembre (aceptado por el operador). Queda
+  pendiente E1 del bloque E.
 
-**Opción A (visor de repetición) cerrada:** ronda 004 NO PASA (F-034), ronda 005 **PASA**. Siguiente: **B, visor en vivo
-(ronda 006)**, luego pygame (ronda 007) y NetLogo. **Decisión abierta del operador (F-032):** en el hardware, ¿la percepción es
-local (sensores del chip) o viaja desde el mundo virtual (PC o RPi) por algún enlace? Afecta a B2.
+**Al terminar A, B y pygame, retomar con el operador dos ideas suyas de `IDEAS.md` (2026-12-02):** un agente supervisor
+(o un tablero único de tareas) y medir la deuda técnica y trazar lo que usa la IA (bases conceptuales, librerías, técnicas).
+Mientras tanto, cada entrega a QA trae una sección "Técnicas y librerías usadas".
+
+**Decisión abierta del operador (F-032):** en el hardware, ¿la percepción es local (sensores del chip) o viaja desde el
+mundo virtual (PC o RPi) por algún enlace? Afecta a B2.
 
 **Lecciones vigentes:**
 - F-028: los textos explicativos de Claude tienden a afirmar más de lo que el dato sostiene; toda frase que explique un
   mecanismo debe citar el código o la cifra que la sostiene.
 - F-029: al endurecer una validación, buscar todas las llamadas que reconstruyen el objeto validado.
+- F-035: toda cifra de rendimiento se anota con su método (qué, versión, tamaño, cuántos cuadros); antes de escribir "no se ha
+  medido", buscar en los datos publicados.
+- F-033 y F-034: una interfaz se prueba en la pantalla real (tamaño, controles visibles, velocidad medida) y en el caso
+  límite, no en uno cómodo; Windows no deja una ventana más alta que la pantalla.
 
 **Abierto o pendiente:**
 - Observaciones leves: `test_notebook.py` regenera figuras versionadas en git; las figuras f1–f4 del texto de
@@ -129,7 +139,7 @@ commit; el orquestador verifica lo que entregan.
 - **Pendiente de revisión por el operador** (aprobado "con bendición", `ASSUMPTIONS.md`): rondas de decisiones
   A–G, I1–I15 y J1–J8 de `DECISIONES-PRUEBA.md`; `PROTOCOLO.md` v0.3; ADR-001 y ADR-002 (propuestas).
 
-**Forma de trabajo acordada:** un bloque o artefacto a la vez; al terminar, Claude da la seña y el operador decide
+**Forma de trabajo acordada:** cada sesión cierra con su retrospectiva Kaizen en `KAIZEN.md` (F-036): 3 puntos más si se sostuvo lo anterior (aprobado por el operador). Un bloque o artefacto a la vez; al terminar, Claude da la seña y el operador decide
 si se sigue o se para. Ningún commit sin su aprobación. Respuestas ejecutivas, el detalle en los archivos. Cada
 sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso se anota en los commits.
 
@@ -141,6 +151,21 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-02 23:18 -0500
+- El operador aprueba el cuarto punto de la retrospectiva Kaizen (¿se sostuvo lo anterior?) y el commit y push de la jornada: registros al día, manual del visor (06 y 07, capturas), F-035, F-036, `KAIZEN.md` e historial de turnos de `.handoff/ESTADO.md`.
+
+### 2026-12-02 23:17 -0500
+- A pedido del operador, el revisor revisó `KAIZEN.md` y F-036: **NO PASA** (F-036 se sostiene en lo central; la lectura contradecía la tabla, conteos y exclusiones mal hechos, F-010 en otra sesión, "Sí" sin dato). Corregido con su redacción (`gemelo/docs/informes/revision_kaizen.md`). Queda pendiente que el operador apruebe el cuarto punto de la retrospectiva (¿se sostuvo?). Sin commit. Nota: las horas de las dos entradas anteriores (23:05 y 23:10) se escribieron sin consultar el reloj (las entradas son de entre las 22:59 y las 23:17, medidas con `date`), y esta se había escrito primero como 23:25: otra recaída de F-006, anotada en `KAIZEN.md` (S6).
+
+### 2026-12-02 23:10 -0500
+- A pregunta del operador (¿es demostrable el Kaizen?): **F-036**, la retrospectiva de cierre de PROMPT-ZERO §4 no se hizo en ninguna sesión. Se crea `KAIZEN.md` con las retrospectivas de las sesiones 0 a 5 reconstruidas, la de la sesión 6 al cierre y la recurrencia de fallas por tipo: las afirmaciones de más no bajan y las correcciones que introducen defectos aparecen una vez por sesión desde la 4. Acción para la sesión 7: los textos de Claude con mecanismos o cifras llevan una tabla "afirmación → fuente". El historial de turnos de `.handoff/ESTADO.md` se completó a pedido del operador (sin tocar `TURNO` ni `RONDA`). Sin commit.
+
+### 2026-12-02 23:05 -0500
+- A pedido del operador, registros al día con la jornada (`USO-DEL-PROTOCOLO.md`, `ESTADO-PREHARDWARE.md`, `CHECKLIST-ENTORNO.md`, plantilla de entrega a QA) y **manual de usuario del visor** con capturas reales: el experimentador midió y capturó (31 PNG, recortados para no mostrar el escritorio), el divulgador escribió `06_mirar_la_colonia.md` y `07_manual_del_visor.md`, y el revisor siguió el manual paso a paso: NO PASA en los dos (**F-035**), corregido con su redacción (`gemelo/docs/informes/revision_div06.md`). La cifra "de ≈ 430 a ≈ 70–90 ms" de la entrada de las 17:54 no se reproduce (no se reescribe). Sin commit.
+
+### 2026-12-02 22:12 -0500
+- "Para retomar" reescrita al cierre de la sesión: rondas 000–005, opción A hecha, B (ronda 006) para la próxima sesión con lo que hay que hacer, pygame (ronda 007), las dos ideas del operador a retomar, lecciones F-033 y F-034.
 
 ### 2026-12-02 22:06 -0500
 - **Ronda 005 de QA: PASA** (`.handoff/rondas/005-reporte_qa.md`): H1–H5 cerrados (blitting idéntico en 32 combinaciones, también maximizada y por debajo del umbral; velocidad real conservada), 8 pruebas nuevas de QA (125 en total). La orquestadora lo verificó. **Opción A cerrada** (F1 marcado en el plan). Pruebas de QA en `.handoff/pruebas_qa/` (recomendación de la orquestadora). Registros al día (`ARTEFACTOS.md`, `README.md`, `CHANGELOG.md` sesión 6). Commit y push aprobados por el operador; **B (visor en vivo, ronda 006) queda para la próxima sesión**.

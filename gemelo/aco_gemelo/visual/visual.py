@@ -178,7 +178,8 @@ class DibujoIncremental:
 
     Con ``animado=True`` todo lo que está dentro de los ejes del mundo (y su rótulo) queda marcado como "animado": el
     dibujo normal de la figura lo omite y la ventana lo repinta encima de un fondo guardado (blitting, ver
-    ``artistas``). Así cada cuadro no redibuja la madre ni la leyenda.
+    ``artistas``). Así cada cuadro no vuelve a crear las piezas del dibujo; la ventana repinta además la caja de la
+    madre y la leyenda, que van encima de los ejes (``ventana.py``, F-034).
     """
 
     def __init__(self, ax, mundo: Mundo, fero_max: float, animado: bool = False) -> None:

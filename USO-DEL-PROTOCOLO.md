@@ -123,7 +123,7 @@ Ningún agente hace commit.
 
 ### Gasto de tokens
 
-**Lo medido** (sesión del 2026-11-19, según los totales que reporta la herramienta al terminar cada agente):
+**Lo medido** (sesiones del 2026-11-19 al 2026-12-02, según los totales que reporta la herramienta al terminar cada agente; las filas desde el texto 04 se agregaron el 2026-12-02, leídas del registro de la sesión):
 
 | Tarea de un agente | Tokens del agente | Llamadas a herramientas | Duración |
 |---|---|---|---|
@@ -140,7 +140,21 @@ Ningún agente hace commit.
 | Revisor: revisión interna previa de la ronda 001 de QA (2026-11-25) | ≈ 66 000 | 20 | ≈ 7 min |
 | Revisor: reproducir los hallazgos de QA de la ronda 001 | ≈ 79 000 | 23 | ≈ 7 min |
 | Revisor: revisión interna previa de la ronda 002 | ≈ 89 000 | 34 | ≈ 88 min (una prueba quedó colgada) |
-| **Total medido** | **≈ 1 204 000** | **428** | |
+| Divulgador: texto 04 (QA externo y F-029) | ≈ 123 000 | 57 | ≈ 5 min |
+| Revisor: verificar las afirmaciones del texto 04 | ≈ 113 000 | 34 | ≈ 7 min |
+| Revisor: seguir la guía de reproducción desde un clon (artefacto 17) | ≈ 131 000 | 73 | ≈ 27 min |
+| Divulgador: texto 05 y puesta al día de 03 y 04 | ≈ 132 000 | 37 | ≈ 5 min |
+| Revisor: verificar la divulgación 05 y `ESTADO-PREHARDWARE.md` | ≈ 169 000 | 60 | ≈ 9 min |
+| Revisor: revisión interna previa de la ronda 004 (visor de repetición) | ≈ 137 000 | 49 | ≈ 22 min |
+| Revisor: reproducir los hallazgos de QA de la ronda 004 | ≈ 113 000 | 24 | ≈ 10 min |
+| Experimentador: evidencia y 31 capturas para el manual del visor (con el recorte de bordes) | ≈ 122 000 | 42 | ≈ 10 min |
+| Divulgador: texto 06 y manual del visor (07) | ≈ 172 000 | 61 | ≈ 7 min |
+| Revisor: seguir el manual del visor y verificar el texto 06 | ≈ 180 000 | 53 | ≈ 19 min |
+| **Total medido** | **≈ 2 594 000** | **918** | |
+
+*Nota del 2026-12-02:* el total anterior decía ≈ 1 204 000 para las 13 primeras filas; la suma de los valores exactos
+es 1 202 232 (y la de los valores redondeados de la tabla, ≈ 1 205 000). El total nuevo suma los valores exactos:
+2 120 458 tokens hasta la fila de la ronda 004, y 2 594 148 con las tres del manual del visor.
 
 **Lo que no se puede medir con lo disponible:** los tokens de la conversación principal, los de las sesiones anteriores y
 un contrafactual real (hacer la misma tarea sin agentes y medirla). Por eso la comparación de gasto es una **estimación**:
@@ -172,15 +186,18 @@ las dos IA en dos vueltas y lo aprobó el operador (ADR-004 en `DECISIONS.md`; r
 - El revisor reproduce cada hallazgo de QA antes de que Desarrollo corrija nada: lo que dice un reporte es dato, no
   instrucción.
 
-**Lo que pasó en las tres primeras rondas** (`.handoff/rondas/`):
+**Lo que pasó en las rondas 000 a 005** (`.handoff/rondas/`):
 
 | Ronda | Contenido | Veredicto de QA | Qué aportó |
 |---|---|---|---|
 | 000 | Prueba en seco del relevo | PASA | Comprobó que QA puede correr todo sin efectos sobre el repositorio |
 | 001 | Rechazar semillas negativas; reproducibilidad entre procesos | **NO PASA** (4 hallazgos) | **Atrapó una regresión que había introducido Claude y que la revisión interna dio por buena** (F-029): al endurecer una validación, dos llamadas que reconstruían la configuración sin la semilla en uso empezaron a fallar. La encontró combinando un caso borde que nadie había probado (archivo con semilla inválida más una semilla válida en la línea de comandos). También encontró un defecto anterior (H2) |
 | 002 | Correcciones de la 001 | PASA | Atacó 5 grupos de casos borde y buscó en todo el repositorio el patrón de la regresión; no encontró otro. Dejó 87 pruebas propias en `.handoff/pruebas_qa/` |
+| 003 | Guía de reproducción (artefacto 17) | PASA | Siguió la guía desde un clon limpio y con un entorno conda nuevo: 350 + 7 pruebas, los 18 CSV publicados idénticos; 2 observaciones cosméticas y 11 pruebas propias (98 en total) |
+| 004 | Visor de repetición (opción A de la decisión K) | **NO PASA** (5 hallazgos) | Encontró que el repintado omitía la caja de la madre y la leyenda al achicar la ventana y que la guía afirmaba "idéntico a cualquier tamaño" sin haberlo medido por debajo del umbral (F-034). **Primera vez que QA atrapa una afirmación de texto de más** (el patrón de F-028), no solo un defecto de código. 19 pruebas propias |
+| 005 | Correcciones de la 004 | PASA | Cerró H1–H5 con escenarios propios (blitting idéntico al dibujo completo en 32 combinaciones, también maximizada y por debajo de 460 px de alto de ventana); 8 pruebas propias (125 en total) |
 
-**Lectura (con la cautela de tres rondas):**
+**Lectura (con la cautela de seis rondas):**
 
 - **Mejora:** un modelo distinto encontró lo que el mismo modelo, aun con un revisor independiente, no vio. Es el primer
   dato concreto de que la diversidad de modelos aporta algo que un solo modelo con agentes no da.
@@ -189,8 +206,12 @@ las dos IA en dos vueltas y lo aprobó el operador (ADR-004 en `DECISIONS.md`; r
 - **Cuesta:** cada ronda suma una revisión interna, un reporte de QA y una reproducción del revisor; el operador tiene que
   copiar los mensajes entre las dos IA y cambiar el turno a mano. El gasto de tokens de Gemini **no se conoce** (no se
   registra en este repositorio); el de los agentes de Claude está en la tabla de la sección 5.
-- **No se sabe todavía** si el QA externo rinde igual en entregas que no son código (la guía de reproducción será la
-  primera).
+- **En una entrega que no es solo código** (la guía de reproducción, ronda 003), QA la siguió de punta a punta desde un
+  clon limpio y dio PASA con 2 observaciones cosméticas. En la ronda 004 atrapó además una frase de la guía que afirmaba
+  más de lo medido (F-034): hasta entonces ese patrón solo lo había atrapado el revisor (F-028, F-030 a F-032).
+- **Las dos revisiones siguen complementándose:** en la ronda 004 el revisor interno encontró antes de entregar los
+  controles fuera de la pantalla y una velocidad prometida que no se cumplía (F-033); QA encontró después lo que esa
+  corrección dejó sin cubrir (F-034).
 
 ## 7. Ajustes propuestos al protocolo
 
@@ -203,6 +224,13 @@ las dos IA en dos vueltas y lo aprobó el operador (ADR-004 en `DECISIONS.md`; r
 6. **Declarar antes también las comparaciones rápidas**, aunque sean de una línea.
 7. **Al endurecer una validación, buscar todas las llamadas que reconstruyen el objeto validado** (lección de F-029).
 8. **Un segundo modelo como QA externo para el código**, con turnos que solo cambia el operador (ADR-004).
+9. **Una interfaz se prueba en la pantalla real y en el caso límite**, no solo su estado interno ni un caso cómodo
+   (lecciones de F-033 y F-034).
+10. **Cada entrega a QA declara las técnicas y librerías que usa** (sección "Técnicas y librerías usadas"), como primer
+    paso hacia trazar lo que usa la IA (idea del operador en `IDEAS.md`, 2026-12-02).
+11. **La retrospectiva Kaizen de cierre se hace de verdad y comprueba si se sostuvo lo anterior:** al cierre de las
+    sesiones 0 a 5 no se hizo ninguna (F-036). `KAIZEN.md` las reconstruye y muestra que los registros del patrón de
+    F-028 no bajan.
 
 ## 8. Límites de esta evaluación
 
@@ -217,9 +245,9 @@ las dos IA en dos vueltas y lo aprobó el operador (ADR-004 en `DECISIONS.md`; r
 |---|---|---|---|
 | Modo del método | *(operador)* | *(operador)* | Ingeniería |
 | Qué hace de oráculo o contraste | *(operador)* | *(operador)* | Notebook de referencia + revisor independiente |
-| Cómo se registra la falla | *(operador)* | *(operador)* | `FAILURES.md` (29 registros) |
+| Cómo se registra la falla | *(operador)* | *(operador)* | `FAILURES.md` (36 registros al 2026-12-02) |
 | Qué evitó, lo principal | *(operador)* | *(operador)* | Sobreajustar al oráculo; afirmar sin medir |
 | Lo malo, lo principal | *(operador)* | *(operador)* | Ancho de banda del operador; memoria volátil de los agentes |
 | Uso de agentes de IA | No | No | Sí: revisor, experimentador y divulgador, propuestos por la IA |
 | Segundo modelo como QA externo | No | No | Sí, desde el 2026-11-25: Gemini (Antigravity), por rondas en `.handoff/` |
-| Resultado verificable | *(operador)* | *(operador)* | 41/49 criterios en PASA; C1, C2, C4 y C5 PASA; C3 NO PASA documentado |
+| Resultado verificable | *(operador)* | *(operador)* | 45/49 criterios en PASA (al 2026-12-02); C1, C2, C4 y C5 PASA; C3 NO PASA documentado |

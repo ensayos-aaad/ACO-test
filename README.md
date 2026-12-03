@@ -18,7 +18,7 @@ un notebook que explica un ensayo y analiza los resultados) y el oráculo en [or
 y 7 del oráculo** pasan, más 125 pruebas escritas por el QA externo en [.handoff/pruebas_qa/](.handoff/pruebas_qa/). Frente a
 los notebooks de referencia, los criterios C1, C2, C4 y C5 pasan y C3 no (causa documentada). **Para reproducirlo desde
 cero:** [gemelo/REPRODUCIR.md](gemelo/REPRODUCIR.md). **Para ver un ensayo cuadro a cuadro en una ventana:**
-`python -X utf8 -m aco_gemelo visor --config configs/default.yaml` (desde `gemelo/`; §2.7 de la guía). Falta la demostración con NetLogo. El avance de cada artefacto está en
+`python -X utf8 -m aco_gemelo visor --config configs/default.yaml` (desde `gemelo/`; §2.7 de la guía y el [manual del visor](gemelo/docs/divulgacion/07_manual_del_visor.md), con capturas y ejercicios de práctica). Falta la demostración con NetLogo. El avance de cada artefacto está en
 [ARTEFACTOS.md](ARTEFACTOS.md).
 
 | Fase | Contenido | Meta |
@@ -61,6 +61,7 @@ visto ([F-029](FAILURES.md)).
 | [gemelo/docs/informes/](gemelo/docs/informes/) · [gemelo/docs/divulgacion/](gemelo/docs/divulgacion/) | Informes por experimento y de cada revisión; textos para no especialistas |
 | [CHECKLIST-ENTORNO.md](CHECKLIST-ENTORNO.md) | Software necesario |
 | [DECISIONS.md](DECISIONS.md) · [FAILURES.md](FAILURES.md) · [ASSUMPTIONS.md](ASSUMPTIONS.md) · [CHANGELOG.md](CHANGELOG.md) | Registros del método |
+| [KAIZEN.md](KAIZEN.md) | Retrospectivas de cada sesión y recurrencia de fallas por tipo (mejora continua) |
 | [IDEAS.md](IDEAS.md) | Cuaderno de asociación libre del operador |
 | [referencia/](referencia/) | Copia de solo lectura de [UdeA-IoT/ESP-ACO](https://github.com/UdeA-IoT/ESP-ACO) (ver `PROCEDENCIA.md`) |
 | [bosquejo/](bosquejo/) | Plano de ensayo (a mano y en limpio) |

@@ -1,0 +1,598 @@
+[
+ {
+  "nombre": "default",
+  "config": "configs\\default.yaml",
+  "semilla": 2026,
+  "motivo": "verificada",
+  "ticks_total": 760,
+  "cuadros": 761,
+  "asentadas": true,
+  "ticks_asentadas": 739,
+  "primer_cuadro_con_todas_asentadas": 739,
+  "verificada": true,
+  "largo_verificado": 20,
+  "largo_optimo": 8,
+  "modo_madre": "pista_de_baile",
+  "mundo": "8x8",
+  "inicio": [
+   4,
+   4
+  ],
+  "meta": [
+   0,
+   6
+  ],
+  "n_obstaculos": 7,
+  "n_agentes": 6,
+  "t_ensayo_s": 1.42,
+  "t_ventana_s": 0.92,
+  "capturas": {
+   "default_cuadro0.png": {
+    "cuadro": 0,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 0 de 760 · en pausa · 8 cuadros/s"
+   },
+   "default_mitad.png": {
+    "cuadro": 380,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 380 de 760 · en pausa · 8 cuadros/s"
+   },
+   "default_asentadas.png": {
+    "cuadro": 739,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 739 de 760 · en pausa · 8 cuadros/s"
+   },
+   "default_verificando.png": {
+    "cuadro": 749,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 749 de 760 · en pausa · 8 cuadros/s"
+   },
+   "default_final.png": {
+    "cuadro": 760,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 760 de 760 · en pausa · 8 cuadros/s"
+   },
+   "barra_de_controles.png": {
+    "cuadro": 380,
+    "tamano_px": [
+     572,
+     90
+    ],
+    "texto_estado": "cuadro 380 de 760 · en pausa · 8 cuadros/s"
+   }
+  },
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 73,
+   "rutas_enviadas": 5,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 5,
+   "rutas_heredadas": 5,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "minsize": [
+   380,
+   290
+  ],
+  "geometria_inicial": "572x648+0+0",
+  "pantalla": [
+   1366,
+   768
+  ]
+ },
+ {
+  "nombre": "default_semilla7",
+  "config": "configs\\default.yaml",
+  "semilla": 7,
+  "motivo": "verificada",
+  "ticks_total": 309,
+  "cuadros": 310,
+  "asentadas": true,
+  "ticks_asentadas": 296,
+  "primer_cuadro_con_todas_asentadas": 296,
+  "verificada": true,
+  "largo_verificado": 12,
+  "largo_optimo": 4,
+  "modo_madre": "pista_de_baile",
+  "mundo": "8x8",
+  "inicio": [
+   6,
+   2
+  ],
+  "meta": [
+   2,
+   1
+  ],
+  "n_obstaculos": 7,
+  "n_agentes": 6,
+  "t_ensayo_s": 0.58,
+  "t_ventana_s": 0.71,
+  "capturas": {
+   "default_semilla7_cuadro0.png": {
+    "cuadro": 0,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 0 de 309 · en pausa · 8 cuadros/s"
+   },
+   "default_semilla7_mitad.png": {
+    "cuadro": 154,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 154 de 309 · en pausa · 8 cuadros/s"
+   },
+   "default_semilla7_asentadas.png": {
+    "cuadro": 296,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 296 de 309 · en pausa · 8 cuadros/s"
+   },
+   "default_semilla7_verificando.png": {
+    "cuadro": 302,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 302 de 309 · en pausa · 8 cuadros/s"
+   },
+   "default_semilla7_final.png": {
+    "cuadro": 309,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 309 de 309 · en pausa · 8 cuadros/s"
+   }
+  },
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 30,
+   "rutas_enviadas": 5,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 5,
+   "rutas_heredadas": 5,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "minsize": [
+   380,
+   290
+  ],
+  "geometria_inicial": "572x648+0+0",
+  "pantalla": [
+   1366,
+   768
+  ]
+ },
+ {
+  "nombre": "aleatorio",
+  "config": "configs\\aleatorio.yaml",
+  "semilla": 2026,
+  "motivo": "verificada",
+  "ticks_total": 221,
+  "cuadros": 222,
+  "asentadas": true,
+  "ticks_asentadas": 216,
+  "primer_cuadro_con_todas_asentadas": 216,
+  "verificada": true,
+  "largo_verificado": 4,
+  "largo_optimo": 4,
+  "modo_madre": "pista_de_baile",
+  "mundo": "8x8",
+  "inicio": [
+   5,
+   0
+  ],
+  "meta": [
+   6,
+   3
+  ],
+  "n_obstaculos": 13,
+  "n_agentes": 6,
+  "t_ensayo_s": 0.38,
+  "t_ventana_s": 0.66,
+  "capturas": {
+   "aleatorio_cuadro0.png": {
+    "cuadro": 0,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 0 de 221 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_mitad.png": {
+    "cuadro": 110,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 110 de 221 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_asentadas.png": {
+    "cuadro": 216,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 216 de 221 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_verificando.png": {
+    "cuadro": 218,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 218 de 221 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_final.png": {
+    "cuadro": 221,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 221 de 221 · en pausa · 8 cuadros/s"
+   }
+  },
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 22,
+   "rutas_enviadas": 3,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 3,
+   "rutas_heredadas": 3,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "minsize": [
+   380,
+   290
+  ],
+  "geometria_inicial": "572x648+0+0",
+  "pantalla": [
+   1366,
+   768
+  ]
+ },
+ {
+  "nombre": "aleatorio_semilla3",
+  "config": "configs\\aleatorio.yaml",
+  "semilla": 3,
+  "motivo": "verificadora_fallo",
+  "ticks_total": 440,
+  "cuadros": 441,
+  "asentadas": true,
+  "ticks_asentadas": 431,
+  "primer_cuadro_con_todas_asentadas": 431,
+  "verificada": false,
+  "largo_verificado": null,
+  "largo_optimo": 6,
+  "modo_madre": "pista_de_baile",
+  "mundo": "8x8",
+  "inicio": [
+   6,
+   2
+  ],
+  "meta": [
+   1,
+   1
+  ],
+  "n_obstaculos": 8,
+  "n_agentes": 6,
+  "t_ensayo_s": 0.87,
+  "t_ventana_s": 0.74,
+  "capturas": {
+   "aleatorio_semilla3_cuadro0.png": {
+    "cuadro": 0,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 0 de 440 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_semilla3_mitad.png": {
+    "cuadro": 220,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 220 de 440 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_semilla3_asentadas.png": {
+    "cuadro": 431,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 431 de 440 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_semilla3_verificando.png": {
+    "cuadro": 435,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 435 de 440 · en pausa · 8 cuadros/s"
+   },
+   "aleatorio_semilla3_final.png": {
+    "cuadro": 440,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 440 de 440 · en pausa · 8 cuadros/s"
+   }
+  },
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 43,
+   "rutas_enviadas": 3,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 3,
+   "rutas_heredadas": 3,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "minsize": [
+   380,
+   290
+  ],
+  "geometria_inicial": "572x648+0+0",
+  "pantalla": [
+   1366,
+   768
+  ]
+ },
+ {
+  "nombre": "puente_doble",
+  "config": "configs\\puente_doble.yaml",
+  "semilla": 2026,
+  "motivo": "verificada",
+  "ticks_total": 539,
+  "cuadros": 540,
+  "asentadas": true,
+  "ticks_asentadas": 534,
+  "primer_cuadro_con_todas_asentadas": 534,
+  "verificada": true,
+  "largo_verificado": 4,
+  "largo_optimo": 4,
+  "modo_madre": "ausente",
+  "mundo": "3x5",
+  "inicio": [
+   0,
+   3
+  ],
+  "meta": [
+   2,
+   3
+  ],
+  "n_obstaculos": 3,
+  "n_agentes": 6,
+  "t_ensayo_s": 0.85,
+  "t_ventana_s": 0.59,
+  "capturas": {
+   "puente_doble_cuadro0.png": {
+    "cuadro": 0,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 0 de 539 · en pausa · 8 cuadros/s"
+   },
+   "puente_doble_mitad.png": {
+    "cuadro": 269,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 269 de 539 · en pausa · 8 cuadros/s"
+   },
+   "puente_doble_asentadas.png": {
+    "cuadro": 534,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 534 de 539 · en pausa · 8 cuadros/s"
+   },
+   "puente_doble_verificando.png": {
+    "cuadro": 536,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 536 de 539 · en pausa · 8 cuadros/s"
+   },
+   "puente_doble_final.png": {
+    "cuadro": 539,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 539 de 539 · en pausa · 8 cuadros/s"
+   }
+  },
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 0,
+   "rutas_enviadas": 0,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 0,
+   "rutas_heredadas": 0,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "minsize": [
+   380,
+   290
+  ],
+  "geometria_inicial": "572x648+0+0",
+  "pantalla": [
+   1366,
+   768
+  ]
+ },
+ {
+  "nombre": "default_sin_madre",
+  "config": "docs\\divulgacion\\imagenes\\visor\\default_sin_madre.yaml",
+  "semilla": 2026,
+  "motivo": "verificada",
+  "ticks_total": 619,
+  "cuadros": 620,
+  "asentadas": true,
+  "ticks_asentadas": 603,
+  "primer_cuadro_con_todas_asentadas": 603,
+  "verificada": true,
+  "largo_verificado": 15,
+  "largo_optimo": 8,
+  "modo_madre": "ausente",
+  "mundo": "8x8",
+  "inicio": [
+   4,
+   4
+  ],
+  "meta": [
+   0,
+   6
+  ],
+  "n_obstaculos": 7,
+  "n_agentes": 6,
+  "t_ensayo_s": 1.51,
+  "t_ventana_s": 0.8,
+  "capturas": {
+   "default_sin_madre_cuadro0.png": {
+    "cuadro": 0,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 0 de 619 · en pausa · 8 cuadros/s"
+   },
+   "default_sin_madre_mitad.png": {
+    "cuadro": 309,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 309 de 619 · en pausa · 8 cuadros/s"
+   },
+   "default_sin_madre_asentadas.png": {
+    "cuadro": 603,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 603 de 619 · en pausa · 8 cuadros/s"
+   },
+   "default_sin_madre_verificando.png": {
+    "cuadro": 611,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 611 de 619 · en pausa · 8 cuadros/s"
+   },
+   "default_sin_madre_final.png": {
+    "cuadro": 619,
+    "tamano_px": [
+     572,
+     678
+    ],
+    "texto_estado": "cuadro 619 de 619 · en pausa · 8 cuadros/s"
+   }
+  },
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 0,
+   "rutas_enviadas": 0,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 0,
+   "rutas_heredadas": 0,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "minsize": [
+   380,
+   290
+  ],
+  "geometria_inicial": "572x648+0+0",
+  "pantalla": [
+   1366,
+   768
+  ]
+ }
+]

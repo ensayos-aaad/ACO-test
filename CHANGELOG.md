@@ -4,10 +4,14 @@
 ### Añadido
 - Decisión K (`DECISIONES-PRUEBA.md`) y bloque F del plan: interfaz gráfica para ver la colonia, en el orden A (repetición) → B (en vivo) → pygame → NetLogo.
 - **Opción A, visor de repetición:** `python -m aco_gemelo visor --config ...` (Tkinter + matplotlib, sin dependencias nuevas; blitting); `aco_gemelo/cuadros.py` (datos por tick, sin dependencias gráficas); `visual/` sin el modo "Agg" global y con dibujo por partes. 16 pruebas en `tests/test_visor.py`; §2.7 de la guía.
+- **Manual de usuario del visor** (`gemelo/docs/divulgacion/07_manual_del_visor.md`): cómo abrirlo, ejemplo guiado con capturas reales, controles, cómo leer el dibujo, problemas conocidos y una sesión de práctica con 7 ejercicios y sus respuestas medidas; y el texto `06_mirar_la_colonia.md` sobre la jornada (divulgador). Evidencia y 31 capturas del experimentador (`gemelo/docs/informes/evidencia_manual_visor.md`, `gemelo/docs/divulgacion/imagenes/visor/` con su script `capturar.py`); el revisor siguió el manual paso a paso (`gemelo/docs/informes/revision_div06.md`).
+- Registros al día con la jornada: `USO-DEL-PROTOCOLO.md` (rondas 003–005 de QA, tokens de los agentes), `ESTADO-PREHARDWARE.md`, `CHECKLIST-ENTORNO.md` (Tk/TkAgg comprobados, pygame pendiente) y la plantilla de entrega a QA (sección de técnicas y librerías).
+- `KAIZEN.md`: retrospectivas de sesión (las de 0 a 5 reconstruidas, la de 6 al cierre), recurrencia de fallas por tipo e indicadores (F-036). Historial de turnos de `.handoff/ESTADO.md` completado.
 - Dos ideas del operador en `IDEAS.md`: un agente supervisor, y medir la deuda técnica y trazar lo que usa la IA (las entregas a QA ya traen una sección de técnicas y librerías usadas).
 ### Corregido
 - F-033 (revisión interna): controles fuera de la pantalla en 1366 × 768 y velocidad real menor a la prometida.
 - F-034 (QA, ronda 004): el repintado omitía la caja de la madre y la leyenda al achicar la ventana; saltar al final mientras reproduce; tamaño mínimo; foco del selector.
+- F-035 (revisión de la divulgación 06 y del manual): un paso del recorrido guiado, el estadístico de C3, dos "no se ha medido" que sí estaban medidos y la explicación del *blitting*; la cifra "de ≈ 430 a ≈ 70–90 ms" de Claude no se reproduce (sin método escrito); docstring de `DibujoIncremental`.
 ### Resultados
 - Rondas 004 (NO PASA) y 005 (**PASA**) de QA. 366 pruebas del gemelo + 7 del oráculo + 125 de QA en PASA; nada publicado cambió (comparador de la guía en PASA). Velocidad real del visor: 0,99/1,99/3,96/7,87 cuadros/s para 1/2/4/8 pedidos.
 

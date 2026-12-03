@@ -35,6 +35,12 @@ describe el entorno `base`.
       (Hay además Python 3.8.8 y 2.7.15 instalados.)
 - [x] Entorno conda propio **`aco-gemelo`** creado desde `gemelo/environment.yml` (2026-11-16 20:50 -0500).
       Intérprete: `C:/Users/Usuario/anaconda3/envs/aco-gemelo/python.exe`.
+- [x] Interfaz gráfica del gemelo (decisión K), comprobado el 2026-12-02 en el entorno `aco-gemelo`: Tk 8.6 y
+      matplotlib 3.9.2 con el backend TkAgg (`FigureCanvasTkAgg`), sin instalar nada. Lo usa el visor de repetición
+      (`python -m aco_gemelo visor`).
+- [ ] **pygame no está en `aco-gemelo`** (`import pygame` → `ModuleNotFoundError`, 2026-12-02). Antes de la ronda 007,
+      comprobar sin instalar nada que haya una versión para Python 3.12 en Windows compatible con el entorno fijado; si
+      solo se consigue por pip y mueve versiones, consultar al operador.
 
 ## 2. NetLogo — entorno simulado
 

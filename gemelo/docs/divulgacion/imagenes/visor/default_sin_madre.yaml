@@ -1,0 +1,34 @@
+# Generado por capturar.py: copia de configs/default.yaml con madre.modo = ausente
+semilla: 2026
+mundo:
+  escenario: L
+  distancia_minima: 4
+  tau_max: 1.0
+  unidad_deposito: 1/255
+ensayo:
+  n_agentes: 6
+  limite: 6000
+  rho: 0.01
+  salida_cada: 1
+agente:
+  alpha: 2.0
+  k: 1.0
+  theta: 8.0
+  K: 64
+  deposito: calidad
+  deposito_valor: 1
+  delta_t: 10
+  viajes: 10
+madre:
+  modo: ausente
+  delta_t: 10
+  memoria: 64
+  umbral_rescate: 0.5
+  rutas_por_anuncio: 3
+canal:
+  radio: 1
+  p_perdida: 0.0
+  retardo:
+  - 0
+  - 0
+  formato: binario
