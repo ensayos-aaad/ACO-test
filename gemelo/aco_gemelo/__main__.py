@@ -6,6 +6,7 @@ Desde la carpeta ``gemelo/``::
     python -m aco_gemelo run   --config configs/default.yaml --png final.png --animacion ensayo.gif
     python -m aco_gemelo batch --config configs/default.yaml --semillas 30
     python -m aco_gemelo experimentos --plan experimentos/modos.yaml
+    python -m aco_gemelo visor --config configs/default.yaml        # ventana para ver el ensayo cuadro a cuadro
 """
 
 from __future__ import annotations
@@ -53,6 +54,20 @@ def _run(args: argparse.Namespace) -> int:
         from .visual import animar
 
         print(f"Animación: {animar(mundo, resultado, n_agentes, args.animacion, fps=args.fps)}")
+    return 0
+
+
+def _visor(args: argparse.Namespace) -> int:
+    """Corre un ensayo registrándolo todo y lo abre en el visor de repetición (decisión K)."""
+    from . import visor
+
+    datos = cargar(args.config)
+    semilla = datos.get("semilla", 0) if args.semilla is None else args.semilla
+    mundo, _, resultado = ejecutar(datos, semilla, args.motor, registrar=True)
+    n_agentes = config_ensayo(datos, semilla).n_agentes
+    print(f"Ensayo listo: {resultado.motivo}, {resultado.ticks_total} ticks. Abriendo el visor...")
+    visor.abrir(mundo, resultado, n_agentes,
+                titulo=f"Gemelo ACO · {Path(args.config).name} · semilla {semilla} · madre: {resultado.modo_madre}")
     return 0
 
 
@@ -112,6 +127,11 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--animacion", help="guarda la animación del ensayo (.gif o .mp4)")
     run.add_argument("--fps", type=int, default=8, help="cuadros por segundo de la animación")
     run.set_defaults(func=_run)
+    vis = sub.add_parser("visor", help="corre un ensayo y lo muestra en una ventana, cuadro a cuadro")
+    vis.add_argument("--config", required=True, help="archivo YAML de configuración")
+    vis.add_argument("--semilla", type=int, help="reemplaza la semilla del archivo")
+    vis.add_argument("--motor", choices=("determinista", "hilos", "hilos_sincronos"), default="determinista")
+    vis.set_defaults(func=_visor)
     batch = sub.add_parser("batch", help="corre varios ensayos y guarda un CSV")
     batch.add_argument("--config", required=True, help="archivo YAML de configuración")
     batch.add_argument("--semillas", type=int, default=30, help="cuántas semillas (30 por defecto)")

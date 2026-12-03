@@ -37,7 +37,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `referencia/`     | Copia de solo lectura de `UdeA-IoT/ESP-ACO` @ `3c48648` (ver `PROCEDENCIA.md`) |
 | `CONTEXT.md`      | Inventario de la referencia, parámetros, oráculos, vacíos (I1–I16), NetLogo/hormigas (§5), agentes AIMA (§6), `resumen.pdf` (§7), enfoque del gemelo (§8) |
 | `DECISIONS.md`    | Decisiones en formato ADR (ADR-001 y ADR-002 propuestas; ADR-003 y ADR-004 aprobadas) |
-| `FAILURES.md`     | Registro de fallas y hallazgos (F-001 a F-032); nunca se borra |
+| `FAILURES.md`     | Registro de fallas y hallazgos (F-001 a F-034); nunca se borra |
 | `ASSUMPTIONS.md`  | Suposiciones y sesgos declarados (A-001 a A-004)             |
 | `CHANGELOG.md`    | Cambios por sesión                                           |
 | `CHECKLIST-ENTORNO.md` | Software necesario: instalado `[x]` / falta `[ ]`       |
@@ -52,7 +52,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `.claude/agents/` | Agentes del equipo: `revisor` (solo lee), `experimentador` (experimentos y docs), `divulgador` (textos para no especialistas) |
 | `otras/`          | Trabajo de terceros: `gemini/` (Gemini, en la nube) y su análisis `ANALISIS-gemini-artefacto9.md` |
 | `oraculo/`        | El oráculo: ejecuta las celdas de los notebooks; `TOLERANCIAS.md` (declaradas antes) y `RESULTADOS.md` (C1–C5) |
-| `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, visual, experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `environment.yml` |
+| `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
 
 ## Para retomar (estado al 2026-11-25 20:27 -0500)
@@ -69,19 +69,20 @@ trabaja en pares con QA externo (Gemini en Antigravity, ADR-004, `.handoff/READM
 - **Ronda 002 (correcciones): PASA de QA**, sin hallazgos nuevos. Rondas 001 y 002 cerradas con commit (ver historial).
 - **Ronda 003 (artefacto 17, guía de reproducción): PASA de QA**, que la siguió desde un clon limpio y con un entorno
   conda nuevo. Cerrada con commit.
-- Pruebas: **350 del gemelo + 7 del oráculo** en PASA; las **98 de QA** (`.handoff/pruebas_qa/`) pasan y se quedan ahí
+- Pruebas: **366 del gemelo + 7 del oráculo** en PASA; las **125 de QA** (`.handoff/pruebas_qa/`) pasan y se quedan ahí
   como regresión de QA, **sin incorporar** a `gemelo/tests/` (decisión del operador pendiente; la orquestadora lo
   recomendó así). Los 18 CSV publicados siguen idénticos.
 
 **Criterios de PROMPT-ZERO** (`oraculo/RESULTADOS.md`): C1 PASA · C2 PASA · **C3 NO PASA** (causa documentada,
 `oraculo/INVESTIGACION-C3.md`, decisión J8) · C4 PASA · C5 PASA · C6 NO PROBADO (lo evalúa el operador).
 
-**Siguiente paso:** el **bloque E** de `PLAN-MEJORAS.md` (registros: E1 qué se tomó de Gemini; E2 poner al día
-`ESTADO-PREHARDWARE.md`; E3 notebooks de Gemini si el operador los tiene; E4 sincronizar), y después el **artefacto 16**
-(demostración con NetLogo, y su sección en `gemelo/REPRODUCIR.md`), que podría ser una ronda de QA.
+**Siguiente paso (decisión K, 2026-12-02):** interfaz gráfica para ver la colonia, en el orden **A → B → pygame →
+artefacto 16 (NetLogo)** (bloque F de `PLAN-MEJORAS.md`): A, visor de repetición con Tkinter + matplotlib (ronda 004 de QA);
+B, visor en vivo (ronda 005); pygame (ronda 006). Queda pendiente E1 del bloque E. El artefacto 16 se retrasa respecto a la
+meta de diciembre (aceptado por el operador).
 
-**Pendiente para la próxima entrega a QA:** avisar que `gemelo/reproducir/comparar.py` cambió solo en un comentario
-(`≈ 5 min` → `≈ 3–4 min en total`, F-032). **Decisión abierta del operador (F-032):** en el hardware, ¿la percepción es
+**Opción A (visor de repetición) cerrada:** ronda 004 NO PASA (F-034), ronda 005 **PASA**. Siguiente: **B, visor en vivo
+(ronda 006)**, luego pygame (ronda 007) y NetLogo. **Decisión abierta del operador (F-032):** en el hardware, ¿la percepción es
 local (sensores del chip) o viaja desde el mundo virtual (PC o RPi) por algún enlace? Afecta a B2.
 
 **Lecciones vigentes:**
@@ -140,6 +141,18 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-02 22:06 -0500
+- **Ronda 005 de QA: PASA** (`.handoff/rondas/005-reporte_qa.md`): H1–H5 cerrados (blitting idéntico en 32 combinaciones, también maximizada y por debajo del umbral; velocidad real conservada), 8 pruebas nuevas de QA (125 en total). La orquestadora lo verificó. **Opción A cerrada** (F1 marcado en el plan). Pruebas de QA en `.handoff/pruebas_qa/` (recomendación de la orquestadora). Registros al día (`ARTEFACTOS.md`, `README.md`, `CHANGELOG.md` sesión 6). Commit y push aprobados por el operador; **B (visor en vivo, ronda 006) queda para la próxima sesión**.
+
+### 2026-12-02 21:16 -0500
+- **Ronda 004 de QA: NO PASA** (`.handoff/rondas/004-reporte_qa.md`): H1 el repintado del visor omitía la caja de la madre y la leyenda al achicar la ventana (y la guía afirmaba "idéntico a cualquier tamaño" sin medirlo por debajo del umbral), H2 saltar al final mientras reproduce, H3–H5 menores. El revisor reprodujo todo (`gemelo/docs/informes/revision_qa004.md`); **F-034**. Corregido, con pruebas nuevas por debajo del umbral; las 19 pruebas de QA de la ronda pasan. 366 + 7 pruebas del gemelo y el oráculo y 117 de QA. **Ronda 005 entregada** (`.handoff/rondas/005-para_qa.md`). B pasa a la ronda 006 y pygame a la 007. Sin commit.
+
+### 2026-12-02 17:54 -0500
+- **Opción A (visor de repetición) hecha y entregada a QA como ronda 004** (`.handoff/rondas/004-para_qa.md`): `aco_gemelo/cuadros.py` (datos por tick, sin dependencias gráficas), `visual/` sin el modo "Agg" global y con dibujo por partes (`DibujoIncremental`), `aco_gemelo/visor/` (Tkinter + matplotlib, blitting: de ≈ 430 a ≈ 70–90 ms por cuadro) y la orden `visor`. Revisión interna: NO PASA (**F-033**: controles fuera de la pantalla en 1366 × 768, velocidad real menor a la prometida, una docstring de más, pruebas con huecos), todo corregido; velocidad real medida 0,99/2,00/3,92/7,75 cuadros/s. 361 + 7 + 98 pruebas en PASA; nada publicado cambió. Ideas del operador anotadas en `IDEAS.md` (agente supervisor; medir la deuda técnica y trazar lo que usa la IA), a discutir tras A, B y pygame; la entrega 004 ya trae una sección de técnicas y librerías usadas. Sin commit.
+
+### 2026-12-02 16:55 -0500
+- Apertura de sesión. El operador pide una interfaz gráfica para ver a los agentes antes de NetLogo. Se compararon bibliotecas (con una consulta del operador a Gemini, contrastada por Claude: Tk 8.6 y TkAgg comprobados en el entorno; el gemelo ya usa generadores propios, no azar global). **Decisión K** en `DECISIONES-PRUEBA.md`: Tkinter + matplotlib incrustado, orden **A (repetición) → B (en vivo) → pygame → NetLogo**, cada paso con su ronda de QA. Bloque F en `PLAN-MEJORAS.md`. Sin commit.
 
 ### 2026-11-25 23:33 -0500
 - Divulgación: texto nuevo `gemelo/docs/divulgacion/05_una_danza_para_desconocidos.md` (guía de reproducción, F-031, tamaños de mensaje) y puesta al día de 03 y 04 (divulgador). El revisor verificó en la misma pasada la divulgación y `ESTADO-PREHARDWARE.md`: NO PASA en los dos, sin cifras equivocadas; 14 frases corregidas con su redacción tal cual (`gemelo/docs/informes/revision_div05.md`). Las 8 de `ESTADO-PREHARDWARE.md` eran de Claude (**F-032**), que además había escrito "faltan 2 criterios" del protocolo (es 1). F-032 deja abierta una decisión del operador: si la percepción en el hardware es local o viaja desde el mundo virtual. Sin commit.

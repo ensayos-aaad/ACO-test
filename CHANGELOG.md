@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [Sesión 6] — 2026-12-02 (Claude Opus 5.5 con su equipo de agentes y Gemini como QA externo)
+### Añadido
+- Decisión K (`DECISIONES-PRUEBA.md`) y bloque F del plan: interfaz gráfica para ver la colonia, en el orden A (repetición) → B (en vivo) → pygame → NetLogo.
+- **Opción A, visor de repetición:** `python -m aco_gemelo visor --config ...` (Tkinter + matplotlib, sin dependencias nuevas; blitting); `aco_gemelo/cuadros.py` (datos por tick, sin dependencias gráficas); `visual/` sin el modo "Agg" global y con dibujo por partes. 16 pruebas en `tests/test_visor.py`; §2.7 de la guía.
+- Dos ideas del operador en `IDEAS.md`: un agente supervisor, y medir la deuda técnica y trazar lo que usa la IA (las entregas a QA ya traen una sección de técnicas y librerías usadas).
+### Corregido
+- F-033 (revisión interna): controles fuera de la pantalla en 1366 × 768 y velocidad real menor a la prometida.
+- F-034 (QA, ronda 004): el repintado omitía la caja de la madre y la leyenda al achicar la ventana; saltar al final mientras reproduce; tamaño mínimo; foco del selector.
+### Resultados
+- Rondas 004 (NO PASA) y 005 (**PASA**) de QA. 366 pruebas del gemelo + 7 del oráculo + 125 de QA en PASA; nada publicado cambió (comparador de la guía en PASA). Velocidad real del visor: 0,99/1,99/3,96/7,87 cuadros/s para 1/2/4/8 pedidos.
+
 ## [Sesión 5] — 2026-11-25 (Claude Opus 5.5 con su equipo de agentes y Gemini como QA externo)
 ### Añadido
 - ADR-004: flujo de pares Desarrollo (Claude y sus agentes) + QA externo (Gemini en Antigravity) con relevo en `.handoff/` (reglamento, turno, plantillas, rondas, pruebas de QA).

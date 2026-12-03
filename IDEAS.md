@@ -75,3 +75,16 @@ Las primeras entradas son intuiciones que el operador ya había dicho en la conv
 ### 2026-11-25 — MLflow para el proceso experimental
 > "Como ideas: es posible hacer una mejora posterior para aplicar el proceso a MLFlow o una aplicacion de manera similar
 > que permita organizar el proceso experimental y de replicacion del ACO-Test?"
+
+### 2026-12-02 — Un agente supervisor
+> "crees conveniente crear un nuevo agente llamado supervisor, este iria realizando una especie de checlis de lo que va
+> cada tarea agendada y el agente responsable o (la IA empleada si no hay agentes), en proyectos de software o hardware
+> esto existe?"
+> "Anotalo y la decision la volvemos a discurit cuando este lista toda la parte de A, B y pygame"
+
+### 2026-12-02 — Medir la deuda técnica y trazar lo que usa la IA
+> "Tambien anota como ideas la necesidad de medir la deuda tecnica, como operador humano solo te estoy guando pero sigues
+> siendo una caja negra que sabe mas que yo y opero sobre la fe en la herramienta de modo que tener un indicador que
+> permita tener una trasabildad de las cosas que has ido empleando (bases conceptuales, librerias, herramientas, etc)
+> facilitaria mas tratar de entender o hacerle ingenieria inversa a lo que generes cuando este revisando el resultado
+> para tratarlo de entender a cualquiera. Entiendes el punto?"

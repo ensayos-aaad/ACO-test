@@ -4,7 +4,7 @@
 software de ACO-test da los resultados que dice el repositorio, sin preguntarle nada a nadie.
 **Qué se reproduce:** la fase 1 (el gemelo en Python). Las fases 2 y 3 (NetLogo, ESP32, Raspberry Pi) todavía no tienen
 nada que reproducir; sus prerrequisitos van aparte, al final de la sección 1.
-**Cuánto tarda:** crear el entorno depende de la conexión; después, unos 10 minutos (pruebas ≈ 4–5 min, comparación ≈
+**Cuánto tarda:** crear el entorno depende de la conexión; después, unos 10 minutos (pruebas ≈ 6–7 min, comparación ≈
 30 s; la comparación completa, ≈ 3–4 min más). Tiempos medidos en la máquina de desarrollo (Windows 10 Pro).
 
 > **Probado en:** la máquina de desarrollo, Windows 10 Pro con Anaconda3 2024.10-1 (conda 25.1.1) y el entorno de
@@ -63,7 +63,7 @@ cd ..
 python -B -I -X utf8 -m pytest oraculo -q -p no:cacheprovider -W ignore
 ```
 
-**Debe dar:** `350 passed` en el gemelo (≈ 4–5 min) y `7 passed` en el oráculo (≈ 10 s).
+**Debe dar:** `366 passed` en el gemelo (≈ 5–7 min) y `7 passed` en el oráculo (≈ 10 s).
 
 Una advertencia: `gemelo/tests/test_notebook.py` borra y vuelve a generar las figuras del notebook, que están en el
 repositorio. Con el entorno de `environment.yml` salieron iguales en la máquina de desarrollo; `environment.yml` fija las
@@ -153,7 +153,24 @@ en [`../oraculo/INVESTIGACION-C3.md`](../oraculo/INVESTIGACION-C3.md). `git diff
 En `git diff`, `analisis.ipynb` aparece modificado solo por las marcas de tiempo de ejecución (`iopub.*`,
 `shell.execute_reply`); las salidas y las figuras de `notebooks/figuras/` no deben cambiar.
 
-### 2.7 Si algo no coincide
+### 2.7 Opcional: ver un ensayo en una ventana
+
+```
+python -X utf8 -m aco_gemelo visor --config configs/default.yaml
+```
+
+Corre el ensayo de 2.4 (tarda unos segundos) y lo muestra cuadro a cuadro en una ventana, con el mismo dibujo que el
+PNG. `tests/test_visor.py` lo comprueba en dos partes: el dibujo del visor, a tamaño completo, es idéntico píxel a píxel al
+PNG final del mismo ensayo (que a su vez es `reproducir/esperado/final_default.png`, según 2.5); y en la ventana, al
+tamaño que tenga (se probó hasta 380 × 320 y 572 × 300, donde la leyenda y la caja de la madre se montan sobre el mundo),
+lo que se ve es idéntico a dibujar el cuadro entero de ese tamaño. Si la pantalla es baja (por ejemplo,
+768 píxeles), la ventana se achica para que se vean los controles y el dibujo se ve más pequeño. Controles: ⏮ ◀ ▶/⏸ ▶|
+⏭, un deslizador para ir a cualquier tick y la velocidad pedida (1, 2, 4 u 8 cuadros por segundo; en la máquina de
+desarrollo, la real fue de 0,99, 1,99, 3,96 y 7,87). La ventana no se achica por debajo del ancho de los controles. Teclado: espacio (reproducir o pausar), flechas izquierda y derecha (tick a tick), Inicio y Fin, + y −
+(velocidad). Acepta `--semilla N` y `--motor`, como `run`. Necesita una pantalla; no usa librerías nuevas (Tkinter viene con
+Python). No escribe nada en el repositorio.
+
+### 2.8 Si algo no coincide
 
 1. Repite 2.2: que `python` sea el del entorno y la versión 3.12.7.
 2. Repite el comando con `-X utf8`: sin él, la consola de Windows puede fallar con los acentos (F-002).

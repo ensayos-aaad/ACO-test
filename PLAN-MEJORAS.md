@@ -76,3 +76,12 @@ C3 debe existir antes que D3; D va antes del 17 porque la guía muestra las figu
 **Cambio de orden aprobado por el operador (2026-11-18 23:46 -0500):** la guía de reproducción (artefacto 17) va **antes** de la
 demostración con NetLogo (16). El 17 no depende del 16 (documenta la fase 1, que ya existe), cierra la fase 1 con algo
 entregable y el revisor puede verificarla siguiéndola desde cero. Al hacer el 16 se le agrega su sección a la guía.
+
+## F. Interfaz gráfica para ver la colonia (decisión K de `DECISIONES-PRUEBA.md`, 2026-12-02 16:55 -0500)
+
+Orden elegido por el operador: **A → B → pygame → artefacto 16 (NetLogo)**.
+
+- [x] **F1 (A)** Visor de repetición: Tkinter + matplotlib incrustado. `visual/` sin el modo "Agg" global; `cuadros()` en un módulo sin dependencias gráficas. Ronda 004 de QA (NO PASA, F-034) y su corrección, ronda 005.
+- [ ] **F2 (B)** Visor en vivo: el motor expone "avanzar un tick" y el visor lo pide con su temporizador. Ronda 006.
+- [ ] **F3** Visor en pygame sobre los mismos datos (antes, comprobar que se instala sin mover el entorno). Ronda 007.
+
