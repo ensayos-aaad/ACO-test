@@ -69,13 +69,18 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
   `tests/test_en_vivo.py`; evidencia `gemelo/docs/informes/evidencia_en_vivo.md`, `medir_en_vivo.py`, `medidas_en_vivo/`,
   `comparar_con_cc92c26.py` (84 ensayos, PASA). Revisor: B-1–B-5 PASA, evidencia NO PASA por redacción (H1–H7,
   `revision_B.md`), **todo corregido** (09:04). Las 3 pruebas de QA de foco (004/005) fallan a ratos también con `cc92c26`.
-- **B lista para QA (estado 2026-12-03 11:46 -0500):** suite completa tras las correcciones en PASA (434 + 7 + 125, `comparar.py
-  --completo`, 09:14); manual 07 con los tiempos de apertura medidos de nuevo (`medir_apertura.py`); F-037 y F-038 en
-  `FAILURES.md`; entrega **`.handoff/rondas/006-para_qa.md` escrita**; `CHANGELOG.md` (sesión 7) y `ARTEFACTOS.md` al día.
-  **Falta:** (1) que el operador pase el turno a QA en `.handoff/ESTADO.md` (ronda 006; commit ya aprobado y hecho); (2) retrospectiva Kaizen de la sesión 7
-  en `KAIZEN.md` al cerrar (dato clave: la tabla "afirmación → fuente" no evitó H1, F-037; además dos horas estimadas que
-  la orquestadora corrigió antes de guardar); (3) tras el reporte de QA, el manual del modo en vivo (el 07 aún dice que no
-  existe); (4) segunda pasada del revisor al mapa 08 (opcional).
+- **Ronda 006 de QA: PASA** (H1 y H2 leves; `revision_qa006.md`). El operador decidió corregirlos ahora (F-039).
+  - Corrección: fuente en vivo un tick por delante, más H1 y O1.
+  - Revisor (`revision_r007.md`): código PASA; NO PASA por H-A (prueba de H1) y por textos (H-B a H-F). **Todo corregido
+    con su redacción.**
+  - **Entrega `.handoff/rondas/007-para_qa.md` escrita (2026-12-03 14:05 -0500), sin commit.** pygame pasa a la ronda 008.
+  - **Falta:**
+    1. que el operador decida si hace commit antes de pasar el turno a QA (ronda 007);
+    2. el manual del modo en vivo (experimentador, divulgador y revisor) después del reporte 007;
+    3. registros (`PLAN-MEJORAS.md` F2, `ARTEFACTOS.md`, `CHANGELOG.md`, `USO-DEL-PROTOCOLO.md`);
+    4. Kaizen de la sesión 7;
+    5. commit final.
+  - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
 - El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
 
 
@@ -180,6 +185,12 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-03 14:05 -0500
+- El revisor revisó la corrección de H1 y H2 (`revision_r007.md`): código **PASA**; NO PASA por una prueba de H1 que no detectaba el defecto (H-A) y por 5 textos leves. Todo corregido con su redacción; la prueba de H1 ahora falla con el mutante. Entrega de la ronda 007 escrita (`.handoff/rondas/007-para_qa.md`). Sin commit.
+
+### 2026-12-03 13:11 -0500
+- Ronda 006 de QA: **PASA** (H1 y H2 leves). El revisor los reprodujo (`revision_qa006.md`). El operador decide corregirlos ahora (F-039): fuente en vivo con un tick por delante, más H1 y O1, con 11 pruebas nuevas que fallan sin la corrección. A pedido del operador, se reconstruyeron las filas de la ronda 006 en el historial de turnos. Sin commit.
 
 ### 2026-12-03 11:48 -0500
 - El operador aprueba el commit ("si, procede"): `7ae56b1` (opción B lista para QA, mapa técnico, F-037, F-038) y push. Falta que el operador pase el turno a QA en `.handoff/ESTADO.md` (ronda 006); la entrega cita el commit.

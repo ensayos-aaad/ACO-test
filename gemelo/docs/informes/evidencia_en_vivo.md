@@ -91,9 +91,21 @@ Lectura, sin más de lo que dice la tabla:
 Lo demás de B-4 está en las pruebas: cerrar cancela el temporizador, volver atrás muestra lo ya calculado sin calcular más,
 ⏭ calcula hasta el final (`tests/test_en_vivo.py`).
 
+**Después de la ronda 006 de QA (2026-12-03 13:11 -0500).** La fuente en vivo va un tick por delante de lo que se muestra (H2 de QA,
+opción b de `revision_qa006.md`). Desde entonces, `EnsayoEnVivo.avanzar` muestra un cuadro y calcula el siguiente, y el
+primer tick se calcula al crear la fuente. Por eso `costo_tick` ya no mide ese primer tick y, en su lugar, cuenta la
+llamada que cierra el ensayo (≈ 1 ms, medido por el revisor en default y aleatorio, semilla 0; H-C de `revision_r007.md`).
+Por lo mismo, `primer_cuadro_ms` incluye ahora el tick 0: crear la fuente tarda 7,6–9,4 ms la primera vez en un proceso y
+1,9–2,7 ms la segunda (revisor, O-4); "sin calcular ningún tick" vale solo para la tabla de arriba. Las cifras
+de la tabla de arriba son de antes de este cambio y no se volvieron a medir.
+
+QA midió ⏭ con 6000 ticks (`default.yaml`, `viajes=500`): la ventana queda bloqueada de 12,2 a 13,2 s según el modo de la
+madre. El revisor, en una corrida (`ausente`), midió 10,9 s.
+
 **Límite conocido (H7 de `revision_B.md`):** ⏭ en vivo calcula todo lo que falta sin devolver el control a la ventana,
-que queda bloqueada mientras tanto: el revisor midió 826–1405 ms para ensayos de 294–455 ticks. Con un ensayo que llegue al
-límite de 6000 ticks tardaría más; no se midió.
+que queda bloqueada mientras tanto: el revisor midió 826–1405 ms para ensayos de 294–455 ticks. Con 6000 ticks: QA midió de
+12,2 a 13,2 s y el revisor 10,9 s (párrafo anterior; mediciones anteriores a la fuente con un tick por delante, con el mismo
+número de ticks).
 
 ## B-5
 
@@ -124,3 +136,7 @@ Sobre una copia en el scratchpad, con `sed`:
 | Las cifras de la tabla de B-4 | `docs/informes/medidas_en_vivo/corrida_0.json` a `corrida_6.json` |
 | 409 + 7 + 125 pruebas y 18/18 CSV antes del cambio en `metricas.py` | salida de la corrida completa (consola de la sesión 7) |
 | Los mutantes y quién los detecta | salida de pytest sobre cada copia mutada (consola de la sesión 7) |
+| ⏭ con 6000 ticks: 12,2–13,2 s (QA), 10,9 s (revisor) | `.handoff/rondas/006-reporte_qa.md` (medición 1); `revision_qa006.md` |
+| `costo_tick` cuenta la llamada que cierra (≈ 1 ms) | `revision_r007.md`, H-C |
+| Crear la fuente en vivo tarda 7,6–9,4 ms la primera vez | `revision_r007.md`, O-4 |
+| 0 pasos extra al cerrar en todas las formas | `tests/test_en_vivo.py` (pruebas `test_h2_*`); `revision_r007.md`, punto 1 |

@@ -73,11 +73,14 @@ class Reproductor:
         self.ir_a(self.ultimo)
 
     def alternar(self) -> None:
-        """Reproduce o pausa. Si está en el último cuadro de un ensayo completo, reproducir vuelve a empezar."""
+        """Reproduce o pausa. Si está en el último cuadro de un ensayo completo, reproducir vuelve a empezar, salvo que haya
+        un solo cuadro: entonces queda en pausa."""
         if self.reproduciendo:
             self.reproduciendo = False
             return
         if self.al_final and self.completo:
+            if self.n_cuadros == 1:
+                return  # un solo cuadro y nada más por venir: no hay qué reproducir (H1 de la ronda 006 de QA)
             self.inicio()
         self.reproduciendo = True
 

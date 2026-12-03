@@ -222,7 +222,7 @@ class Visor:
     def _tic(self) -> None:
         self._temporizador = None
         if self.reproductor.reproduciendo and self.reproductor.al_final and not self.fuente.terminado:
-            self._calcular(1)  # en vivo: el cuadro siguiente se calcula justo antes de mostrarlo
+            self._calcular(1)  # en vivo: pasa a mostrar el cuadro que ya estaba calculado y calcula el siguiente (un tick por delante)
         cambio = self.reproductor.tic()
         # Se rearma antes de dibujar: así el intervalo no suma el tiempo de dibujo (hallazgo H2 de la ronda 004).
         self._programar()

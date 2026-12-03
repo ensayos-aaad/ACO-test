@@ -1,7 +1,7 @@
 # Estado del relevo
 
 TURNO: DESARROLLO
-RONDA: 005
+RONDA: 006
 
 <!-- Solo el operador cambia este archivo. Valores de TURNO: DESARROLLO | QA | OPERADOR. -->
 
@@ -10,6 +10,7 @@ RONDA: 005
 Las filas desde el 2026-11-25 14:52 las reconstruyó Claude el 2026-12-02 a pedido del operador, que no había llenado el
 historial al cambiar el turno. La hora es la de la entrega o del reporte de cada ronda (`rondas/`), no la hora exacta del
 cambio de turno. `TURNO` y `RONDA` no se tocaron.
+Las filas de la ronda 006 las reconstruyó Claude el 2026-12-03 13:08 -0500, a pedido del operador y con el mismo criterio.
 
 | Fecha y hora | Turno | Ronda | Nota |
 |---|---|---|---|
@@ -25,3 +26,5 @@ cambio de turno. `TURNO` y `RONDA` no se tocaron.
 | 2026-12-02 20:48 -0500 | DESARROLLO | 004 | Reporte de QA **NO PASA** (H1–H5, F-034). El revisor lo reproduce; se corrige. |
 | 2026-12-02 21:16 -0500 | QA | 005 | Entrega `005-para_qa.md`: correcciones de la 004. |
 | 2026-12-02 21:57 -0500 | DESARROLLO | 005 | Reporte de QA **PASA**; opción A cerrada. Commit `77d0628`. Desde entonces, Desarrollo trabaja sin entrega a QA: registros al día y manual del visor (F-035). La ronda 006 (visor en vivo) queda para la próxima sesión. |
+| 2026-12-03 11:45 -0500 | QA | 006 | Entrega `006-para_qa.md`: visor en vivo (opción B de la decisión K). Commit `7ae56b1`, aprobado por el operador; `8ca2eb5` solo anota el commit en la entrega. En la sesión 7, antes de la entrega, Desarrollo hizo el mapa técnico (`08_mapa_tecnico.md`) sin pasar por QA. |
+| 2026-12-03 12:32 -0500 | DESARROLLO | 006 | Reporte de QA **PASA** (11 PASA · 0 NO PASA · 0 NO PROBADO; 22 pruebas nuevas, 147 en total; H1 y H2 leves, no bloqueantes). El revisor los está reproduciendo. |

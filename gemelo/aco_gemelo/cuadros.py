@@ -55,7 +55,8 @@ def cuadros(mundo: Mundo, resultado, n_agentes: int) -> list[Cuadro]:
     último es el estado final.
     """
     if not resultado.feromona:
-        raise ValueError("El ensayo no se corrió con 'registrar': no hay nada que dibujar")
+        # O1 de revision_qa006.md: con límite 0 tampoco hay ticks registrados, aunque se haya corrido con 'registrar'.
+        raise ValueError("No hay ticks registrados que dibujar: el ensayo no se corrió con 'registrar' o su límite es 0")
     por_tick: dict[int, list[tuple[int, Celda]]] = {}
     for tick, i, celda in resultado.historial:
         por_tick.setdefault(tick, []).append((i, celda))

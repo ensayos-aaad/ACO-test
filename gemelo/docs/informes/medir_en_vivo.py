@@ -52,7 +52,7 @@ def costo_tick(nombre: str, semilla: int) -> dict:
         tiempos.append((time.perf_counter() - t0) * 1000)
         if not sigue:
             break
-    tiempos = tiempos[:-1]  # el último cierra el ensayo, no agrega cuadro
+    tiempos = tiempos[:-1]  # el último no hace nada (ya no quedaba cuadro); el cierre va en la llamada anterior
     return {"ticks": len(tiempos), "mediana_ms": round(statistics.median(tiempos), 2),
             "p95_ms": round(sorted(tiempos)[int(0.95 * len(tiempos))], 2), "max_ms": round(max(tiempos), 2)}
 
