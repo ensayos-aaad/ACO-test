@@ -73,9 +73,9 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
   - Corrección: fuente en vivo un tick por delante, más H1 y O1.
   - Revisor (`revision_r007.md`): código PASA; NO PASA por H-A (prueba de H1) y por textos (H-B a H-F). **Todo corregido
     con su redacción.**
-  - **Entrega `.handoff/rondas/007-para_qa.md` escrita (2026-12-03 14:05 -0500), sin commit.** pygame pasa a la ronda 008.
+  - **Entrega `.handoff/rondas/007-para_qa.md` en el commit `596ce0f`** (aprobado por el operador). pygame pasa a la ronda 008.
   - **Falta:**
-    1. que el operador decida si hace commit antes de pasar el turno a QA (ronda 007);
+    1. que el operador pase el turno a QA (ronda 007) en `.handoff/ESTADO.md`;
     2. el manual del modo en vivo (experimentador, divulgador y revisor) después del reporte 007;
     3. registros (`PLAN-MEJORAS.md` F2, `ARTEFACTOS.md`, `CHANGELOG.md`, `USO-DEL-PROTOCOLO.md`);
     4. Kaizen de la sesión 7;

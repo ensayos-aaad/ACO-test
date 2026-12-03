@@ -1,8 +1,9 @@
 # Ronda 007 — entrega de Desarrollo a QA
 
 - **Fecha y hora:** 2026-12-03 14:05 -0500
-- **Commit base:** `8ca2eb5`. Los cambios de esta ronda están **sin commit**, en el árbol de trabajo. Si el operador aprueba
-  un commit antes de pasarte el turno, lo anota en el historial de `.handoff/ESTADO.md`.
+- **Commit base:** `8ca2eb5`. **Los cambios de esta ronda están en el commit `596ce0f`**, aprobado por el operador antes de
+  pasarte el turno. Esta línea se agregó en un commit posterior que solo toca registros. Corrida completa antes del commit,
+  a las 14:25 -0500: 445 + 7 + 147 pruebas, `comparar.py --completo` y `comparar_con_cc92c26.py` en PASA.
 - **Quién entrega:** Claude (orquestadora)
 - **Revisión interna previa:**
   - El revisor reprodujo tus H1 y H2 (`gemelo/docs/informes/revision_qa006.md`).
