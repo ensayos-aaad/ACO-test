@@ -56,12 +56,12 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
 
-## Para retomar (estado al 2026-12-02 22:12 -0500)
+## Para retomar (estado al 2026-12-02 23:19 -0500)
 
 **Dónde quedamos.** Fase 1 del gemelo de software casi completa: 15 de 17 artefactos hechos (1, 3–15 y 17; el 2,
 protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA (92 %)**. Guía de reproducción en
 `gemelo/REPRODUCIR.md`. Bloques A, B + C y D del plan cerrados. **Desde el 2026-11-25 se trabaja en pares con QA externo
-(Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `77d0628`.
+(Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `37f2513`.
 
 **Relevo con QA** (`.handoff/rondas/`), todas cerradas con commit:
 - 000 prueba en seco: PASA · 001 semillas y reproducibilidad: NO PASA (F-029, regresión de Claude que el revisor no vio)
@@ -75,7 +75,8 @@ protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA
 
 **Siguiente paso (decisión K de `DECISIONES-PRUEBA.md`, bloque F de `PLAN-MEJORAS.md`):** interfaz gráfica para ver la
 colonia, en el orden elegido por el operador **A → B → pygame → artefacto 16 (NetLogo)**.
-- **A, visor de repetición: hecho** (`python -m aco_gemelo visor --config ...`; `aco_gemelo/visor/`, `aco_gemelo/cuadros.py`).
+- **A, visor de repetición: hecho** (`python -m aco_gemelo visor --config ...`; `aco_gemelo/visor/`, `aco_gemelo/cuadros.py`),
+  con manual de usuario y capturas reales (`gemelo/docs/divulgacion/07_manual_del_visor.md`, `imagenes/visor/capturar.py`).
 - **B, visor en vivo: próxima sesión, ronda 006.** El motor debe exponer "avanzar un tick" (refactorización 2: hoy
   `Simulacion.correr()` corre el ensayo entero) y la ventana pedírselo con su temporizador; probar que avanzar tick a tick
   da exactamente lo mismo que correr el ensayo entero (y los 18 CSV publicados idénticos).
@@ -83,6 +84,12 @@ colonia, en el orden elegido por el operador **A → B → pygame → artefacto 
   el entorno fijado; si solo se consigue por pip y mueve versiones, consultar al operador.
 - Luego el artefacto 16 (NetLogo), que se retrasa respecto a la meta de diciembre (aceptado por el operador). Queda
   pendiente E1 del bloque E.
+
+**Kaizen (`KAIZEN.md`, F-036):** al cerrar cada sesión, retrospectiva con 3 puntos más "¿se sostuvo lo anterior?" y los
+4 indicadores. **Acción vigente para la sesión 7:** los textos de Claude que expliquen un mecanismo o den cifras (entregas a
+QA, `CLAUDE.md`, `ESTADO-PREHARDWARE.md`, `KAIZEN.md`) llevan al final una tabla "afirmación → fuente"; en la
+retrospectiva se cuenta cuántas afirmaciones de más encontraron el revisor o QA. Lo que la tabla de recurrencia muestra
+sin resolver: afirmaciones de más, correcciones que introducen defectos y pasos del método omitidos.
 
 **Al terminar A, B y pygame, retomar con el operador dos ideas suyas de `IDEAS.md` (2026-12-02):** un agente supervisor
 (o un tablero único de tareas) y medir la deuda técnica y trazar lo que usa la IA (bases conceptuales, librerías, técnicas).
@@ -97,6 +104,9 @@ mundo virtual (PC o RPi) por algún enlace? Afecta a B2.
 - F-029: al endurecer una validación, buscar todas las llamadas que reconstruyen el objeto validado.
 - F-035: toda cifra de rendimiento se anota con su método (qué, versión, tamaño, cuántos cuadros); antes de escribir "no se ha
   medido", buscar en los datos publicados.
+- F-006 (recayó en F-026, F-028 y tres veces el 2026-12-02): toda hora del historial se toma con `date` en el momento de
+  escribir la entrada, nunca estimada.
+- F-036: el cierre de sesión incluye la retrospectiva; una lección escrita no demuestra mejora si no se comprueba.
 - F-033 y F-034: una interfaz se prueba en la pantalla real (tamaño, controles visibles, velocidad medida) y en el caso
   límite, no en uno cómodo; Windows no deja una ventana más alta que la pantalla.
 
@@ -151,6 +161,9 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-02 23:19 -0500
+- "Para retomar" al día con el cierre de la sesión 6: commit `37f2513`, manual del visor, Kaizen con la acción para la sesión 7, lecciones F-006 (recaídas) y F-036.
 
 ### 2026-12-02 23:18 -0500
 - El operador aprueba el cuarto punto de la retrospectiva Kaizen (¿se sostuvo lo anterior?) y el commit y push de la jornada: registros al día, manual del visor (06 y 07, capturas), F-035, F-036, `KAIZEN.md` e historial de turnos de `.handoff/ESTADO.md`.
