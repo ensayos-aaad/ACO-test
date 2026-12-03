@@ -7,6 +7,7 @@ Desde la carpeta ``gemelo/``::
     python -m aco_gemelo batch --config configs/default.yaml --semillas 30
     python -m aco_gemelo experimentos --plan experimentos/modos.yaml
     python -m aco_gemelo visor --config configs/default.yaml        # ventana para ver el ensayo cuadro a cuadro
+    python -m aco_gemelo visor --config configs/default.yaml --en-vivo   # el ensayo se calcula mientras se mira
 """
 
 from __future__ import annotations
@@ -58,11 +59,22 @@ def _run(args: argparse.Namespace) -> int:
 
 
 def _visor(args: argparse.Namespace) -> int:
-    """Corre un ensayo registrándolo todo y lo abre en el visor de repetición (decisión K)."""
+    """Corre un ensayo registrándolo todo y lo abre en el visor de repetición, o lo abre en vivo (decisión K)."""
     from . import visor
 
     datos = cargar(args.config)
     semilla = datos.get("semilla", 0) if args.semilla is None else args.semilla
+    if args.en_vivo:
+        if args.motor != "determinista":  # criterio B-5: en vivo, solo el motor determinista
+            raise ValueError(f"--en-vivo usa el motor determinista; no se puede con --motor {args.motor}")
+        mundo = crear_mundo(datos, semilla)
+        config = config_ensayo(datos, semilla)
+        config.registrar = True
+        print("Abriendo el visor en vivo (el ensayo se calcula mientras se mira)...")
+        visor.abrir_en_vivo(mundo, config,
+                            titulo=f"Gemelo ACO · {Path(args.config).name} · semilla {semilla} · "
+                                   f"madre: {config.madre.modo.name.lower()} · en vivo")
+        return 0
     mundo, _, resultado = ejecutar(datos, semilla, args.motor, registrar=True)
     n_agentes = config_ensayo(datos, semilla).n_agentes
     print(f"Ensayo listo: {resultado.motivo}, {resultado.ticks_total} ticks. Abriendo el visor...")
@@ -131,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
     vis.add_argument("--config", required=True, help="archivo YAML de configuración")
     vis.add_argument("--semilla", type=int, help="reemplaza la semilla del archivo")
     vis.add_argument("--motor", choices=("determinista", "hilos", "hilos_sincronos"), default="determinista")
+    vis.add_argument("--en-vivo", action="store_true",
+                     help="calcula el ensayo mientras se mira, de a un tick (solo con el motor determinista)")
     vis.set_defaults(func=_visor)
     batch = sub.add_parser("batch", help="corre varios ensayos y guarda un CSV")
     batch.add_argument("--config", required=True, help="archivo YAML de configuración")

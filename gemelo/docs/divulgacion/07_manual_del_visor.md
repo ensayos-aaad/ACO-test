@@ -46,9 +46,12 @@ Ensayo listo: verificada, 760 ticks. Abriendo el visor...
 ```
 
 Ese mensaje avisa de que la ventana viene en camino. ¿Cuánto tarda? En la máquina de prueba, con esta configuración, el
-mensaje apareció entre 10,2 y 10,9 segundos después de dar la orden, y la ventana quedó dibujada entre 13,5 y 14,4
-segundos (3 repeticiones). Con las otras configuraciones de este manual, la ventana tardó entre 6,0 y 12,6 segundos. Las
-repeticiones variaron bastante entre sí, así que no hay una cifra única: cuenta con **entre unos 6 y 15 segundos**.
+mensaje apareció entre 1,9 y 2,4 segundos después de dar la orden, y la ventana quedó dibujada entre 4,6 y 5,1 segundos
+(3 repeticiones). Con las otras configuraciones de este manual, la ventana tardó entre 3,6 y 5,6 segundos. Cuenta con
+**unos 4 a 6 segundos**. (Medido el 2026-12-03 con `gemelo/docs/informes/medir_apertura.py`. La primera versión de este
+manual decía "entre unos 6 y 15 segundos". Desde entonces, el gemelo dejó de cargar al arrancar una biblioteca de
+estadística que el visor no usa, lo que acorta el arranque (F-037); cuánto de la diferencia se debe a eso y cuánto al
+estado de la máquina no se midió.)
 
 La ventana abre así:
 
@@ -193,7 +196,8 @@ en 32 combinaciones de ensayo y tamaño, incluida la ventana maximizada, sin un 
 completo del mismo tamaño. Para este manual no se probó a mano maximizarla ni achicarla.
 
 **Tarda en abrir.** Es normal que pasen varios segundos sin nada en pantalla: primero se corre el ensayo. El mensaje
-"Ensayo listo…" avisa de que la ventana viene. En la máquina de prueba, entre 6 y 14,4 segundos en total.
+"Ensayo listo…" avisa de que la ventana viene. En la máquina de prueba, entre 3,6 y 5,6 segundos en total (medido el
+2026-12-03; antes de F-037, entre 6 y 14,4).
 
 **El teclado no responde.** Las teclas van a la ventana que tiene el foco. Prueba haciendo clic sobre el dibujo (es lo
 habitual en Windows; no se midió para este manual). Si dejaste abierta la lista del selector de velocidad, elige un valor

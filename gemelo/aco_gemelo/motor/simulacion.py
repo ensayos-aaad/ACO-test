@@ -225,6 +225,7 @@ class Simulacion:
         self.mapa_madre: list[tuple[int, int]] = []
         self.abortado = False
         self.tick = 0
+        self.resultado: Resultado | None = None  #: lo deja ``avanzar`` al cerrar el ensayo
         if self.con_madre:  # B1: la madre anuncia el ensayo (el mensaje ya existía en el protocolo)
             # Lleva ACK: no se pierde, pero se le sortea retardo con el generador de la madre
             # (F-023, punto 2). Como cada emisor tiene su propio generador, no altera el azar de
@@ -409,24 +410,37 @@ class Simulacion:
         return self.agentes + ([self.verificadora] if self.verificadora else [])
 
     def _correr_determinista(self) -> Resultado:
-        while self.tick < self.config.limite:
+        while not self.avanzar():
+            pass
+        return self.resultado
+
+    def avanzar(self) -> bool:
+        """Motor determinista, de a un tick (opción B de la decisión K: el visor en vivo lo pide con su temporizador).
+
+        Hace un tick y devuelve ``False``; cuando el ensayo termina (por fase o por el límite), lo cierra, deja el
+        resultado en ``self.resultado`` y devuelve ``True`` (sin hacer otro tick). ``correr("determinista")`` es este
+        mismo método en un bucle, así que avanzar tick a tick da el mismo ensayo. No se mezcla con los motores de hilos.
+        """
+        if self.resultado is not None:
+            return True
+        if self.tick < self.config.limite:
             termino, _ = self._avanzar_fase()
-            if termino:
-                break
-            t = self.tick
-            self.canal.avanzar(t)
-            self.actor_mundo.enviar_percepciones(t)
-            for agente in self._actores():
-                agente.paso(t)
-            self.actor_mundo.aplicar_acciones(t)
-            self.madre.paso(t)
-            self.actor_mundo.cerrar_tick()
-            self._registrar_tick()
-            self.tick += 1
-        resultado = self._resultado()
+            if not termino:
+                t = self.tick
+                self.canal.avanzar(t)
+                self.actor_mundo.enviar_percepciones(t)
+                for agente in self._actores():
+                    agente.paso(t)
+                self.actor_mundo.aplicar_acciones(t)
+                self.madre.paso(t)
+                self.actor_mundo.cerrar_tick()
+                self._registrar_tick()
+                self.tick += 1
+                return False
+        self.resultado = self._resultado()
         for agente in self._actores():  # entrega el FIN
             agente.paso(self.tick)
-        return resultado
+        return True
 
     def _correr_hilos(self) -> Resultado:
         parar = threading.Event()

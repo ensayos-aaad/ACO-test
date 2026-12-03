@@ -147,6 +147,22 @@ ventana (~1–3 s). La dispersión entre repeticiones (p. ej. B: 9,9 a 12,6 s) m
 distinta; **no hay una cifra única fiable**: el manual debe decir "entre unos 6 y 15 segundos en esta máquina; el
 mensaje 'Ensayo listo…' avisa de que ya viene la ventana". Entre la orden y ese mensaje no hay nada en pantalla.
 
+**Actualización (2026-12-03, sesión 7, F-037).** Desde que `metricas.py` importa `statsmodels` solo al calcular un
+intervalo, la orden ya no carga statsmodels, pandas ni scipy al arrancar. Medido de nuevo con el mismo método y la orden
+real (`docs/informes/medir_apertura.py`, `-u` para que el mensaje llegue al leerse; 3 repeticiones, 11:43 -0500):
+
+| Caso | "Ensayo listo" aparece a (s) | Ventana dibujada a (s) |
+|---|---|---|
+| A default (2026) | 2,4 · 1,9 · 2,2 | 5,0 · 4,6 · 5,1 |
+| B semilla 7 | 1,1 · 1,1 · 1,2 | 4,2 · 3,7 · 3,7 |
+| C aleatorio | 1,0 · 1,0 · 1,0 | 4,0 · 3,6 · 4,0 |
+| D puente doble | 1,7 · 2,0 · 1,6 | 4,6 · 5,6 · 4,4 |
+| E sin madre | 2,0 · 1,8 · 1,7 | 5,2 · 4,4 · 4,4 |
+| A en vivo (`--en-vivo`; mensaje "Abriendo el visor en vivo…") | 0,5 · 0,5 · 0,5 | 3,2 · 3,3 · 3,2 |
+
+No se midió cuánto de la diferencia con la tabla de arriba se debe al cambio y cuánto al estado de la máquina (caché,
+carga), que no se controló en ninguna de las dos mediciones.
+
 **Tamaño.** La figura mide 5,2 × 6,4 pulgadas a 110 dpi (`visual.py:227-228`) = 572 × 704 px, más la barra de controles.
 `_ajustar_a_pantalla` (`ventana.py:69-74`): si la altura pedida supera `alto de pantalla − 120` px, la ventana se fija en
 `ancho_pedido × (alto_pantalla − 120)` en la esquina (0,0). En esta pantalla (768) el límite es 648; la ventana medida

@@ -1,4 +1,8 @@
-"""Ventana del visor de repetición (opción A de la decisión K): Tkinter con el lienzo de matplotlib incrustado.
+"""Ventana del visor (opciones A y B de la decisión K): Tkinter con el lienzo de matplotlib incrustado.
+
+Muestra un ensayo ya corrido (repetición) o uno que se calcula de a un tick mientras se mira (en vivo); la diferencia está
+en la fuente de los cuadros (``fuentes.py``). En vivo, ▶|, la reproducción y ⏭ piden al motor los ticks que faltan;
+◀, ⏮ y el deslizador recorren los cuadros ya calculados.
 
 Dibuja con las mismas piezas que los PNG y los GIF (``visual.preparar_figura`` y ``visual.DibujoIncremental``, que
 reutiliza lo de ``visual.dibujar`` sin rehacer lo fijo en cada cuadro), así que se ve con el mismo estilo. Controles:
@@ -18,29 +22,30 @@ from tkinter import ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
-from ..cuadros import cuadros, feromona_maxima, texto_cuadro
+from ..cuadros import texto_cuadro
 from ..visual.visual import DPI, TAMANO, DibujoIncremental, preparar_figura
+from .fuentes import EnsayoEnVivo, FuenteRepeticion
 from .reproductor import VELOCIDADES, Reproductor
 
 
 class Visor:
-    """Un ensayo ya corrido (con ``registrar``), mostrado cuadro a cuadro en una ventana."""
+    """Un ensayo mostrado cuadro a cuadro en una ventana: ya corrido (con ``registrar``) o, si se da ``fuente``, en vivo."""
 
-    def __init__(self, raiz: tk.Misc, mundo, resultado, n_agentes: int, titulo: str = "",
-                 ajustar_a_pantalla: bool = True) -> None:
+    def __init__(self, raiz: tk.Misc, mundo, resultado=None, n_agentes: int = 0, titulo: str = "",
+                 ajustar_a_pantalla: bool = True, *, fuente=None) -> None:
         self.raiz = raiz
         self.mundo = mundo
-        self.resultado = resultado
-        self.cuadros = cuadros(mundo, resultado, n_agentes)
-        self.fero_max = feromona_maxima(resultado)
-        self.reproductor = Reproductor(len(self.cuadros))
+        self.fuente = fuente or FuenteRepeticion(mundo, resultado, n_agentes)
+        self.cuadros = self.fuente.cuadros  # en vivo, la lista crece
+        self.fero_max = self.fuente.fero_max
+        self.reproductor = Reproductor(len(self.cuadros), completo=self.fuente.terminado)
         self._temporizador: str | None = None
         self._moviendo_deslizador = False
 
         if isinstance(raiz, (tk.Tk, tk.Toplevel)):
             raiz.title(titulo or "Visor del gemelo ACO")
         self.figura = Figure(figsize=TAMANO, dpi=DPI)
-        self.ejes = preparar_figura(self.figura, mundo, resultado.modo_madre)
+        self.ejes = preparar_figura(self.figura, mundo, self.fuente.modo_madre)
         self.dibujo = DibujoIncremental(self.ejes, mundo, self.fero_max, animado=True)
         # Todo lo demás de la figura (la caja de la madre con sus líneas y textos, y la leyenda) va, en el dibujo
         # completo, encima de los ejes del mundo y de su rótulo. Se repinta después, en el mismo orden (zorder, y a igual
@@ -130,21 +135,35 @@ class Visor:
 
     # ------------------------------------------------------------------ acciones
 
+    @property
+    def resultado(self):
+        """El resultado del ensayo (en vivo, ``None`` hasta que termina)."""
+        return self.fuente.resultado
+
     def mostrar(self) -> None:
         """Dibuja el cuadro actual y pone al día los controles."""
         i = self.reproductor.indice
-        final = i == self.reproductor.ultimo
+        final = i == self.reproductor.ultimo and self.fuente.terminado
         cuadro = self.cuadros[i]
         self.dibujo.dibujar(cuadro, self.resultado.ruta_verificada if final else None,
                             texto_cuadro(self.resultado, cuadro, final))
         self._repintar()
         self._moviendo_deslizador = True
+        self.deslizador.configure(to=self.reproductor.ultimo)
         self.deslizador.set(i)
         self._moviendo_deslizador = False
         self.boton_reproducir.configure(text="⏸" if self.reproductor.reproduciendo else "▶")
         estado = "reproduciendo" if self.reproductor.reproduciendo else "en pausa"
-        self.estado.configure(text=f"cuadro {i} de {self.reproductor.ultimo} · {estado} · "
+        vivo = "" if self.fuente.terminado else " calculados (en vivo)"
+        self.estado.configure(text=f"cuadro {i} de {self.reproductor.ultimo}{vivo} · {estado} · "
                                    f"{self.reproductor.velocidad} cuadros/s")
+
+    def _calcular(self, n: int = 1) -> None:
+        """En vivo: pide al motor hasta ``n`` ticks más y avisa al reproductor de los cuadros nuevos."""
+        for _ in range(n):
+            if not self.fuente.avanzar():
+                break
+        self.reproductor.crecer(len(self.cuadros), self.fuente.terminado)
 
     def _accion(self, metodo) -> None:
         metodo()
@@ -155,12 +174,17 @@ class Visor:
         self._accion(self.reproductor.inicio)
 
     def fin(self) -> None:
+        if not self.fuente.terminado:  # en vivo: calcula lo que falta del ensayo
+            self.fuente.hasta_el_final()
+            self._calcular(0)
         self._accion(self.reproductor.fin)
 
     def anterior(self) -> None:
         self._accion(self.reproductor.anterior)
 
     def siguiente(self) -> None:
+        if self.reproductor.al_final and not self.fuente.terminado:
+            self._calcular(1)
         self._accion(self.reproductor.siguiente)
 
     def alternar(self) -> None:
@@ -197,6 +221,8 @@ class Visor:
 
     def _tic(self) -> None:
         self._temporizador = None
+        if self.reproductor.reproduciendo and self.reproductor.al_final and not self.fuente.terminado:
+            self._calcular(1)  # en vivo: el cuadro siguiente se calcula justo antes de mostrarlo
         cambio = self.reproductor.tic()
         # Se rearma antes de dibujar: así el intervalo no suma el tiempo de dibujo (hallazgo H2 de la ronda 004).
         self._programar()
@@ -211,7 +237,14 @@ class Visor:
 
 
 def abrir(mundo, resultado, n_agentes: int, titulo: str = "") -> None:
-    """Abre la ventana del visor y espera a que el usuario la cierre."""
+    """Abre la ventana del visor con un ensayo ya corrido y espera a que el usuario la cierre."""
     raiz = tk.Tk()
     Visor(raiz, mundo, resultado, n_agentes, titulo)
+    raiz.mainloop()
+
+
+def abrir_en_vivo(mundo, config, titulo: str = "") -> None:
+    """Abre la ventana del visor con un ensayo que se calcula mientras se mira (motor determinista)."""
+    raiz = tk.Tk()
+    Visor(raiz, mundo, titulo=titulo, fuente=EnsayoEnVivo(mundo, config))
     raiz.mainloop()

@@ -83,5 +83,20 @@ Orden elegido por el operador: **A → B → pygame → artefacto 16 (NetLogo)**
 
 - [x] **F1 (A)** Visor de repetición: Tkinter + matplotlib incrustado. `visual/` sin el modo "Agg" global; `cuadros()` en un módulo sin dependencias gráficas. Ronda 004 de QA (NO PASA, F-034) y su corrección, ronda 005.
 - [ ] **F2 (B)** Visor en vivo: el motor expone "avanzar un tick" y el visor lo pide con su temporizador. Ronda 006.
+
+  **Criterios de B, declarados antes de implementar (2026-12-03 06:59 -0500):**
+  - **B-1 Mismo ensayo.** `Simulacion.avanzar()` llamado tick a tick hasta que termina da un `Resultado` **igual campo a
+    campo** al de `correr("determinista")`, en `default.yaml`, `aleatorio.yaml`, `puente_doble.yaml`, sin madre y con
+    pérdida y retardo, con al menos 3 semillas cada uno.
+  - **B-2 Mismos cuadros.** Los cuadros armados en vivo son iguales (`Cuadro` a `Cuadro`) a los de `cuadros()` sobre el
+    resultado del ensayo entero, en los mismos casos.
+  - **B-3 Nada publicado cambia.** Pruebas del gemelo, del oráculo y de QA en PASA; `reproducir/comparar.py --completo` en
+    PASA (18 CSV publicados idénticos).
+  - **B-4 La ventana en vivo.** Muestra el cuadro 0 sin esperar a que el ensayo termine (tiempo hasta el primer cuadro,
+    medido); controles visibles en 1366 × 768; velocidad real medida a 1, 2, 4 y 8 cuadros/s, con su método (F-035);
+    cerrar la ventana cancela el temporizador. Retroceder muestra los cuadros ya calculados; ⏭ calcula hasta el final.
+  - **B-5 Límites declarados.** En vivo solo con el motor determinista (con otro, error claro). La escala de color de la
+    feromona en vivo es fija, `tau_max` del mundo, porque el máximo del ensayo no se conoce hasta el final: los **datos**
+    son iguales a los de la repetición (B-2), los **píxeles** pueden no serlo.
 - [ ] **F3** Visor en pygame sobre los mismos datos (antes, comprobar que se instala sin mover el entorno). Ronda 007.
 

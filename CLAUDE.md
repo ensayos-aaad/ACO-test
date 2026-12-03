@@ -56,7 +56,28 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
 
-## Para retomar (estado al 2026-12-02 23:19 -0500)
+## Para retomar (estado al 2026-12-03 11:46 -0500)
+
+**SESIÓN 7 EN CURSO, SIN COMMIT (leer primero).** Todo lo de la sesión 7 está en el árbol de trabajo sobre `cc92c26`:
+- **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (107 filas, columna "¿Lo entiendo?" vacía, para el
+  operador): el revisor dio NO PASA (`gemelo/docs/informes/revision_mapa.md`), el divulgador lo corrigió con su redacción;
+  **sin segunda pasada del revisor**. Hallazgos confirmados a registrar en `FAILURES.md` (aún no se hizo): I10 sin
+  implementar; `oraculo/TOLERANCIAS.md` dice k = 20 sin versión nueva tras J3 y `comparar.c1()` mide C1 con la escala vieja.
+- **Opción B (visor en vivo) hecha y revisada:** criterios B-1–B-5 en `PLAN-MEJORAS.md` (F2); código en `motor/simulacion.py`
+  (`avanzar`), `cuadros.py` (`ArmadorDeCuadros`), `visor/fuentes.py` (nuevo), `visor/reproductor.py`, `visor/ventana.py`,
+  `visor/__init__.py`, `__main__.py` (`visor --en-vivo`), `metricas/metricas.py` (statsmodels diferido); pruebas
+  `tests/test_en_vivo.py`; evidencia `gemelo/docs/informes/evidencia_en_vivo.md`, `medir_en_vivo.py`, `medidas_en_vivo/`,
+  `comparar_con_cc92c26.py` (84 ensayos, PASA). Revisor: B-1–B-5 PASA, evidencia NO PASA por redacción (H1–H7,
+  `revision_B.md`), **todo corregido** (09:04). Las 3 pruebas de QA de foco (004/005) fallan a ratos también con `cc92c26`.
+- **B lista para QA (estado 2026-12-03 11:46 -0500):** suite completa tras las correcciones en PASA (434 + 7 + 125, `comparar.py
+  --completo`, 09:14); manual 07 con los tiempos de apertura medidos de nuevo (`medir_apertura.py`); F-037 y F-038 en
+  `FAILURES.md`; entrega **`.handoff/rondas/006-para_qa.md` escrita**; `CHANGELOG.md` (sesión 7) y `ARTEFACTOS.md` al día.
+  **Falta:** (1) que el operador apruebe el commit y pase el turno a QA (ronda 006); (2) retrospectiva Kaizen de la sesión 7
+  en `KAIZEN.md` al cerrar (dato clave: la tabla "afirmación → fuente" no evitó H1, F-037; además dos horas estimadas que
+  la orquestadora corrigió antes de guardar); (3) tras el reporte de QA, el manual del modo en vivo (el 07 aún dice que no
+  existe); (4) segunda pasada del revisor al mapa 08 (opcional).
+- El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
+
 
 **Dónde quedamos.** Fase 1 del gemelo de software casi completa: 15 de 17 artefactos hechos (1, 3–15 y 17; el 2,
 protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA (92 %)**. Guía de reproducción en
@@ -77,9 +98,7 @@ protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA
 colonia, en el orden elegido por el operador **A → B → pygame → artefacto 16 (NetLogo)**.
 - **A, visor de repetición: hecho** (`python -m aco_gemelo visor --config ...`; `aco_gemelo/visor/`, `aco_gemelo/cuadros.py`),
   con manual de usuario y capturas reales (`gemelo/docs/divulgacion/07_manual_del_visor.md`, `imagenes/visor/capturar.py`).
-- **B, visor en vivo: próxima sesión, ronda 006.** El motor debe exponer "avanzar un tick" (refactorización 2: hoy
-  `Simulacion.correr()` corre el ensayo entero) y la ventana pedírselo con su temporizador; probar que avanzar tick a tick
-  da exactamente lo mismo que correr el ensayo entero (y los 18 CSV publicados idénticos).
+- **B, visor en vivo: hecho en la sesión 7, sin commit, falta entregarlo como ronda 006** (ver arriba).
 - **pygame: ronda 007.** Antes, comprobar sin instalar nada que haya una versión para Python 3.12 en Windows compatible con
   el entorno fijado; si solo se consigue por pip y mueve versiones, consultar al operador.
 - Luego el artefacto 16 (NetLogo), que se retrasa respecto a la meta de diciembre (aceptado por el operador). Queda
@@ -161,6 +180,18 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-03 11:46 -0500
+- Opción B lista para QA: suite completa en PASA tras las correcciones del revisor; tiempos de apertura del manual 07 medidos de nuevo (de 6–15 s a 3,6–5,6 s, sin separar el efecto del cambio del estado de la máquina); F-037 (statsmodels en el primer tick; afirmación de un mecanismo no medido) y F-038 (hallazgos del mapa) en `FAILURES.md`; entrega `.handoff/rondas/006-para_qa.md`; `CHANGELOG.md` y `ARTEFACTOS.md` al día. Sin commit: espera la aprobación del operador.
+
+### 2026-12-03 09:04 -0500
+- El revisor revisó la opción B: B-1 a B-5 **PASA**; la evidencia, **NO PASA** por redacción (H1: "congelaba la ventana" no se midió y es falso por la línea de comandos; H2–H7 menores; `gemelo/docs/informes/revision_B.md`). Corregido con su redacción; B-2 en los 27 casos de B-1; `comparar_con_cc92c26.py` en el repositorio (84 ensayos iguales). A pedido del operador, contexto guardado en "Para retomar" por si la sesión se corta. Sin commit.
+
+### 2026-12-03 07:19 -0500
+- El revisor verificó el mapa técnico: **NO PASA** (cifras correctas; 5 frases falsas, 9 de más, 4 faltantes; `gemelo/docs/informes/revision_mapa.md`). El divulgador lo corrigió con su redacción (107 filas); confirmadas I10 sin implementar y `TOLERANCIAS.md` con k = 20 sin versión nueva (C1 se mide con la escala anterior a J3); Agg en el oráculo es intencional (A2). El operador decide seguir con B y aceptar la deuda técnica hasta terminar el software (`ASSUMPTIONS.md`). **B en curso:** criterios B-1–B-5 declarados en `PLAN-MEJORAS.md` antes del código; `Simulacion.avanzar()`, `ArmadorDeCuadros`, `visor/fuentes.py`, `visor --en-vivo`; 43 pruebas nuevas (`tests/test_en_vivo.py`). Sin commit.
+
+### 2026-12-03 06:43 -0500
+- Apertura de la sesión 7 con el resumen de 5 líneas. El operador declara: "Tengo mucha deuda técnica" (`ASSUMPTIONS.md`). Elige hacer **primero un mapa técnico y luego B**: inventario mecánico de lo que usa el gemelo (imports con `ast`, notebook, entorno; hallazgo: `networkx` declarado y sin uso) y `gemelo/docs/divulgacion/08_mapa_tecnico.md` (divulgador) con una columna "¿Lo entiendo?" como línea base para medir su deuda técnica; luego, verificación del revisor. Sin commit.
 
 ### 2026-12-02 23:19 -0500
 - "Para retomar" al día con el cierre de la sesión 6: commit `37f2513`, manual del visor, Kaizen con la acción para la sesión 7, lecciones F-006 (recaídas) y F-036.

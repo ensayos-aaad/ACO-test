@@ -24,6 +24,30 @@ class Cuadro:
     asentadas: int
 
 
+class ArmadorDeCuadros:
+    """Arma los cuadros de a un tick. Lo usan ``cuadros()`` (con el ensayo ya corrido) y el visor en vivo (mientras
+    corre), así que los dos arman los cuadros con el mismo código (criterio B-2 de ``PLAN-MEJORAS.md``)."""
+
+    def __init__(self, mundo: Mundo, n_agentes: int) -> None:
+        self.id_verificadora = n_agentes + 1
+        self.pos: dict[int, Celda] = {i: mundo.inicio for i in range(1, n_agentes + 1)}
+        self.cuadros = [Cuadro(0, dict(self.pos), None, [0.0] * (mundo.ancho * mundo.alto), 0)]
+
+    def agregar_tick(self, movimientos: list[tuple[int, Celda]], feromona: list[float], asentadas: int) -> Cuadro:
+        """Aplica los movimientos de un tick y agrega el cuadro siguiente (el del estado al terminar ese tick)."""
+        for i, celda in movimientos:
+            self.pos[i] = celda
+        cuadro = Cuadro(
+            len(self.cuadros),
+            {i: c for i, c in self.pos.items() if i != self.id_verificadora},
+            self.pos.get(self.id_verificadora),
+            feromona,
+            asentadas,
+        )
+        self.cuadros.append(cuadro)
+        return cuadro
+
+
 def cuadros(mundo: Mundo, resultado, n_agentes: int) -> list[Cuadro]:
     """Reconstruye el estado tick a tick a partir del historial y la feromona registrados.
 
@@ -32,25 +56,14 @@ def cuadros(mundo: Mundo, resultado, n_agentes: int) -> list[Cuadro]:
     """
     if not resultado.feromona:
         raise ValueError("El ensayo no se corrió con 'registrar': no hay nada que dibujar")
-    id_verificadora = n_agentes + 1
-    pos: dict[int, Celda] = {i: mundo.inicio for i in range(1, n_agentes + 1)}
     por_tick: dict[int, list[tuple[int, Celda]]] = {}
     for tick, i, celda in resultado.historial:
         por_tick.setdefault(tick, []).append((i, celda))
-    vacia = [0.0] * (mundo.ancho * mundo.alto)
-    salida = [Cuadro(0, dict(pos), None, vacia, 0)]
+    armador = ArmadorDeCuadros(mundo, n_agentes)
     for t in range(resultado.ticks_total):
-        for i, celda in por_tick.get(t, []):
-            pos[i] = celda
         asentadas = resultado.serie[t]["asentadas"] if t < len(resultado.serie) else 0
-        salida.append(Cuadro(
-            t + 1,
-            {i: c for i, c in pos.items() if i != id_verificadora},
-            pos.get(id_verificadora),
-            resultado.feromona[t],
-            asentadas,
-        ))
-    return salida
+        armador.agregar_tick(por_tick.get(t, []), resultado.feromona[t], asentadas)
+    return armador.cuadros
 
 
 def feromona_maxima(resultado) -> float:

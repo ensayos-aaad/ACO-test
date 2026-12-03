@@ -17,8 +17,6 @@ from __future__ import annotations
 from statistics import mean, pvariance
 from typing import Any, Iterable
 
-from statsmodels.stats.proportion import proportion_confint
-
 from ..madre import Madre
 from ..mundo import Mundo
 
@@ -78,6 +76,12 @@ def _numeros(filas: list[dict[str, Any]], clave: str) -> list[float]:
 
 def _tasa(exitos: int, n: int) -> dict[str, float]:
     """Proporción con su intervalo de confianza de Wilson al 95 %."""
+    # statsmodels se importa aquí y no arriba: arrastra pandas y scipy (≈ 4,3–4,7 s en frío, medido en la sesión 7). El
+    # motor importa este módulo en el primer tick, para medir el conocimiento de la madre, y la orden de la línea de
+    # comandos al arrancar; así, quien no pide intervalos de confianza no espera esa carga (opción B, criterio B-4;
+    # gemelo/docs/informes/evidencia_en_vivo.md).
+    from statsmodels.stats.proportion import proportion_confint
+
     bajo, alto = proportion_confint(exitos, n, alpha=0.05, method="wilson")
     return {"exitos": exitos, "n": n, "tasa": exitos / n, "ic95_bajo": float(bajo),
             "ic95_alto": float(alto)}

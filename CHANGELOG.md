@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [Sesión 7] — 2026-12-03 (Claude Opus 5.5 con su equipo de agentes; en curso, sin commit)
+### Añadido
+- **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (divulgador; 107 filas con dónde está cada pieza, qué es, por qué está y una columna "¿Lo entiendo?" para el operador), a raíz de "Tengo mucha deuda técnica" (`ASSUMPTIONS.md`). Revisión: NO PASA, corregido con la redacción del revisor (`revision_mapa.md`); sin segunda pasada.
+- **Opción B, visor en vivo:** `python -m aco_gemelo visor --config ... --en-vivo` (solo motor determinista). `Simulacion.avanzar()` (un tick; `correr` es su bucle), `ArmadorDeCuadros`, `visor/fuentes.py`, reproductor que crece. 68 pruebas nuevas (`tests/test_en_vivo.py`). Evidencia y mediciones en `gemelo/docs/informes/` (`evidencia_en_vivo.md`, `medir_en_vivo.py`, `medir_apertura.py`, `comparar_con_cc92c26.py`). Entrega a QA: `.handoff/rondas/006-para_qa.md`.
+### Corregido
+- F-037: el primer tick de un proceso cargaba statsmodels, pandas y scipy (≈ 4,3–4,7 s); ahora statsmodels se importa al calcular un intervalo. El arranque de la orden baja de ≈ 6,5 s a ≈ 0,6 s (revisor); tiempos de apertura del manual 07 medidos de nuevo. La evidencia de B afirmaba un mecanismo no medido ("congelaba la ventana"): corregida con la redacción del revisor (`revision_B.md`, H1–H7).
+### Hallazgos sin corregir (decide el operador)
+- F-038: I10 sin implementar; `oraculo/TOLERANCIAS.md` con k = 20 sin versión nueva tras J3 (C1 se mide con la escala vieja); dependencias del entorno sin uso (`networkx`).
+### Resultados
+- B-1 a B-5 PASA (revisor). 434 pruebas del gemelo + 7 del oráculo + 125 de QA en PASA; `comparar.py --completo` PASA; 84 ensayos iguales al motor de `cc92c26`.
+
 ## [Sesión 6] — 2026-12-02 (Claude Opus 5.5 con su equipo de agentes y Gemini como QA externo)
 ### Añadido
 - Decisión K (`DECISIONES-PRUEBA.md`) y bloque F del plan: interfaz gráfica para ver la colonia, en el orden A (repetición) → B (en vivo) → pygame → NetLogo.

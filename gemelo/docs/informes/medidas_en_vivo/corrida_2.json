@@ -1,0 +1,104 @@
+{
+  "metodo": {
+    "python": "3.12.7",
+    "matplotlib": "3.9.2",
+    "tk": 8.6,
+    "sistema": "Windows-10-10.0.18363-SP0",
+    "procesador": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "fecha": "2026-12-03 07:40 -0500"
+  },
+  "default": {
+    "semilla": 0,
+    "costo_tick": {
+      "ticks": 336,
+      "mediana_ms": 2.53,
+      "p95_ms": 5.31,
+      "max_ms": 7.74
+    },
+    "ventana": {
+      "primer_cuadro_ms": 708.5,
+      "pantalla": [
+        1366,
+        768
+      ],
+      "ventana": [
+        572,
+        648
+      ],
+      "controles_visibles": true,
+      "velocidades": {
+        "1": {
+          "cuadros": 8,
+          "calculados_en_el_momento": 8,
+          "segundos": 8.122,
+          "cuadros_por_s": 0.98
+        },
+        "2": {
+          "cuadros": 12,
+          "calculados_en_el_momento": 12,
+          "segundos": 6.146,
+          "cuadros_por_s": 1.95
+        },
+        "4": {
+          "cuadros": 24,
+          "calculados_en_el_momento": 24,
+          "segundos": 6.08,
+          "cuadros_por_s": 3.95
+        },
+        "8": {
+          "cuadros": 45,
+          "calculados_en_el_momento": 45,
+          "segundos": 9.385,
+          "cuadros_por_s": 4.79
+        }
+      }
+    }
+  },
+  "aleatorio": {
+    "semilla": 0,
+    "costo_tick": {
+      "ticks": 339,
+      "mediana_ms": 2.7,
+      "p95_ms": 5.53,
+      "max_ms": 8.2
+    },
+    "ventana": {
+      "primer_cuadro_ms": 636.4,
+      "pantalla": [
+        1366,
+        768
+      ],
+      "ventana": [
+        572,
+        648
+      ],
+      "controles_visibles": true,
+      "velocidades": {
+        "1": {
+          "cuadros": 8,
+          "calculados_en_el_momento": 8,
+          "segundos": 8.058,
+          "cuadros_por_s": 0.99
+        },
+        "2": {
+          "cuadros": 12,
+          "calculados_en_el_momento": 12,
+          "segundos": 6.321,
+          "cuadros_por_s": 1.9
+        },
+        "4": {
+          "cuadros": 24,
+          "calculados_en_el_momento": 24,
+          "segundos": 6.464,
+          "cuadros_por_s": 3.71
+        },
+        "8": {
+          "cuadros": 42,
+          "calculados_en_el_momento": 42,
+          "segundos": 6.006,
+          "cuadros_por_s": 6.99
+        }
+      }
+    }
+  }
+}
