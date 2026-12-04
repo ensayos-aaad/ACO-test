@@ -2,7 +2,9 @@
 
 Cada mutante cambia una sola cosa en una copia del gemelo (en una carpeta temporal; el repositorio no se toca) y corre
 contra esa copia solo el grupo de pruebas que debería detectarlo. Un mutante está "detectado" si al menos una prueba
-falla. m1–m10 son los de la evidencia; a, b y c son los de la revisión (``revision_pygame.md``, H1); m11 es el de H4.
+falla. m1–m10 son los de la evidencia; a, b y c son los de la revisión (``revision_pygame.md``, H1); m11 es el de H4;
+m12–m15 son los de P-7 (H1 de la ronda 008 de QA; m13 muta el visor Tk, m14 y m15 el reproductor; m15 es el r6 de la
+revisión de P-7).
 
 Uso, desde ``gemelo/``::
 
@@ -56,6 +58,26 @@ MUTANTES = {
     "c_rotulo_nunca_final": (VISOR, "texto_cuadro(self.fuente.resultado, cuadro, final)",
                              "texto_cuadro(self.fuente.resultado, cuadro, False)", "test_p1_los_mismos"),
     "m11_sin_repeticion_de_teclas": (VISOR, "        pygame.key.set_repeat(500, 33)\n", "", "test_p4_mantener"),
+    # P-7 (H1 de la ronda 008 de QA): el marcador de avance con 0 cuadros
+    "m12_pygame_marcador_a_la_derecha": (VISOR, "        x = b.x + b.width * self.reproductor.fraccion\n",
+                                         "        ultimo = self.reproductor.ultimo\n"
+                                         "        x = b.x + (b.width * self.reproductor.indice / ultimo if ultimo "
+                                         "else b.width)\n", "test_p7"),
+    "m13_tk_deslizador_a_la_derecha": ("aco_gemelo/visor/ventana.py",
+                                       "        tope = max(1, self.reproductor.ultimo)\n"
+                                       "        self.deslizador.configure(to=tope)\n"
+                                       "        self.deslizador.set(i if self.reproductor.ultimo else "
+                                       "self.reproductor.fraccion)\n",
+                                       "        self.deslizador.configure(to=self.reproductor.ultimo)\n"
+                                       "        self.deslizador.set(i)\n", "test_p7"),
+    "m14_fraccion_siempre_a_la_derecha": ("aco_gemelo/visor/reproductor.py",
+                                          "            return 1.0 if self.completo else 0.0\n",
+                                          "            return 1.0\n", "test_p7"),
+    # r6 de la revisión de P-7 (H1): a la derecha mientras se reproduce sin terminar
+    "m15_fraccion_a_la_derecha_reproduciendo": ("aco_gemelo/visor/reproductor.py",
+                                                "            return 1.0 if self.completo else 0.0\n",
+                                                "            return 1.0 if self.completo or self.reproduciendo "
+                                                "else 0.0\n", "test_p7"),
 }
 
 

@@ -106,4 +106,18 @@ Orden elegido por el operador: **A → B → pygame → artefacto 16 (NetLogo)**
   - **P-5 Casos límite:** límite 0, límite 1 y el último cuadro, en los dos modos, probados antes de entregar a QA (Kaizen de la S7).
   - **P-6 Sin efectos sobre lo demás:** pygame se importa solo al abrir este visor; el resto del gemelo y el visor Tk no cambian (suite completa, `comparar.py --completo` y `comparar_con_cc92c26.py` en PASA).
   - **Estado (2026-12-03 19:35 -0500):** código hecho; P-1 a P-6 en PASA según el revisor (`gemelo/docs/informes/revision_pygame.md`), que dio NO PASA a la prueba de P-1 (H1) y a textos, todo corregido (`evidencia_pygame.md`). Entregado a QA como ronda 008 (`.handoff/rondas/008-para_qa.md`). Se marca [x] cuando QA dé PASA.
+  - **Ronda 008 de QA (2026-12-03 22:25 -0500): PASA**, con H1 cosmético (en vivo, con 0 de 0 cuadros, el marcador de
+    avance abre a la derecha). El revisor (`gemelo/docs/informes/revision_qa008.md`) lo reprodujo y midió que el visor Tk
+    hace lo mismo (`ttk.Scale` con `from == to` pone el deslizador a la derecha): no es una diferencia entre visores. El
+    operador decidió corregirlo **en los dos visores** (2026-12-03 22:55 -0500). Criterio declarado antes del código
+    (2026-12-03 22:56 -0500):
+  - **P-7 Marcador de avance con 0 cuadros (H1 de QA 008).** Con `ultimo == 0`, el marcador queda **a la izquierda**
+    mientras el ensayo no ha terminado y **a la derecha** si ya terminó (límite 0 en vivo), en el visor Tk y en el
+    pygame. En los demás estados la posición no cambia (índice ÷ último). Se comprueba con una prueba de paridad Tk frente
+    a pygame en los estados medidos por el revisor (abrir, ▶|, ◀, límite 0 al abrir y con ▶), que falle sin la
+    corrección (un mutante por visor); suite completa, `comparar.py --completo` y `comparar_con_cc92c26.py` en PASA. Va
+    a QA como ronda 009; F3 se marca [x] cuando QA dé PASA.
+  - **Estado de P-7 (2026-12-03 23:38 -0500):** hecho en los dos visores (`Reproductor.fraccion`). Revisor: código PASA,
+    medido en pantalla; 2 hallazgos leves de la prueba, corregidos (`gemelo/docs/informes/revision_p7.md`). Mutantes
+    m12–m15 DETECTADO. Entrega `.handoff/rondas/009-para_qa.md`.
 

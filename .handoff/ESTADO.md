@@ -1,7 +1,7 @@
 # Estado del relevo
 
 TURNO: DESARROLLO
-RONDA: 007
+RONDA: 008
 
 <!-- Solo el operador cambia este archivo. Valores de TURNO: DESARROLLO | QA | OPERADOR. -->
 
@@ -10,7 +10,7 @@ RONDA: 007
 Las filas desde el 2026-11-25 14:52 las reconstruyó Claude el 2026-12-02 a pedido del operador, que no había llenado el
 historial al cambiar el turno. La hora es la de la entrega o del reporte de cada ronda (`rondas/`), no la hora exacta del
 cambio de turno. `TURNO` y `RONDA` no se tocaron.
-Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -0500 y después del reporte 007), a pedido del operador y con el mismo criterio.
+Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -0500 y después del reporte 007), a pedido del operador y con el mismo criterio. Las de la ronda 008, el 2026-12-03 a las 23:40 -0500, igual.
 
 | Fecha y hora | Turno | Ronda | Nota |
 |---|---|---|---|
@@ -30,3 +30,5 @@ Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -
 | 2026-12-03 12:32 -0500 | DESARROLLO | 006 | Reporte de QA **PASA** (11 PASA · 0 NO PASA · 0 NO PROBADO; 22 pruebas nuevas, 147 en total; H1 y H2 leves, no bloqueantes). El revisor los reprodujo (`revision_qa006.md`); el operador decidió corregirlos (F-039). |
 | 2026-12-03 14:05 -0500 | QA | 007 | Entrega `007-para_qa.md`: corrección de H1, H2 y O1 (fuente en vivo un tick por delante). Commit `596ce0f`, aprobado por el operador; `c22959a` solo anota el commit en la entrega. Revisión interna previa: `revision_r007.md`. |
 | 2026-12-03 15:02 -0500 | DESARROLLO | 007 | Reporte de QA **PASA** (9 PASA · 0 NO PASA · 0 NO PROBADO; 0 hallazgos nuevos; 10 pruebas nuevas, 157 en total). **Opción B cerrada.** |
+| 2026-12-03 21:12 -0500 | QA | 008 | Entrega `008-para_qa.md`: visor pygame (F3 de la decisión K). Commit `30e92d2`, aprobado por el operador. Revisión interna previa: `revision_pygame.md`. |
+| 2026-12-03 22:25 -0500 | DESARROLLO | 008 | Reporte de QA **PASA** (12 PASA · 0 NO PASA · 0 NO PROBADO; 18 pruebas nuevas, 175 en total; H1 cosmético: el marcador de avance con 0 cuadros). El revisor lo reprodujo y midió que el visor Tk hacía lo mismo (`revision_qa008.md`); el operador decidió corregirlo en los dos visores (P-7, ronda 009). |

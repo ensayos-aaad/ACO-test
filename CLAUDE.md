@@ -56,7 +56,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
 
-## Para retomar (estado al 2026-12-03 19:37 -0500)
+## Para retomar (estado al 2026-12-03 23:41 -0500)
 
 **SESIÓN 7 (leer primero).** Lo de la sesión 7 está en el commit `7ae56b1` (aprobado por el operador), sobre `cc92c26`:
 - **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (107 filas, columna "¿Lo entiendo?" vacía, para el
@@ -109,8 +109,20 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
   - **19:35:** los 14 mutantes DETECTADO (tras tope de tics en el bucle nuevo de P-1, que m2 colgó); suite 533 + 7 +
     157 en PASA, comparadores PASA. Evidencia al día; **entrega `.handoff/rondas/008-para_qa.md` escrita**; registros al día
     (PLAN F3 con estado, ARTEFACTOS, CHANGELOG, adenda en KAIZEN S7).
-  - **Falta:** aprobación del operador para el commit (sin el `.pyc` de `gemelo/tests/__pycache__/`, H7), push, que el
-    operador pase el turno a QA (ronda 008). Después: manual del visor pygame (divulgador) y el artefacto 16 (NetLogo).
+  - **Commit `30e92d2` y push** (aprobado por el operador, "Commit y push"; sin el `.pyc`, H7). El operador pasó el turno a QA.
+  - **Ronda 008 de QA: PASA** (22:25; 18 pruebas nuevas, 175 en total; H1 cosmético: con 0 de 0 cuadros en vivo, el
+    marcador de avance abría a la derecha). El revisor (`revision_qa008.md`) midió que el visor Tk hacía lo mismo (QA
+    decía lo contrario). **El operador decidió corregirlo en los dos visores** (22:55): criterio P-7 en `PLAN-MEJORAS.md`.
+  - **P-7 hecho, sin commit (23:41):** `Reproductor.fraccion` (regla única), `pygame_visor._controles`,
+    `ventana.mostrar` (tope ≥ 1); 3 pruebas P-7 en `test_pygame.py` (Tk con `coords()`, pygame con píxeles); mutantes
+    m12–m15 DETECTADO. Suite 536 + 7 + 175, comparadores y 17 mutantes en PASA (22:58–23:21, antes de corregir la
+    prueba). Revisor (`revision_p7.md`): código PASA; H1 y H2 leves de la prueba, corregidos sin otra pasada.
+    **Entrega `.handoff/rondas/009-para_qa.md` escrita**; registros al día (PLAN, CHANGELOG, ARTEFACTOS, filas 008 de
+    `ESTADO.md`).
+  - **Falta:** aprobación del operador para el commit (con él, decidir H7: `git rm --cached` del `.pyc` versionado
+    `gemelo/tests/__pycache__/test_entorno...pyc`; los `.pyc` de `referencia/` no se tocan), anotar el hash en la
+    entrega 009 y que el operador pase el turno a QA. Tras PASA de la 009: F3 [x], manual del visor pygame
+    (divulgador + revisor) y el artefacto 16 (NetLogo).
   - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
 - El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
 
@@ -216,6 +228,12 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-03 23:41 -0500
+- Ronda 008 de QA: **PASA**, con H1 cosmético (marcador de avance con 0 cuadros). El revisor midió que el visor Tk hacía lo mismo (`revision_qa008.md`). El operador decide corregirlo en los dos visores: criterio P-7 declarado antes del código, `Reproductor.fraccion` como regla única, 3 pruebas y 4 mutantes. Revisor: código PASA, 2 hallazgos leves de la prueba, corregidos (`revision_p7.md`). Entrega `.handoff/rondas/009-para_qa.md`. Sin commit: espera la aprobación del operador.
+
+### 2026-12-03 21:12 -0500
+- El operador aprueba el commit y push de la ronda 008 ("Commit y push"): `30e92d2`. La entrega cita el commit. Falta que el operador pase el turno a QA en `.handoff/ESTADO.md`.
 
 ### 2026-12-03 19:37 -0500
 - Visor pygame listo para QA: 14 mutantes detectados (el bucle nuevo de P-1 colgó con m2 y se le puso tope de tics; adenda en `KAIZEN.md`), 533 + 7 + 157 pruebas en PASA, comparadores PASA. Entrega `.handoff/rondas/008-para_qa.md`; registros al día. Sin commit: espera la aprobación del operador.

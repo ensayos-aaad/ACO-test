@@ -41,6 +41,15 @@ class Reproductor:
         return self.indice == self.ultimo
 
     @property
+    def fraccion(self) -> float:
+        """Dónde va el marcador de avance, de 0 (izquierda) a 1 (derecha): índice ÷ último. Con un solo cuadro, a la
+        izquierda mientras vengan más (en vivo, al abrir) y a la derecha si ya no vendrán (en vivo con límite 0).
+        La usan los dos visores (criterio P-7; hallazgo H1 de la ronda 008 de QA)."""
+        if self.ultimo == 0:
+            return 1.0 if self.completo else 0.0
+        return self.indice / self.ultimo
+
+    @property
     def intervalo_ms(self) -> int:
         """Milisegundos entre dos cuadros a la velocidad actual."""
         return round(1000 / self.velocidad)

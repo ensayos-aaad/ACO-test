@@ -290,8 +290,7 @@ class VisorPygame:
             self._icono(nombre, r)
         b = self.barra_avance
         pygame.draw.rect(p, C["rejilla"], b, border_radius=5)
-        ultimo = self.reproductor.ultimo
-        x = b.x + (b.width * self.reproductor.indice / ultimo if ultimo else b.width)
+        x = b.x + b.width * self.reproductor.fraccion
         pygame.draw.circle(p, C["borde"], (x, b.centery), 8)
         texto = self.letra.render(self.texto_estado, True, C["texto"])
         p.blit(texto, texto.get_rect(center=self.linea_estado))

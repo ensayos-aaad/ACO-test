@@ -509,3 +509,84 @@ def test_p6_en_vivo_con_pygame_tambien_solo_con_el_motor_determinista(monkeypatc
     orden = ["visor", "--config", str(CONFIGS / "default.yaml"), "--en-vivo", "--pygame", "--motor", "hilos"]
     assert main(orden) == 2
     assert "--en-vivo usa el motor determinista" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------- P-7: el marcador de avance con 0 cuadros (H1 de QA 008)
+
+
+def test_p7_fraccion_del_reproductor():
+    """Índice ÷ último; con un solo cuadro, a la izquierda si vendrán más y a la derecha si no."""
+    assert Reproductor(1, completo=False).fraccion == 0.0
+    assert Reproductor(1, completo=True).fraccion == 1.0
+    r = Reproductor(5)
+    assert r.fraccion == 0.0
+    r.ir_a(2)
+    assert r.fraccion == 0.5
+    r.fin()
+    assert r.fraccion == 1.0
+
+
+def _posicion_tk(v):
+    """Fracción del deslizador del visor Tk medida en la pantalla, con ``coords()`` (revisión de P-7, H2): la x del
+    deslizador entre la de su extremo izquierdo y la del derecho. Los extremos se toman con el tope en 1 y se deja el
+    tope como estaba (cambiarlo no llama al comando del deslizador)."""
+    d = v.deslizador
+    tope = d.cget("to")
+    d.configure(to=1)
+    izquierda, derecha = d.coords(0)[0], d.coords(1)[0]
+    d.configure(to=tope)
+    assert derecha > izquierda, "el deslizador no tiene ancho: falta dibujar la ventana"
+    return (d.coords()[0] - izquierda) / (derecha - izquierda)
+
+
+def _posicion_pygame(v):
+    """Fracción del marcador del visor pygame, leída de los píxeles: el centro del círculo de color ``borde`` en la fila
+    central de la barra de avance."""
+    from aco_gemelo.visor.pygame_visor import C
+
+    b = v.barra_avance
+    xs = [x for x in range(max(0, b.x - 12), b.right + 12) if v.pantalla.get_at((x, b.centery))[:3] == C["borde"]]
+    assert xs, "no se ve el marcador"
+    return ((min(xs) + max(xs)) / 2 - b.x) / b.width
+
+
+IZQUIERDA, DERECHA, PROPORCIONAL = 0.0, 1.0, None
+
+
+@pytest.mark.parametrize("limite, pasos", [
+    # ▶ con 0 cuadros, antes del primer tic, sigue a la izquierda (revisión de P-7, H1); el segundo "alternar" pausa
+    (30, [("abrir", IZQUIERDA), ("alternar", IZQUIERDA), ("alternar", IZQUIERDA), ("siguiente", PROPORCIONAL),
+          ("anterior", PROPORCIONAL), ("siguiente", PROPORCIONAL), ("siguiente", PROPORCIONAL),
+          ("inicio", PROPORCIONAL)]),
+    (0, [("abrir", DERECHA), ("alternar", DERECHA), ("siguiente", DERECHA)]),
+])
+def test_p7_el_marcador_en_vivo_igual_en_los_dos_visores(raiz, limite, pasos):
+    """En vivo, con 0 de 0 cuadros y el ensayo sin terminar, el marcador va a la izquierda en los dos visores (también
+    con ▶ pulsado antes del primer tic); con límite 0 (el ensayo abre terminado), a la derecha. En los demás estados,
+    índice ÷ último (P-7). Tk se mide con ``coords()`` y pygame con píxeles."""
+    from aco_gemelo.visor.ventana import Visor
+
+    datos, config = _ensayo("default", 0, limite=limite)
+    mundo_tk = crear_mundo(datos, 0)
+    tk_v = Visor(raiz, mundo_tk, titulo="prueba", fuente=EnsayoEnVivo(mundo_tk, config), ajustar_a_pantalla=False)
+    raiz.attributes("-alpha", 0.0)
+    raiz.update()  # una sola vez, en pausa: dispone el deslizador; después ``coords()`` no necesita otro update
+    mundo_pg = crear_mundo(datos, 0)
+    pg_v = _visor(EnsayoEnVivo(mundo_pg, config), mundo_pg)
+    tolerancia = 2 / pg_v.barra_avance.width
+    for accion, esperada in pasos:
+        if accion != "abrir":
+            getattr(tk_v, accion)()
+            getattr(pg_v, accion)()
+        r = pg_v.reproductor
+        assert (r.indice, r.ultimo, r.reproduciendo) == (tk_v.reproductor.indice, tk_v.reproductor.ultimo,
+                                                          tk_v.reproductor.reproduciendo), accion
+        if esperada is PROPORCIONAL:
+            assert r.ultimo > 0, accion
+            esperada = r.indice / r.ultimo
+        else:
+            assert r.ultimo == 0, accion
+        assert _posicion_tk(tk_v) == pytest.approx(esperada, abs=tolerancia), accion
+        assert _posicion_pygame(pg_v) == pytest.approx(esperada, abs=tolerancia), accion
+    if tk_v._temporizador is not None:
+        raiz.after_cancel(tk_v._temporizador)

@@ -149,8 +149,12 @@ class Visor:
                             texto_cuadro(self.resultado, cuadro, final))
         self._repintar()
         self._moviendo_deslizador = True
-        self.deslizador.configure(to=self.reproductor.ultimo)
-        self.deslizador.set(i)
+        # Con un solo cuadro, `ttk.Scale(from_=0, to=0)` pondría el deslizador a la derecha aunque vengan más: el tope
+        # es al menos 1 y la posición sale de `fraccion`, la misma regla que el visor pygame (P-7, H1 de QA 008).
+        # Moverlo sigue pasando por `ir_a`, que recorta al rango calculado.
+        tope = max(1, self.reproductor.ultimo)
+        self.deslizador.configure(to=tope)
+        self.deslizador.set(i if self.reproductor.ultimo else self.reproductor.fraccion)
         self._moviendo_deslizador = False
         self.boton_reproducir.configure(text="⏸" if self.reproductor.reproduciendo else "▶")
         estado = "reproduciendo" if self.reproductor.reproduciendo else "en pausa"

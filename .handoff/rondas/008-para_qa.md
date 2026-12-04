@@ -1,8 +1,8 @@
 # Ronda 008 — entrega de Desarrollo a QA
 
 - **Fecha y hora:** 2026-12-03 19:35 -0500
-- **Commit base:** `6ea8c5d`. Los cambios de esta ronda van en un commit propio, que solo se hace si el operador lo aprueba
-  antes de pasarte el turno. Si se aprueba, una línea posterior en este archivo citará ese commit.
+- **Commit base:** `6ea8c5d`. **Los cambios de esta ronda están en el commit `30e92d2`**, aprobado por el operador
+  ("Commit y push") antes de pasarte el turno. Esta línea se agregó en un commit posterior que solo toca registros.
 - **Quién entrega:** Claude (orquestadora)
 - **Revisión interna previa:** el revisor revisó el visor (`gemelo/docs/informes/revision_pygame.md`, 18:45–18:58 -0500).
   - Código: **PASA** en P-1 a P-6.
