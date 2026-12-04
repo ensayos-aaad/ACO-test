@@ -1,0 +1,65 @@
+@startuml brujula_flujo_partes
+title BRÚJULA — quién hace qué en cada paso (ACUERDO.md v0.2)
+|#fff2cc|Operador|
+start
+:«retomemos» (a la IA de turno);
+|#dae8fc|Claude y revisor|
+:Resumen de 5 líneas\n(la IA de turno; aquí, Claude);
+|Operador|
+if (¿Algo nuevo o cambio de arquitectura?) then (sí)
+  :RONDA: D-NNN;
+  |Claude y revisor|
+  :D1. Preguntas de diseño (01);
+  |Operador|
+  :Responde cada pregunta\n(«no lo entiendo» vale);
+  |Claude y revisor|
+  :D2. Propuesta + diagramas (02 lista sus sha256)\nhuella · SOBRE;
+  |Operador|
+  :Anota HUELLA de 02 · TURNO: QA\npega el SOBRE;
+  |#d5e8d4|Gemini|
+  :D3. Propuesta A CIEGAS (03)\nda la huella de 03;
+  |Operador|
+  :Anota HUELLA de 03\n(antes de que Gemini abra 02);
+  |Gemini|
+  :D4. Comprueba la huella de 02\nCrítica (04) · SOBRE;
+  |Operador|
+  :TURNO: DESARROLLO · pega el SOBRE;
+  |Claude y revisor|
+  :D5. Crítica de Claude (05);
+  #e1d5e7:D6. revisor: hechos y huellas de 02 y 03 (06);
+  repeat
+    :D7. Acuerdo consolidado (07) · SOBRE;
+    |Operador|
+    :TURNO: QA · pega el SOBRE;
+    |Gemini|
+    :Visto en su archivo 07b · SOBRE;
+    |Operador|
+  repeat while (D8. ¿Apruebas diagramas y criterios?) is (cambios / «no lo entiendo»\nTURNO: DESARROLLO) not (sí · TURNO: DESARROLLO)
+endif
+repeat
+  |Claude y revisor|
+  repeat
+    repeat
+      :Criterios declarados ANTES del código\n→ código y pruebas;
+    repeat while (¿El revisor da PASA?) is (no) not (sí)
+    :Entrega NNN-para_qa.md · SOBRE\nlista de archivos + revisar_privado.py;
+    |Operador|
+  repeat while (¿Apruebas el commit?) is (no: cambios) not (sí)
+  |Claude y revisor|
+  :Claude hace el commit aprobado;
+  |Operador|
+  :RONDA: NNN · TURNO: QA · pega el SOBRE;
+  |Gemini|
+  :Ronda de QA en copia %TEMP%\nreporte + pruebas_qa · SOBRE;
+  |Operador|
+  :TURNO: DESARROLLO · pega el SOBRE;
+  |Claude y revisor|
+  #e1d5e7:revisor reproduce cada hallazgo\nClaude propone corregir o anotar;
+  |Operador|
+repeat while (¿Se corrige algo?) is (sí: ronda nueva NNN+1) not (no: PASA)
+|Claude y revisor|
+:Cierre: registros, baúl, Kaizen\n«Para retomar» · pide el commit;
+|Operador|
+:Aprueba el commit (Claude lo hace);
+stop
+@enduml

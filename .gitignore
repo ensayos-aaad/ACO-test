@@ -1,3 +1,22 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Privacidad (bloque G12 de PLAN-MEJORAS.md): nada de claves, credenciales ni configuración local
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+client_secret*.json
+*secrets*.yml
+*secrets*.yaml
+token.json
+*.keystore
+*.jks
+.netrc
+.claude/settings.local.json

@@ -124,3 +124,62 @@ Orden elegido por el operador: **A → B → pygame → artefacto 16 (NetLogo)**
     (191 en total), reproducidas por la orquestadora (2026-12-04 12:21 -0500). **F3 cerrado.** El manual del visor pygame
     (sección nueva del manual 07) va con el cierre.
 
+
+## G. Método: diseño antes del código, Gemini como par de diseño y menos carga para el operador (decisión L de `DECISIONES-PRUEBA.md`)
+
+Propuesto por Claude a partir de ideas del operador (2026-12-04, conversación previa al plan de NetLogo) y **aprobado por
+el operador** ("procede", 2026-12-04 14:47 -0500). Se prueba primero en un **piloto, la ronda de diseño D-001 (NetLogo)**;
+queda fijo solo con la ADR-005, tras la retrospectiva del piloto.
+
+- [ ] **G1 Diagramas antes del código.** draw.io es la fuente (`diagramas/drawio/`), exportado a PNG (`diagramas/png/`,
+  sin `-e`: con el diagrama incrustado el PNG sale ilegible). En los diagramas clave (secuencias y lo que pasa por una
+  puerta), respaldo en PlantUML (`diagramas/respaldo/`, `.puml` + PNG) y en Mermaid dentro del `.md`. Tres tipos:
+  componentes, secuencia y estados. Cada elemento marcado EXISTE (archivo:línea) / NUEVO / POR DECIDIR. Obligatorio en
+  bloques y artefactos nuevos y en cambios de arquitectura. El operador aprueba diagrama y criterios juntos, con una
+  columna "¿Lo entiendo?"; sin aprobación no hay código; si al implementar el diagrama tiene que cambiar, se consulta.
+  Criterio fijo de cada bloque: "el código hace lo que dice el diagrama aprobado" (revisor y QA). Al cerrar, se conserva
+  el aprobado y se agrega el de lo que quedó. `diagramas/exportar.py` vuelve a exportar y detecta PNG viejos. Solo se
+  dibuja lo nuevo; los diagramas del gemelo existente van al baúl (decisión L1).
+- [ ] **G2 Gemini como par de diseño.** Rondas D-NNN en `.handoff/diseno/` (8 pasos, `.handoff/diseno/README.md` y
+  `diagramas/BRUJULA.md`: preguntas → propuesta de Claude con su huella sha256, que el operador anota en `HUELLA` de
+  `ESTADO.md` → propuesta de Gemini a ciegas, cuya huella el operador anota antes de que Gemini abra la de Claude →
+  crítica de Gemini → crítica de Claude → revisión de hechos de las dos, con las dos huellas recomprobadas → acuerdo
+  consolidado → decisión del operador). Gemini no decide y no hace commit; escribe solo sus archivos de
+  `.handoff/diseno/D-NNN/` y solo en su turno (lugares de escritura: `.handoff/ACUERDO.md`, sección 3).
+- [ ] **G3 Sobres cerrados.** Los mensajes entre las IA los escribe quien envía, en texto plano y completo; el operador los
+  pega sin editar. El sobre apunta a archivos (lee X, escribe Y, terminas cuando Z) y lleva identificador y huella, que
+  quien recibe copia en la primera línea de su archivo. La verdad está en los archivos.
+- [ ] **G4 Carga del operador.** `ESTADO.md` con `PASO` y `TE TOCA HACER` (una acción), que escribe Claude en su turno
+  (cuando termina Gemini, Claude lo pasa al recibir el turno); `TURNO`, `RONDA` y `HUELLA`, solo el operador. Cuatro puertas de decisión
+  (preguntas de diseño, acuerdo, commit, desacuerdos), cada una con una pregunta, opciones y recomendación. "No lo
+  entiendo" es una parada válida. `relevo.py` (opcional), después del piloto.
+- [ ] **G5 Armonía.** Papeles fijos; nadie habla en nombre de otro; se critica la propuesta, no al autor, con evidencia;
+  la última palabra técnica la tienen los datos, medidos por el revisor; una sola ronda abierta a la vez.
+- [ ] **G6 Baúl de ideas en remojo** (`BAUL.md`): separado de `IDEAS.md` y de `FAILURES.md`; nada se borra; se repasa en
+  cada retrospectiva y cuando algo bloquea.
+- [ ] **G7 Kaizen, indicadores nuevos:** desviaciones respecto del diagrama aprobado; veces de "no lo entiendo" y vueltas;
+  errores de relevo; efecto de las rondas de diseño en los hallazgos de QA; entradas del baúl promovidas, en remojo y
+  descartadas.
+- [ ] **G8 Orden:** (1) aprobación ✅; (2) estructura: baúl, plan, `.handoff/diseno/` y plantillas, `diagramas/`,
+  manual del operador, bitácora, prompt de Gemini en borrador, `.gitignore` — hecha; revisor NO PASA
+  (`revision_bloque_G.md`), corregida (2026-12-04), falta la segunda pasada; (2b) commit de la estructura, con
+  aprobación; (3) piloto D-001; (4) retrospectiva en `KAIZEN.md` y ajuste en `USO-DEL-PROTOCOLO.md` §7; (5) ADR-005 y
+  `.handoff/README.md`; (6) commit del piloto y de la ADR-005, con aprobación. Entre (2) y (2b) se firmó el acuerdo de
+  trabajo de las tres partes (`.handoff/ACUERDO.md`), que ya rige.
+- [ ] **G9 Manual del operador** (`MANUAL-OPERADOR.md`): caché de preguntas rápidas por situación, respuestas de 3
+  líneas como máximo que apuntan a archivos; cada pregunta de proceso nueva se agrega al cerrar la sesión; lo verifica el
+  revisor. Kaizen: aciertos y fallos de la caché.
+- [ ] **G10 Cortes de sesión sin trabajo perdido.** Punto de guardado al cerrar cada paso ("Para retomar"); los informes
+  de los agentes, a archivo apenas llegan; los reportes de Gemini, por secciones y marcados "INCOMPLETO" si se cortan;
+  antes de una tarea larga se avisa cuánto tarda. Sin commit automático.
+- [ ] **G11 Señal `uso N`.** El operador lee `/usage` y escribe `uso N`. Para Claude (consulta a la documentación de Claude Code,
+  2026-12-04): el porcentaje del plan solo llega al script de la línea de estado (`rate_limits.five_hour.used_percentage`);
+  ni las órdenes, ni los hooks, ni las variables de entorno lo exponen. Un script de línea de estado podría escribirlo en un
+  archivo que Claude lea: cambia la configuración, va al baúl (B-016) y no se toca sin aprobación. Quien recibe `uso N`
+  aplica la regla (menos de 80 %, normal; 80–89 %, nada largo; 90 % o más, cierre de emergencia) y, si es su turno,
+  anota una línea en `.handoff/BITACORA-SESION.md`; si no lo es, la anota quien tenga el turno siguiente, con la hora en
+  que se recibió. Antes de una tarea larga, la IA pide el número.
+- [ ] **G12 Privacidad.** Nada privado en el repositorio (claves, tokens, `.env`, credenciales, configuración local,
+  datos personales, capturas con escritorio u otras ventanas). `.gitignore` ampliado; antes de cada commit, lista
+  explícita de archivos (sin `git add -A` ni `.`) y escaneo de patrones (`herramientas/revisar_privado.py`). Si algo se
+  filtra: primero se cambia la clave, luego se limpia (decide el operador).

@@ -142,3 +142,18 @@ pyqtgraph, Panel/Bokeh, Streamlit, Dash, Mesa y Dear PyGui.
 | K6 | Cómo se agrega pygame (2026-12-03 15:30 -0500) | ✅ **pip, fijado** (`pip: [pygame==2.6.1]` en `gemelo/environment.yml`, con `pip=26.2.2`), elegido por el operador<br>❌ conda-forge: su simulación (`conda install --dry-run`) cambiaba openssl, libtiff y pillow, pasaba Python al canal conda-forge, quitaba jpeg y agregaba 38 paquetes · ❌ entorno aparte solo para pygame (duplica el entorno y la guía) · ❌ saltar pygame e ir a NetLogo | `defaults` no tiene pygame. La rueda de pip 2.6.1 cp312 win_amd64 trae sus DLL (SDL 2.28.4) y no declara dependencias. Instalado a las 15:37: `pip freeze` y `conda list --export`, antes y después, difieren solo en pygame |
 
 No son artefactos nuevos de `ARTEFACTOS.md` (el avance sigue siendo 45/49): son un bloque aparte del plan.
+
+## L. Ronda 5 — método de trabajo antes de NetLogo (bloque G de `PLAN-MEJORAS.md`)
+
+2026-12-04. Ideas del operador en la conversación previa al plan de NetLogo (diagramas antes del código, Gemini en la
+toma de decisiones, evitar el "teléfono roto", baúl de ideas, manual de consulta rápida, cortes de sesión, privacidad);
+propuestas de Claude con las opciones que siguen. **Aprobadas por el operador** ("procede", 2026-12-04 14:47 -0500), que
+aceptó las 4 recomendaciones de Claude.
+
+| ID | Decisión | Opciones | Por qué |
+|---|---|---|---|
+| L1 | ¿Diagramas también del gemelo existente? | ✅ **Solo lo nuevo**; lo existente, al baúl<br>❌ Dibujar también lo existente ahora (deuda que se paga, pero retrasa NetLogo) | Lo nuevo es donde se evita deuda; lo existente ya tiene código, pruebas y el mapa técnico 08 |
+| L2 | ¿Cómo se asegura que Gemini proponga a ciegas? | ✅ **Huella sha256** de la propuesta de Claude anotada en `ESTADO.md` antes del turno de Gemini, más la declaración de Gemini<br>❌ Solo la declaración de Gemini | La huella permite detectar, hasta el paso 6, si Claude retocó su propuesta tras leer la de Gemini (redacción corregida el 2026-12-04, P1 de `revision_bloque_G3.md`; decía "impide"); que Gemini no la lea sigue dependiendo de su declaración |
+| L3 | ¿Dónde van los diagramas? | ✅ **`diagramas/` en la raíz**<br>❌ `gemelo/docs/diagramas/` | Cubren el método y el gemelo, no solo el gemelo |
+| L4 | ¿Consultar si Claude Code puede leer el uso del plan (barra de estado o *hook*)? | ✅ **Sí, antes del piloto**<br>❌ No: queda solo la señal `uso N` del operador | Si se puede, la medición deja de depender del operador |
+| L5 | Herramienta de diagramas | ✅ **draw.io** (fuente) + PNG; respaldo PlantUML y Mermaid en los clave (pedido del operador)<br>❌ Solo Mermaid (depende de que algo lo dibuje) · ❌ Mermaid a PNG con `mermaid-cli` (instalaría un Chromium) | draw.io 29.6.1 y el `plantuml.jar` de la extensión de VS Code exportan PNG sin instalar nada (comprobado 2026-12-04 14:37); `draw.io -e` da un PNG ilegible |

@@ -3,6 +3,10 @@
 Este proyecto se trabaja bajo el método definido en @PROMPT-ZERO.md. Léelo completo al
 iniciar cada sesión y síguelo.
 
+**Acuerdo de trabajo firmado por el operador, Claude y Gemini** (v0.2, 2026-12-04; paso 0.6 (c), aprobado por el
+operador): @.handoff/ACUERDO.md. Si algo de este archivo choca con el acuerdo, se avisa al operador (acuerdo 4.11).
+Orientación en el proceso: `diagramas/BRUJULA.md`.
+
 Reglas que no se negocian:
 - referencia/ es SOLO LECTURA. Nunca la modifiques.
 - Una pregunta a la vez; ningún cambio de arquitectura sin aprobación explícita del operador.
@@ -32,7 +36,8 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 |-------------------|--------------------------------------------------------------|
 | `README.md`       | Portada: insignias de IA (Claude Opus 5.5), fases, mapa de documentos, uso de IA |
 | `LICENSE`         | GPL v3                                                       |
-| `CLAUDE.md`       | Este archivo: reglas permanentes, contexto e historial       |
+| `CLAUDE.md`       | Este archivo: reglas permanentes, contexto e historial; importa `.handoff/ACUERDO.md` |
+| `GEMINI.md`       | Lo que Antigravity carga solo: pide a Gemini leer el acuerdo, `ESTADO.md`, el reglamento y «Para retomar» |
 | `PROMPT-ZERO.md`  | Método de trabajo, criterios C1–C6 y tarea de la Sesión 0    |
 | `referencia/`     | Copia de solo lectura de `UdeA-IoT/ESP-ACO` @ `3c48648` (ver `PROCEDENCIA.md`) |
 | `CONTEXT.md`      | Inventario de la referencia, parámetros, oráculos, vacíos (I1–I16), NetLogo/hormigas (§5), agentes AIMA (§6), `resumen.pdf` (§7), enfoque del gemelo (§8) |
@@ -47,16 +52,20 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `ESTADO-PREHARDWARE.md` | Estado antes del hardware: avance, checklist de hallazgos, bloqueantes B1–B6 y exploraciones X1–X8 |
 | `KAIZEN.md`       | Retrospectivas de sesión (PROMPT-ZERO §4): 3 puntos + si se sostuvo lo anterior; recurrencia de fallas por tipo |
 | `IDEAS.md`        | Cuaderno de asociación libre del operador (sin filtro; las ideas no se corrigen) |
+| `BAUL.md`         | Baúl de ideas en remojo y señales pendientes (trabajo a futuro; nada se borra; bloque G6) |
+| `MANUAL-OPERADOR.md` | Respuestas rápidas para el operador, por situación (bloque G9) |
 | `USO-DEL-PROTOCOLO.md` | Evaluación del método de trabajo con IA en este proyecto (caso 3, junto a Irán–EE. UU. y la elección en Colombia): qué guió, qué evitó, qué salió mal |
-| `PLAN-MEJORAS.md` | Plan de correcciones y mejoras (bloques A–E) tras el análisis de Gemini; A1–A3 y C4 hechos |
-| `.handoff/`       | Relevo Desarrollo ↔ QA (Gemini): `README.md` (reglamento), `ESTADO.md` (turno), `rondas/`, `pruebas_qa/`, `plantillas/` (ADR-004) |
+| `PLAN-MEJORAS.md` | Plan de correcciones y mejoras: bloques A–E (análisis de Gemini), F (visores, cerrado) y G (método de diseño, en piloto) |
+| `.handoff/`       | Relevo Desarrollo ↔ QA (Gemini): `README.md` (reglamento), `ESTADO.md` (turno), `rondas/`, `pruebas_qa/`, `plantillas/` (ADR-004); `diseno/` (rondas de diseño D-NNN, piloto), `BITACORA-SESION.md` (señal `uso N`), **`ACUERDO.md`** (acuerdo de trabajo firmado por las tres partes) y `acuerdo/` (objeciones, cambios y `FIRMAS.md`) |
 | `.claude/agents/` | Agentes del equipo: `revisor` (solo lee), `experimentador` (experimentos y docs), `divulgador` (textos para no especialistas) |
 | `otras/`          | Trabajo de terceros: `gemini/` (Gemini, en la nube) y su análisis `ANALISIS-gemini-artefacto9.md` |
 | `oraculo/`        | El oráculo: ejecuta las celdas de los notebooks; `TOLERANCIAS.md` (declaradas antes) y `RESULTADOS.md` (C1–C5) |
 | `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
+| `diagramas/`      | Diagramas antes del código: `drawio/` (fuente), `png/`, `respaldo/` (PlantUML), `exportar.py` (bloque G1); **`BRUJULA.md`: el mapa de quién hace qué y "estás aquí"** |
+| `herramientas/`   | `revisar_privado.py`: escaneo de datos privados antes de cada commit (bloque G12) |
 
-## Para retomar (estado al 2026-12-04 13:35 -0500)
+## Para retomar (estado al 2026-12-04 18:44 -0500)
 
 **SESIÓN 7 (leer primero).** Lo de la sesión 7 está en el commit `7ae56b1` (aprobado por el operador), sobre `cc92c26`:
 - **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (107 filas, columna "¿Lo entiendo?" vacía, para el
@@ -129,27 +138,100 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
     `medir_apertura_pygame.py`), sección 9 del manual 07 (divulgador; también corrigió las notas 8.2/8.3 que P-7 dejó
     falsas). Revisor (`revision_manual_pygame.md`): NO PASA solo por texto (H1: "primer cuadro dibujado" no medía eso;
     H2–H9 leves); cifras y capturas PASA. Corregido con su redacción, sin otra pasada. Observación sin corregir: en
-    pygame la «i» se ve sin punto (letra `Font(None)`; arreglarlo es código). **Falta:** aprobación del commit.
+    pygame la «i» se ve sin punto (letra `Font(None)`; arreglarlo es código; `BAUL.md` B-001). **Commit `8af460a`**
+    (aprobado por el operador).
   - **Después, antes de planear NetLogo (pedido del operador, 2026-12-04):** una breve conversación de preguntas y
     respuestas, una a la vez, para no acumular deuda técnica; recién entonces se escribe el plan del artefacto 16 y sus
     criterios. Ya respondido: cómo se conecta NetLogo con Python (extensión `py`, NetLogo como mundo, `Agente` y
     `Madre` sin reescribir, adaptador `gemelo/netlogo/puente.py`, criterio de paridad propuesto; sin comprobar la
-    cadena `py:setup` → conda 3.12 ni el costo por tick).
+    cadena `py:setup` → conda 3.12 ni el costo por tick). También: un proceso determinista, sin hilos; NetLogo en lugar
+    de `ActorMundo` con mensajes PERCEPCION/ACCION; el enlace serial de la aspiradora (AIMA) como transporte posterior.
+    Abiertas (`BAUL.md` B-017–B-019): ¿las reglas del mundo las tiene NetLogo o NetLogo refleja al gemelo?
+  - **Bloque G, método nuevo (decisión L), aprobado por el operador ("procede", 14:47):** diagramas antes del código
+    (draw.io + PNG, respaldo PlantUML/Mermaid), Gemini como par de diseño en rondas D-NNN con propuestas a ciegas y
+    huella sha256, sobres cerrados, `PASO`/`TE TOCA HACER` en `ESTADO.md`, baúl, manual del operador, cortes de sesión
+    sin trabajo perdido, señal `uso N`, privacidad. Se prueba en el **piloto D-001 (NetLogo)**; queda fijo con la ADR-005.
+    L4 comprobado (agente de documentación de Claude Code): el porcentaje del plan solo lo ve el script de la línea de
+    estado; ni órdenes, ni hooks, ni variables lo exponen (B-016).
+  - **Paso 2 (estructura) hecho, sin commit (14:54):** `BAUL.md` (21 entradas), `.handoff/diseno/README.md` y plantillas
+    `diseno_*.md`, `.handoff/plantillas/prompt_gemini_diseno.md` (borrador), `diagramas/` con `exportar.py` (probado en
+    una copia: exporta draw.io y PlantUML; `--comprobar` detecta el PNG viejo), `herramientas/revisar_privado.py`
+    (detectaba los 6 positivos de muestra, que no se guardaron; el revisor encontró falsos negativos, H3; 0 en los 581
+    archivos versionados), `MANUAL-OPERADOR.md` v1, `.handoff/BITACORA-SESION.md`,
+    `.gitignore` ampliado, `PASO`/`TE TOCA HACER` en `ESTADO.md`, G1–G12 en `PLAN-MEJORAS.md`, L1–L5 en
+    `DECISIONES-PRUEBA.md`. **Falta:** revisión del revisor (estructura y manual), aprobación del commit (lista
+    explícita + escaneo) y luego el piloto D-001 (3 diagramas, preguntas, propuesta con huella, turno a Gemini).
+    Kaizen de la sesión 8 pendiente: no se dio el resumen de 5 líneas al abrir (F-004 otra vez).
+  - **Revisor (14:55–15:02, `gemelo/docs/informes/revision_bloque_G.md`): NO PASA** (H1 huella sin recomprobar tras leer
+    `03-*`; H2 escrituras fuera de turno; H3 falsos negativos del escáner; H4–H14 leves). **Corrección pendiente.**
+  - **Acuerdo de trabajo de las tres partes (pedido del operador): `.handoff/ACUERDO.md` v0.2 FIRMADO** por Claude
+    (15:27), Gemini (15:28) y el operador (15:31) sobre la huella `0b6de820…d575b` (`.handoff/acuerdo/FIRMAS.md`).
+    Rondas de objeciones: Gemini 10 + Claude 7, todas aceptadas (`acuerdo/cambios_v0.2.md`). No editar `ACUERDO.md`
+    sin versión nueva y firmas nuevas. **Falta (0.6, uno a la vez y con aprobación):** (a) ajustar `.handoff/README.md`;
+    (b) `GEMINI.md` y reducir `aco-test-qa.md`; (c) que `CLAUDE.md` importe el acuerdo. Luego, corregir el bloque G.
+  - **Paso 0.6 (a) hecho (15:46):** `.handoff/README.md` ajustado al acuerdo. **Paso 0.6 (b) hecho (15:53):** `GEMINI.md`
+    en la raíz (pide leer, no importa); Gemini redujo su regla global `aco-test-qa.md` a una línea (respaldo
+    `aco-test-qa.md.respaldo-2026-12-04`, huellas comprobadas por Claude) y comprobó que Antigravity carga `GEMINI.md` solo.
+    **Paso 0.6 (c) hecho (15:54):** `CLAUDE.md` importa el acuerdo (línea 6). **Pasos 0.6 cerrados.** Sigue: corregir
+    el bloque G (H1–H14 del revisor, más poner al día `.handoff/diseno/README.md` con la brújula v2), revisor, commit.
+  - **Brújula (pedido del operador, 15:33–15:44):** `diagramas/BRUJULA.md`, diagrama de flujo de quién hace qué con
+    "ESTÁS AQUÍ" (draw.io + PNG, respaldos PlantUML y Mermaid). Gemini encontró 6 diferencias con el acuerdo (todas
+    ciertas, corregidas: huella de 03 antes de D4, turnos y sobres de D7 y de QA, quién hace el commit, RONDA, D5/D6) y dio
+    conforme la versión 2 (`S-BRUJULA-02-R`). Se actualiza en cada paso. `.handoff/diseno/README.md` quedó detrás de la
+    brújula (huella de 03, turnos de D7): se pone al día con la corrección del bloque G.
+  - **Corrección del bloque G hecha, sin commit (16:04; detalle por hallazgo en `revision_bloque_G.md`, sección
+    "Corrección"):** `.handoff/diseno/README.md` reescrito con la brújula v2 (huella de 03 antes de D4, revisor recomprueba
+    02 y 03, turnos, papeles); campo `HUELLA` en `ESTADO.md`; escrituras solo en el propio turno (bitácora, prompt de
+    Gemini, G2, G4, G11); `revisar_privado.py` reescrito con `herramientas/test_revisar_privado.py` (27 passed; `--todo`:
+    607 archivos, versionados y nuevos, 0 hallazgos); `exportar.py` (reintento, huérfanos, huellas tras cada exportación,
+    sin `-X utf8` ya no falla); manual v2; baúl (H10); `.gitignore` (H11); G8 con el commit de la estructura (2b).
+    **Sigue:** segunda pasada del revisor; luego aprobación del commit (lista explícita + escáner tras `git add`).
+  - **Segunda pasada del revisor (16:05–16:10, `gemelo/docs/informes/revision_bloque_G2.md`): NO PASA** (N1: la corrección
+    de H1 afirmaba que la huella de 03 prueba la propuesta a ciegas, falso según L2; N3: el escáner leía el disco y no lo
+    preparado; N2: Gemini escribía en `07-acuerdo.md`, que es de Claude; N4–N12 leves). **Corregido (16:11–18:45, sin
+    commit; tabla por hallazgo en `revision_bloque_G2.md`):** Gemini da su visto en `07b-visto_gemini.md`; el escáner lee
+    `git show :<ruta>` (39 passed; `--todo` 608 archivos, 0); huérfanos también en `respaldo/`; brújula re-exportada
+    con "ESTÁS AQUÍ" de las 16:15; `.handoff/README.md` (N5, N6), plantillas (N10, N11), manual (N8), baúl (N9).
+    La sesión se cortó por el límite de uso después de las 16:15 (el operador avisó en el chat "Voy en 100 %"; no hubo
+    `uso N` y la bitácora está vacía); se retomó a las 18:44.
+  - **Tercera pasada del revisor (18:46–18:51, `revision_bloque_G3.md`): NO PASA leve** (P1 otra afirmación de más sobre
+    las huellas; P2 puntos ciegos del escáner sin declarar; P3–P10 textos). **Corregido con su redacción (desde las 18:53,
+    sin otra pasada):** las huellas detectan solo hasta el paso 6 (README, manual, L2); el escáner ve valores con
+    comentario detrás y declara el resto (41 passed; `--todo` 609 archivos, 0, rc 0); borrados no se cuentan; cabeceras
+    de 01 y 04; brújula versión 3 (**Gemini no la ha revisado**); B-015 = 12; "Dónde quedamos" al día.
+    **Sigue:** aprobación del commit por el operador (lista explícita + escáner tras `git add`). **Avisos para el operador:** `ACUERDO.md` firmado sigue diciendo "BORRADOR…
+    todavía no lo firma nadie" (cambiarlo exige versión nueva y firmas); lo de N2 se resolvió alineando los documentos
+    al acuerdo, sin tocarlo (4.11).
   - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
 - El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
+
+Afirmación → fuente (bloque G y acuerdo, sesión 8; acción vigente de `KAIZEN.md`, H14 de `revision_bloque_G.md`):
+
+| Afirmación | Tipo | Fuente |
+|---|---|---|
+| Acuerdo v0.2 firmado por las tres partes sobre `0b6de820…` | dato | `.handoff/acuerdo/FIRMAS.md`; `sha256sum .handoff/ACUERDO.md` (18:45: `0b6de82085ec…`) |
+| Escáner: 41 passed; `--todo` 609 archivos, 0 posibles datos privados, rc 0 | cifra | `pytest herramientas` y `revisar_privado.py --todo`, 2026-12-04 18:53 |
+| Los dos diagramas de la brújula al día | dato | `diagramas/exportar.py --comprobar`, rc 0, 18:45 |
+| El escáner lee lo preparado, no el disco | mecanismo | `herramientas/revisar_privado.py` (`leer_preparado`); prueba `test_lee_lo_preparado_y_no_el_disco` |
+| La huella de 03 no prueba que Gemini escribió a ciegas | mecanismo | `DECISIONES-PRUEBA.md` L2; N1 de `revision_bloque_G2.md` |
+| Hallazgos y veredictos de las tres pasadas | dato | `gemelo/docs/informes/revision_bloque_G.md`, `revision_bloque_G2.md` y `revision_bloque_G3.md` |
+| La sesión se cortó por el límite de uso | dato | mensaje del operador en el chat ("Voy en 100 %"); no medido por Claude |
+| Pruebas 536 + 7 + 191 | cifra | `.handoff/rondas/009-reporte_qa.md`, línea 10 |
 
 
 **Dónde quedamos.** Fase 1 del gemelo de software casi completa: 15 de 17 artefactos hechos (1, 3–15 y 17; el 2,
 protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA (92 %)**. Guía de reproducción en
 `gemelo/REPRODUCIR.md`. Bloques A, B + C y D del plan cerrados. **Desde el 2026-11-25 se trabaja en pares con QA externo
-(Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `37f2513`.
+(Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `8af460a`.
 
 **Relevo con QA** (`.handoff/rondas/`), todas cerradas con commit:
 - 000 prueba en seco: PASA · 001 semillas y reproducibilidad: NO PASA (F-029, regresión de Claude que el revisor no vio)
   · 002 correcciones: PASA · 003 guía de reproducción (artefacto 17): PASA · 004 visor de repetición: NO PASA (F-034)
-  · 005 correcciones del visor: **PASA**.
-- Pruebas: **366 del gemelo + 7 del oráculo** en PASA; las **125 de QA** (`.handoff/pruebas_qa/`) pasan y se quedan ahí
-  como regresión de QA, **sin incorporar** a `gemelo/tests/` (recomendación de la orquestadora). Nada publicado cambió.
+  · 005 correcciones del visor: PASA · 006 visor en vivo: PASA · 007 correcciones: PASA · 008 visor pygame: PASA
+  · 009 marcador de avance (P-7): **PASA** (detalle arriba, en "Para retomar").
+- Pruebas (última corrida completa, la de QA en la ronda 009, `.handoff/rondas/009-reporte_qa.md`): **536 del gemelo + 7
+  del oráculo + 191 de QA** en PASA. Las de QA se quedan en `.handoff/pruebas_qa/` como regresión de QA, **sin
+  incorporar** a `gemelo/tests/`. Desde entonces solo cambiaron documentos y `herramientas/` (41 pruebas propias).
 
 **Criterios de PROMPT-ZERO** (`oraculo/RESULTADOS.md`): C1 PASA · C2 PASA · **C3 NO PASA** (causa documentada,
 `oraculo/INVESTIGACION-C3.md`, decisión J8) · C4 PASA · C5 PASA · C6 NO PROBADO (lo evalúa el operador).
@@ -158,10 +240,9 @@ protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA
 colonia, en el orden elegido por el operador **A → B → pygame → artefacto 16 (NetLogo)**.
 - **A, visor de repetición: hecho** (`python -m aco_gemelo visor --config ...`; `aco_gemelo/visor/`, `aco_gemelo/cuadros.py`),
   con manual de usuario y capturas reales (`gemelo/docs/divulgacion/07_manual_del_visor.md`, `imagenes/visor/capturar.py`).
-- **B, visor en vivo: hecho en la sesión 7, sin commit, falta entregarlo como ronda 006** (ver arriba).
-- **pygame: ronda 007.** Antes, comprobar sin instalar nada que haya una versión para Python 3.12 en Windows compatible con
-  el entorno fijado; si solo se consigue por pip y mueve versiones, consultar al operador.
-- Luego el artefacto 16 (NetLogo), que se retrasa respecto a la meta de diciembre (aceptado por el operador). Queda
+- **B, visor en vivo: hecho y cerrado** (rondas 006 y 007).
+- **pygame: hecho y cerrado** (rondas 008 y 009; F3 cerrado).
+- Ahora: estructura del bloque G (método de diseño) y luego su piloto, la ronda de diseño D-001, que es el artefacto 16 (NetLogo), que se retrasa respecto a la meta de diciembre (aceptado por el operador). Queda
   pendiente E1 del bloque E.
 
 **Kaizen (`KAIZEN.md`, F-036):** al cerrar cada sesión, retrospectiva con 3 puntos más "¿se sostuvo lo anterior?" y los
@@ -240,6 +321,24 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-04 18:54 -0500
+- Tercera pasada del revisor sobre el bloque G: NO PASA leve (P1 las huellas solo detectan hasta el paso 6; P2 puntos ciegos del escáner sin declarar; P3–P10 textos; `revision_bloque_G3.md`). Corregido con su redacción, sin otra pasada: escáner con 41 pruebas en PASA y 0 hallazgos en 609 archivos; brújula versión 3, que Gemini no ha revisado; "Dónde quedamos" al día. Sin commit: espera la aprobación del operador.
+
+### 2026-12-04 18:45 -0500
+- Segunda pasada del revisor sobre el bloque G: NO PASA (N1 frase falsa introducida al corregir H1; N3 el escáner leía el disco; N2 Gemini escribía en un archivo de Claude; N4–N12 leves; `revision_bloque_G2.md`). Todo corregido; la sesión se cortó por el límite de uso después de las 16:15 y se retomó a las 18:44 (resumen de 5 líneas dado en el chat). Sin commit: falta la tercera pasada.
+
+### 2026-12-04 16:04 -0500
+- El operador dice "procede": corrección del bloque G según el revisor (H1–H14). Reglamento de diseño al día con la brújula v2 y el acuerdo; escáner de privacidad y exportador de diagramas reescritos y probados (27 pruebas del escáner en PASA); manual v2, baúl, `.gitignore`, plan y plantillas. Sin commit: falta la segunda pasada del revisor.
+
+### 2026-12-04 15:54 -0500
+- Pasos 0.6 del acuerdo, cada uno aprobado por el operador: (a) `.handoff/README.md` ajustado al acuerdo; (b) `GEMINI.md` creado y Gemini redujo su regla global (respaldo guardado; comprobó que Antigravity carga `GEMINI.md` solo); (c) `CLAUDE.md` importa el acuerdo. Brújula del proceso (`diagramas/BRUJULA.md`), revisada por Gemini (6 diferencias corregidas, v2 conforme). Idea del operador sobre un lenguaje entre agentes: `IDEAS.md` y B-024. Sin commit.
+
+### 2026-12-04 15:31 -0500
+- El revisor dio NO PASA a la estructura del bloque G (`revision_bloque_G.md`; corrección pendiente). A pedido del operador, acuerdo de trabajo único para operador, Claude y Gemini (`.handoff/ACUERDO.md`): papeles, quién escribe dónde, interfaz única de frases, cortes de sesión e inventario común de herramientas. Dos rondas de objeciones con sobres y huellas; la v0.2 la firmaron las tres partes (15:27, 15:28, 15:31). Sin commit.
+
+### 2026-12-04 14:54 -0500
+- El operador aprueba el bloque G ("procede", 14:47): método de diseño antes del código con Gemini como par de diseño, piloto en la ronda D-001 (NetLogo). Paso 2 hecho: baúl, manual del operador, `.handoff/diseno/` y plantillas, borrador del prompt de Gemini, `diagramas/` con su exportador, escáner de privacidad, bitácora de uso y `.gitignore` ampliado. Sin commit: falta el revisor y la aprobación del operador.
 
 ### 2026-12-04 13:57 -0500
 - Manual del visor pygame: capturas reales (experimentador), sección 9 del manual 07 (divulgador) y revisión en la pantalla real (revisor: NO PASA solo por texto, `revision_manual_pygame.md`; corregido con su redacción). La evidencia decía 13,0 s donde el dato medido es 12,6 s: corregido antes de la revisión. Sin commit: espera la aprobación del operador.

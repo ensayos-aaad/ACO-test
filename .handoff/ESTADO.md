@@ -2,8 +2,14 @@
 
 TURNO: DESARROLLO
 RONDA: 009
+PASO: Estructura del bloque G: tercera pasada del revisor NO PASA leve, corregida con su redacción (18:54)
+TE TOCA HACER: decidir si apruebas el commit de la estructura (Claude te muestra la lista y el escaneo)
+HUELLA: (sin ronda de diseño abierta)
 
-<!-- Solo el operador cambia este archivo. Valores de TURNO: DESARROLLO | QA | OPERADOR. -->
+<!-- TURNO, RONDA y HUELLA: solo el operador (acuerdo, sección 3). Valores de TURNO: DESARROLLO | QA | OPERADOR.
+     RONDA: NNN (QA) o D-NNN (diseño). HUELLA, en rondas de diseño: D-NNN 02=<sha256> 03=<sha256> (.handoff/diseno/README.md).
+     PASO y TE TOCA HACER (bloque G4, en piloto): los escribe Claude en su turno; cuando Gemini termina un paso, lo dice
+     en su archivo y al operador, y Claude lo pasa aquí al recibir el turno. TE TOCA HACER es una sola acción. -->
 
 ## Historial de turnos
 

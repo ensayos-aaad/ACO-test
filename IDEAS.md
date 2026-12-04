@@ -88,3 +88,10 @@ Las primeras entradas son intuiciones que el operador ya había dicho en la conv
 > permita tener una trasabildad de las cosas que has ido empleando (bases conceptuales, librerias, herramientas, etc)
 > facilitaria mas tratar de entender o hacerle ingenieria inversa a lo que generes cuando este revisando el resultado
 > para tratarlo de entender a cualquiera. Entiendes el punto?"
+
+### 2026-12-04 — Un lenguaje entre agentes
+> "Mientras gemini trabaja para ideas de trabajo a futuro? Existe algun lenguaje entre agentes que pueda ahorar la
+> creacion de tantos archivos md ocmpartidos? Acqui mi rol como operador seria como el de hombre en el medio? es viable,
+> con lo que hau se puede portar?"
+
+→ Qué pasó: Claude respondió en la conversación (2026-12-04 15:50) y lo anotó en el baúl como B-024.
