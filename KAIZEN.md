@@ -65,12 +65,28 @@ La clasificación de las fallas por tipo (sección final) es de la orquestadora 
    - F-028 (citar el código o la cifra): **No** (F-037, F-038, H-B a H-F, `revision_manual_en_vivo.md`).
    - F-034 (probar en el caso límite): **No** (H1 y H2 de QA, F-039).
    - Horas con `date` (F-006): **En parte.** Las horas guardadas en el historial salen de `date`, pero hubo estimaciones en
-     borradores, corregidas antes de guardar.
+     borradores, corregidas antes de guardar. Después del commit `6ea8c5d`, una entrada del historial se escribió como 15:40
+     antes de consultar `date` (15:38); se corrigió en el acto.
    - Revisión interna antes de entregar a QA (S5): **Sí** (`revision_B.md`, `revision_r007.md`).
    - Indicadores: (1) afirmaciones de más detectadas: 14 en el mapa, 4 en la evidencia de B, 5 en la corrección y 9 hallazgos de texto
      en el manual del modo en vivo, todas por el revisor, ninguna por QA; (2) regresiones introducidas por una corrección: 0 detectadas (`revision_r007.md`, punto 2;
      ronda 007 de QA); (3) fallas que escaparon a un commit: H2 (`7ae56b1`), más H1, que venía de la sesión 6; (4)
      recurrencias de lecciones escritas: F-028, F-034 y F-006 (esta, en borradores).
+5. **Adenda (2026-12-03 19:35 -0500, visor pygame, después de la retrospectiva).**
+   - Lo que la retrospectiva dio por sostenido, medido otra vez:
+     - **Casos límite antes de QA:** **Sí**, en P-5 (`test_p5_*`).
+     - **Mutantes antes del revisor:** **Sí**, 10 mutantes antes de la revisión y 14 después de corregirla
+       (`mutantes_pygame.py`).
+     - **Tabla que separa cifras de mecanismos:** se aplicó. Aun así, el revisor encontró 3 textos de más (H2, H3 y H8
+       de `revision_pygame.md`) y una prueba que no veía lo que se pinta (H1).
+   - **Una corrección introdujo un defecto:**
+     - El bucle nuevo de la prueba de P-1, escrito para corregir H1, tenía tope de cuadros pero no de tics. Con el mutante
+       m2, la corrida se colgó (19:03–19:11).
+     - Es la segunda vez en el día: la primera corrida de mutantes quedó colgada más de 2 horas por tres bucles sin tope
+       (`evidencia_pygame.md`, "Mutantes").
+     - Lo detectaron los mutantes, antes del revisor y de QA. No escapó a un commit, pero el indicador (2) de la S7 ya no
+       es 0 y la fila "Una corrección introduce un defecto" tendría 1 en la S7, aunque sin registro propio en `FAILURES.md`.
+   - **Acción:** todo bucle de una prueba que espere a que algo ocurra lleva tope de iteraciones desde que se escribe.
 
 ## Sesión 6 — 2026-12-02 (hecha al cierre)
 

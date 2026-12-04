@@ -38,9 +38,10 @@ describe el entorno `base`.
 - [x] Interfaz gráfica del gemelo (decisión K), comprobado el 2026-12-02 en el entorno `aco-gemelo`: Tk 8.6 y
       matplotlib 3.9.2 con el backend TkAgg (`FigureCanvasTkAgg`), sin instalar nada. Lo usa el visor de repetición
       (`python -m aco_gemelo visor`).
-- [ ] **pygame no está en `aco-gemelo`** (`import pygame` → `ModuleNotFoundError`, 2026-12-02). Antes de la ronda 007,
-      comprobar sin instalar nada que haya una versión para Python 3.12 en Windows compatible con el entorno fijado; si
-      solo se consigue por pip y mueve versiones, consultar al operador.
+- [x] **pygame 2.6.1 en `aco-gemelo`, por pip** (2026-12-03 15:37 -0500; decisión K6 del operador). `defaults` no lo tiene
+      y conda-forge movía el entorno. Fijado en `gemelo/environment.yml` (sección `pip`) y comprobado por
+      `tests/test_entorno.py`. `pip freeze` y `conda list --export`, antes y después, difieren solo en pygame. **No probado:**
+      `conda env create -f environment.yml` desde cero con la sección `pip` (lo hará QA en la ronda 008).
 
 ## 2. NetLogo — entorno simulado
 

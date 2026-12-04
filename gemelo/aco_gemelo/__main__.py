@@ -8,6 +8,7 @@ Desde la carpeta ``gemelo/``::
     python -m aco_gemelo experimentos --plan experimentos/modos.yaml
     python -m aco_gemelo visor --config configs/default.yaml        # ventana para ver el ensayo cuadro a cuadro
     python -m aco_gemelo visor --config configs/default.yaml --en-vivo   # el ensayo se calcula mientras se mira
+    python -m aco_gemelo visor --config configs/default.yaml --pygame    # el mismo visor dibujado con pygame
 """
 
 from __future__ import annotations
@@ -71,15 +72,18 @@ def _visor(args: argparse.Namespace) -> int:
         config = config_ensayo(datos, semilla)
         config.registrar = True
         print("Abriendo el visor en vivo (el ensayo se calcula mientras se mira)...")
-        visor.abrir_en_vivo(mundo, config,
-                            titulo=f"Gemelo ACO · {Path(args.config).name} · semilla {semilla} · "
-                                   f"madre: {config.madre.modo.name.lower()} · en vivo")
+        abrir = visor.abrir_pygame_en_vivo if args.pygame else visor.abrir_en_vivo
+        abrir(mundo, config,
+              titulo=f"Gemelo ACO · {Path(args.config).name} · semilla {semilla} · "
+                     f"madre: {config.madre.modo.name.lower()} · en vivo{' · pygame' if args.pygame else ''}")
         return 0
     mundo, _, resultado = ejecutar(datos, semilla, args.motor, registrar=True)
     n_agentes = config_ensayo(datos, semilla).n_agentes
     print(f"Ensayo listo: {resultado.motivo}, {resultado.ticks_total} ticks. Abriendo el visor...")
-    visor.abrir(mundo, resultado, n_agentes,
-                titulo=f"Gemelo ACO · {Path(args.config).name} · semilla {semilla} · madre: {resultado.modo_madre}")
+    abrir = visor.abrir_pygame if args.pygame else visor.abrir
+    abrir(mundo, resultado, n_agentes,
+          titulo=f"Gemelo ACO · {Path(args.config).name} · semilla {semilla} · madre: {resultado.modo_madre}"
+                 f"{' · pygame' if args.pygame else ''}")
     return 0
 
 
@@ -145,6 +149,8 @@ def main(argv: list[str] | None = None) -> int:
     vis.add_argument("--motor", choices=("determinista", "hilos", "hilos_sincronos"), default="determinista")
     vis.add_argument("--en-vivo", action="store_true",
                      help="calcula el ensayo mientras se mira, de a un tick (solo con el motor determinista)")
+    vis.add_argument("--pygame", action="store_true",
+                     help="dibuja con pygame en lugar de Tkinter y matplotlib (hasta 30 cuadros/s)")
     vis.set_defaults(func=_visor)
     batch = sub.add_parser("batch", help="corre varios ensayos y guarda un CSV")
     batch.add_argument("--config", required=True, help="archivo YAML de configuración")

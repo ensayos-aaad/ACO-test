@@ -1,0 +1,131 @@
+{
+ "config": "configs/puente_doble.yaml",
+ "semilla": 2026,
+ "pygame": "2.6.1",
+ "sdl": "2.28.4",
+ "python": "3.12.7",
+ "metodo": "- **P-3, velocidad real.** Para cada velocidad pedida (1, 2, 4, 8, 15 y 30 cuadros/s) reproduce el ensayo con el mismo\n  bucle de la ventana (``VisorPygame.una_vuelta``) y anota la hora (``time.perf_counter``) de cada cuadro nuevo. La\n  velocidad real es (cuadros − 1) / (hora del último − hora del primero). Se miden ``--cuadros`` cuadros por velocidad\n  (como mucho ``--segundos`` segundos), en repetición y en vivo, ``--repeticiones`` veces.\n- **P-4, pantalla.** Compara el rectángulo de la ventana (``GetWindowRect``, con su borde y su título) con el área de\n  trabajo de la pantalla (``SPI_GETWORKAREA``, la pantalla sin la barra de tareas).",
+ "cuadros_por_velocidad": 30,
+ "segundos_maximos": 6.0,
+ "pantalla": [
+  1366,
+  768
+ ],
+ "area_de_trabajo": [
+  0,
+  0,
+  1366,
+  728
+ ],
+ "corridas": [
+  {
+   "repeticion": 0,
+   "modo": "repetición",
+   "tamano_cliente": [
+    560,
+    462
+   ],
+   "celda": 64,
+   "ventana": [
+    395,
+    122,
+    971,
+    623
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 6,
+     "real": 1.0,
+     "proporcion": 1.0002
+    },
+    {
+     "pedida": 2,
+     "cuadros": 12,
+     "real": 2.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 4,
+     "cuadros": 24,
+     "real": 4.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 8,
+     "cuadros": 30,
+     "real": 8.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 15,
+     "cuadros": 30,
+     "real": 14.918,
+     "proporcion": 0.9945
+    },
+    {
+     "pedida": 30,
+     "cuadros": 30,
+     "real": 30.367,
+     "proporcion": 1.0122
+    }
+   ]
+  },
+  {
+   "repeticion": 0,
+   "modo": "en vivo",
+   "tamano_cliente": [
+    560,
+    462
+   ],
+   "celda": 64,
+   "ventana": [
+    395,
+    122,
+    971,
+    623
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 6,
+     "real": 1.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 2,
+     "cuadros": 12,
+     "real": 2.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 4,
+     "cuadros": 24,
+     "real": 4.001,
+     "proporcion": 1.0002
+    },
+    {
+     "pedida": 8,
+     "cuadros": 30,
+     "real": 8.002,
+     "proporcion": 1.0003
+    },
+    {
+     "pedida": 15,
+     "cuadros": 30,
+     "real": 14.933,
+     "proporcion": 0.9955
+    },
+    {
+     "pedida": 30,
+     "cuadros": 30,
+     "real": 30.271,
+     "proporcion": 1.009
+    }
+   ]
+  }
+ ],
+ "fecha": "2026-12-03 18:21 -0500"
+}

@@ -10,7 +10,8 @@ MODULOS = {"pyyaml": "yaml", "pillow": "PIL"}
 
 def _fijadas():
     texto = (Path(__file__).parent.parent / "environment.yml").read_text(encoding="utf-8")
-    return dict(re.findall(r"^\s*-\s*([a-z0-9_-]+)=([0-9.]+)\s*$", texto, flags=re.M))
+    # "nombre=versión" (conda) y "nombre==versión" (sección pip)
+    return dict(re.findall(r"^\s*-\s*([a-z0-9_-]+)==?([0-9.]+)\s*$", texto, flags=re.M))
 
 
 def test_version_de_python():

@@ -19,16 +19,18 @@ class Reproductor:
     """Recorre ``n_cuadros`` cuadros: avanzar, retroceder, saltar, pausar y cambiar la velocidad.
 
     ``completo`` dice si ya no vendrán más cuadros (en la repetición, siempre; en vivo, cuando el ensayo termina).
+    ``velocidades`` son las que se pueden pedir (el visor pygame llega a 30 cuadros/s; criterio P-3 de F3).
     """
 
-    def __init__(self, n_cuadros: int, completo: bool = True) -> None:
+    def __init__(self, n_cuadros: int, completo: bool = True, velocidades: tuple[int, ...] = VELOCIDADES) -> None:
         if n_cuadros < 1:
             raise ValueError("No hay cuadros que mostrar")
         self.n_cuadros = n_cuadros
         self.completo = completo
         self.indice = 0
         self.reproduciendo = False
-        self.velocidad = VELOCIDAD_INICIAL
+        self.velocidades = tuple(velocidades)
+        self.velocidad = VELOCIDAD_INICIAL if VELOCIDAD_INICIAL in self.velocidades else self.velocidades[0]
 
     @property
     def ultimo(self) -> int:
@@ -101,14 +103,14 @@ class Reproductor:
         return True
 
     def mas_rapido(self) -> None:
-        i = VELOCIDADES.index(self.velocidad)
-        self.velocidad = VELOCIDADES[min(i + 1, len(VELOCIDADES) - 1)]
+        i = self.velocidades.index(self.velocidad)
+        self.velocidad = self.velocidades[min(i + 1, len(self.velocidades) - 1)]
 
     def mas_lento(self) -> None:
-        i = VELOCIDADES.index(self.velocidad)
-        self.velocidad = VELOCIDADES[max(i - 1, 0)]
+        i = self.velocidades.index(self.velocidad)
+        self.velocidad = self.velocidades[max(i - 1, 0)]
 
     def fijar_velocidad(self, velocidad: int) -> None:
-        if velocidad not in VELOCIDADES:
-            raise ValueError(f"Velocidad {velocidad}: debe ser una de {VELOCIDADES}")
+        if velocidad not in self.velocidades:
+            raise ValueError(f"Velocidad {velocidad}: debe ser una de {self.velocidades}")
         self.velocidad = velocidad

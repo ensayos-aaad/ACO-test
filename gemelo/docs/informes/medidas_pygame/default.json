@@ -1,0 +1,347 @@
+{
+ "config": "configs/default.yaml",
+ "semilla": 2026,
+ "pygame": "2.6.1",
+ "sdl": "2.28.4",
+ "python": "3.12.7",
+ "metodo": "- **P-3, velocidad real.** Para cada velocidad pedida (1, 2, 4, 8, 15 y 30 cuadros/s) reproduce el ensayo con el mismo\n  bucle de la ventana (``VisorPygame.una_vuelta``) y anota la hora (``time.perf_counter``) de cada cuadro nuevo. La\n  velocidad real es (cuadros − 1) / (hora del último − hora del primero). Se miden ``--cuadros`` cuadros por velocidad\n  (como mucho ``--segundos`` segundos), en repetición y en vivo, ``--repeticiones`` veces.\n- **P-4, pantalla.** Compara el rectángulo de la ventana (``GetWindowRect``, con su borde y su título) con el área de\n  trabajo de la pantalla (``SPI_GETWORKAREA``, la pantalla sin la barra de tareas).",
+ "cuadros_por_velocidad": 60,
+ "segundos_maximos": 12.0,
+ "pantalla": [
+  1366,
+  768
+ ],
+ "area_de_trabajo": [
+  0,
+  0,
+  1366,
+  728
+ ],
+ "corridas": [
+  {
+   "repeticion": 0,
+   "modo": "repetición",
+   "tamano_cliente": [
+    560,
+    658
+   ],
+   "celda": 57,
+   "ventana": [
+    395,
+    24,
+    971,
+    721
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 12,
+     "real": 1.0,
+     "proporcion": 0.9996
+    },
+    {
+     "pedida": 2,
+     "cuadros": 24,
+     "real": 2.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 4,
+     "cuadros": 48,
+     "real": 4.0,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 8,
+     "cuadros": 60,
+     "real": 8.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 15,
+     "cuadros": 60,
+     "real": 14.922,
+     "proporcion": 0.9948
+    },
+    {
+     "pedida": 30,
+     "cuadros": 60,
+     "real": 30.303,
+     "proporcion": 1.0101
+    }
+   ]
+  },
+  {
+   "repeticion": 0,
+   "modo": "en vivo",
+   "tamano_cliente": [
+    560,
+    658
+   ],
+   "celda": 57,
+   "ventana": [
+    395,
+    24,
+    971,
+    721
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 12,
+     "real": 1.0,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 2,
+     "cuadros": 24,
+     "real": 2.0,
+     "proporcion": 1.0001
+    },
+    {
+     "pedida": 4,
+     "cuadros": 48,
+     "real": 4.0,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 8,
+     "cuadros": 60,
+     "real": 7.999,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 15,
+     "cuadros": 60,
+     "real": 14.925,
+     "proporcion": 0.995
+    },
+    {
+     "pedida": 30,
+     "cuadros": 60,
+     "real": 30.303,
+     "proporcion": 1.0101
+    }
+   ]
+  },
+  {
+   "repeticion": 1,
+   "modo": "repetición",
+   "tamano_cliente": [
+    560,
+    658
+   ],
+   "celda": 57,
+   "ventana": [
+    395,
+    24,
+    971,
+    721
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 12,
+     "real": 1.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 2,
+     "cuadros": 24,
+     "real": 2.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 4,
+     "cuadros": 48,
+     "real": 4.0,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 8,
+     "cuadros": 60,
+     "real": 7.999,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 15,
+     "cuadros": 60,
+     "real": 14.925,
+     "proporcion": 0.995
+    },
+    {
+     "pedida": 30,
+     "cuadros": 60,
+     "real": 30.287,
+     "proporcion": 1.0096
+    }
+   ]
+  },
+  {
+   "repeticion": 1,
+   "modo": "en vivo",
+   "tamano_cliente": [
+    560,
+    658
+   ],
+   "celda": 57,
+   "ventana": [
+    395,
+    24,
+    971,
+    721
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 12,
+     "real": 1.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 2,
+     "cuadros": 24,
+     "real": 2.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 4,
+     "cuadros": 48,
+     "real": 4.0,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 8,
+     "cuadros": 60,
+     "real": 8.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 15,
+     "cuadros": 60,
+     "real": 14.929,
+     "proporcion": 0.9953
+    },
+    {
+     "pedida": 30,
+     "cuadros": 60,
+     "real": 30.303,
+     "proporcion": 1.0101
+    }
+   ]
+  },
+  {
+   "repeticion": 2,
+   "modo": "repetición",
+   "tamano_cliente": [
+    560,
+    658
+   ],
+   "celda": 57,
+   "ventana": [
+    395,
+    24,
+    971,
+    721
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 12,
+     "real": 1.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 2,
+     "cuadros": 24,
+     "real": 2.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 4,
+     "cuadros": 48,
+     "real": 4.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 8,
+     "cuadros": 60,
+     "real": 7.999,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 15,
+     "cuadros": 60,
+     "real": 14.925,
+     "proporcion": 0.995
+    },
+    {
+     "pedida": 30,
+     "cuadros": 60,
+     "real": 30.287,
+     "proporcion": 1.0096
+    }
+   ]
+  },
+  {
+   "repeticion": 2,
+   "modo": "en vivo",
+   "tamano_cliente": [
+    560,
+    658
+   ],
+   "celda": 57,
+   "ventana": [
+    395,
+    24,
+    971,
+    721
+   ],
+   "cabe": true,
+   "velocidades": [
+    {
+     "pedida": 1,
+     "cuadros": 12,
+     "real": 1.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 2,
+     "cuadros": 24,
+     "real": 2.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 4,
+     "cuadros": 48,
+     "real": 4.0,
+     "proporcion": 1.0
+    },
+    {
+     "pedida": 8,
+     "cuadros": 60,
+     "real": 7.999,
+     "proporcion": 0.9999
+    },
+    {
+     "pedida": 15,
+     "cuadros": 60,
+     "real": 14.925,
+     "proporcion": 0.995
+    },
+    {
+     "pedida": 30,
+     "cuadros": 60,
+     "real": 30.303,
+     "proporcion": 1.0101
+    }
+   ]
+  }
+ ],
+ "fecha": "2026-12-03 18:19 -0500"
+}

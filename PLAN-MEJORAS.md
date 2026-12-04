@@ -98,5 +98,12 @@ Orden elegido por el operador: **A → B → pygame → artefacto 16 (NetLogo)**
   - **B-5 Límites declarados.** En vivo solo con el motor determinista (con otro, error claro). La escala de color de la
     feromona en vivo es fija, `tau_max` del mundo, porque el máximo del ensayo no se conoce hasta el final: los **datos**
     son iguales a los de la repetición (B-2), los **píxeles** pueden no serlo.
-- [ ] **F3** Visor en pygame sobre los mismos datos (antes, comprobar que se instala sin mover el entorno). Ronda 008 (la 007 fue la corrección de la 006).
+- [ ] **F3** Visor en pygame sobre los mismos datos (antes, comprobar que se instala sin mover el entorno). Ronda 008 (la 007 fue la corrección de la 006). pygame 2.6.1 instalado por pip sin mover el entorno (K6, 2026-12-03 15:37). Criterios propuestos por Claude (2026-12-03 15:38 -0500) y **aprobados por el operador** ("Aprobar y empezar", 2026-12-03 15:40 -0500):
+  - **P-1 Mismos datos:** el visor pygame toma los cuadros de las mismas fuentes que el visor Tk (`FuenteRepeticion`, `EnsayoEnVivo`) y el mismo `Reproductor`. La secuencia de cuadros que muestra es idéntica, índice por índice, a la del visor Tk en los 27 casos de B-1, en repetición y en vivo.
+  - **P-2 Mismo ensayo en vivo:** en vivo, el resultado al terminar es igual campo por campo al de `Simulacion.correr()`, sin paso extra al cerrar (como B-1 y H2).
+  - **P-3 Fluidez medida:** con el mundo por defecto, en esta máquina y con su pantalla, la velocidad real de repetición es ≥ 95 % de la pedida hasta 30 cuadros/s. Se mide con el reloj, con método declarado (F-035).
+  - **P-4 Controles y pantalla:** las mismas teclas que el visor Tk (espacio, ←, →, Inicio, Fin, + y −) y cerrar la ventana. La ventana cabe entera en la pantalla real (F-033).
+  - **P-5 Casos límite:** límite 0, límite 1 y el último cuadro, en los dos modos, probados antes de entregar a QA (Kaizen de la S7).
+  - **P-6 Sin efectos sobre lo demás:** pygame se importa solo al abrir este visor; el resto del gemelo y el visor Tk no cambian (suite completa, `comparar.py --completo` y `comparar_con_cc92c26.py` en PASA).
+  - **Estado (2026-12-03 19:35 -0500):** código hecho; P-1 a P-6 en PASA según el revisor (`gemelo/docs/informes/revision_pygame.md`), que dio NO PASA a la prueba de P-1 (H1) y a textos, todo corregido (`evidencia_pygame.md`). Entregado a QA como ronda 008 (`.handoff/rondas/008-para_qa.md`). Se marca [x] cuando QA dé PASA.
 

@@ -56,7 +56,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
 
-## Para retomar (estado al 2026-12-03 11:46 -0500)
+## Para retomar (estado al 2026-12-03 19:37 -0500)
 
 **SESIÓN 7 (leer primero).** Lo de la sesión 7 está en el commit `7ae56b1` (aprobado por el operador), sobre `cc92c26`:
 - **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (107 filas, columna "¿Lo entiendo?" vacía, para el
@@ -82,14 +82,35 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
     - capturas del modo en vivo (experimentador: `imagenes/visor/en_vivo_*.png`, `evidencia_manual_en_vivo.md`);
     - sección 8 "Modo en vivo" del manual 07 (divulgador);
     - Kaizen de la sesión 7 en `KAIZEN.md`.
-  - **Falta:**
-    1. revisión del manual 07, sección 8: **NO PASA** por texto, recorrido en pantalla PASA, ninguna cifra mal
-       (`revision_manual_en_vivo.md`, H1–H9, 15:20). **Corregido** por el divulgador con la redacción del revisor, sin segunda
-       pasada del revisor;
-    2. sumar ese resultado al Kaizen de la S7;
-    3. proponer el cierre al operador y pedirle el commit;
-    4. luego, ronda 008 (pygame): comprobar sin instalar que haya una versión para Python 3.12 en Windows compatible con el
-       entorno; si solo se consigue por pip y mueve versiones, consultar al operador.
+  - **Cierre de B en el commit `6ea8c5d`** (aprobado por el operador, 15:26): manual 07 §8 (revisión `revision_manual_en_vivo.md`,
+    corregida sin segunda pasada), registros y Kaizen de la S7.
+  - **Ronda 008 (pygame), comprobación sin instalar (15:30):** `defaults` no tiene pygame. conda-forge tiene 2.6.1 para
+    py312, pero su simulación mueve el entorno (openssl, libtiff, pillow, python al canal conda-forge, quita jpeg, +38
+    paquetes). pip: la rueda 2.6.1 cp312 win_amd64 trae sus DLL y no tiene dependencias; `pip install --dry-run` instalaría
+    solo pygame. **El operador eligió pip, fijado (K6).** Instalado a las 15:37: solo cambió pygame. `environment.yml` (sección
+    `pip`, más `pip=26.2.2`) y `tests/test_entorno.py` (lee también `==`) al día, 2 passed. Sin commit.
+  - Criterios P-1 a P-6 del visor pygame (F3) **aprobados por el operador** (15:40) y declarados en `PLAN-MEJORAS.md`.
+  - **Código en curso, sin commit:**
+    - `visor/pygame_visor.py` (nuevo: `VisorPygame`, mismas fuentes y mismo `Reproductor`);
+    - `reproductor.py` (parámetro `velocidades`; las del visor Tk no cambian);
+    - `visor/__init__.py` (`abrir_pygame`, `abrir_pygame_en_vivo`, diferidos);
+    - `__main__.py` (`visor --pygame`);
+    - `tests/test_pygame.py` (87 pruebas, en PASA sin pantalla);
+    - `docs/informes/medir_pygame.py` (P-3 y P-4 con ventana real; corrido a las 18:19–18:21, ver abajo).
+  - **Mutantes (18:14): los 10 detectados** (`scratchpad/mutantes_pg.py`). La primera corrida se colgó >2 h en m8: tres
+    bucles de `test_pygame.py` no tenían tope; ahora lo tienen. `VisorPygame.una_vuelta()` extraído de `correr()`.
+  - **Hecho (18:40):** P-3 y P-4 medidos con ventana real (`docs/informes/medidas_pygame/*.json`: mínimo 99,45 % de la
+    velocidad pedida; cabe en 1366 × 728 con las 3 configs). Suite: 532 + 7 en PASA; QA 156 + 1 intermitente de la 004
+    (sola pasa 4/4); `comparar.py --completo` y `comparar_con_cc92c26.py` PASA. Evidencia `docs/informes/evidencia_pygame.md`.
+  - **Revisor (18:45–18:58, `docs/informes/revision_pygame.md`):** código PASA en P-1–P-6; NO PASA por H1 (la prueba de
+    P-1 no veía lo que se pinta; mutantes a, b, c sobrevivían) y textos H2–H8. **Corregido (19:03):** espía `_espiar` en
+    P-1, `set_repeat(500, 33)` (H4) con prueba, diferencias con Tk en el docstring y la evidencia, citas, CLAUDE.md;
+    `docs/informes/mutantes_pygame.py` versionado con 14 mutantes (corriendo). H7: dejar fuera del commit el `.pyc`.
+  - **19:35:** los 14 mutantes DETECTADO (tras tope de tics en el bucle nuevo de P-1, que m2 colgó); suite 533 + 7 +
+    157 en PASA, comparadores PASA. Evidencia al día; **entrega `.handoff/rondas/008-para_qa.md` escrita**; registros al día
+    (PLAN F3 con estado, ARTEFACTOS, CHANGELOG, adenda en KAIZEN S7).
+  - **Falta:** aprobación del operador para el commit (sin el `.pyc` de `gemelo/tests/__pycache__/`, H7), push, que el
+    operador pase el turno a QA (ronda 008). Después: manual del visor pygame (divulgador) y el artefacto 16 (NetLogo).
   - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
 - El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
 
@@ -195,6 +216,15 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-03 19:37 -0500
+- Visor pygame listo para QA: 14 mutantes detectados (el bucle nuevo de P-1 colgó con m2 y se le puso tope de tics; adenda en `KAIZEN.md`), 533 + 7 + 157 pruebas en PASA, comparadores PASA. Entrega `.handoff/rondas/008-para_qa.md`; registros al día. Sin commit: espera la aprobación del operador.
+
+### 2026-12-03 19:03 -0500
+- Visor pygame (ronda 008): 10 mutantes detectados (la primera corrida se colgó >2 h por bucles sin tope en las pruebas); P-3 y P-4 medidos con ventana real (mínimo 99,45 % de la velocidad pedida; cabe en 1366 × 728); suite 532 + 7 en PASA, QA 156 + 1 intermitente de la 004, comparadores PASA. El revisor (`revision_pygame.md`): código PASA en P-1–P-6; **NO PASA** por la prueba de P-1, que no veía lo que se pinta (H1), y por textos (H2–H8). Corregido: espía del dibujo en P-1, repetición de teclas (H4), diferencias con el visor Tk declaradas, script de mutantes versionado (`docs/informes/mutantes_pygame.py`). Sin commit.
+
+### 2026-12-03 15:38 -0500
+- El operador aprueba el commit del cierre de B (`6ea8c5d`). Ronda 008: `defaults` no tiene pygame, conda-forge movía el entorno y pip lo instala solo. **El operador elige pip, fijado (K6).** pygame 2.6.1 instalado (solo él cambió); `environment.yml` y `test_entorno.py` al día. Sin commit.
 
 ### 2026-12-03 15:11 -0500
 - **Ronda 007 de QA: PASA** (0 hallazgos; 10 pruebas nuevas de QA, 157 en total): **opción B cerrada**. Registros al día; capturas del modo en vivo (experimentador) y sección 8 del manual 07 (divulgador), que está revisando el revisor; Kaizen de la sesión 7 escrito. En una corrida local de las pruebas de QA falló 1 de las de foco de la ronda 004 (intermitente; sola pasa 4/4, y QA lo anotó en su reporte). Sin commit.
