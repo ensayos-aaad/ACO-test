@@ -1,8 +1,9 @@
 # Ronda 009 — entrega de Desarrollo a QA
 
 - **Fecha y hora:** 2026-12-03 23:38 -0500
-- **Commit base:** `30e92d2`. Los cambios de esta ronda van en un commit propio, que el operador aprueba antes de pasarte
-  el turno. El hash se anota aquí después.
+- **Commit base:** `30e92d2`. **Los cambios de esta ronda están en el commit `c238910`**, aprobado por el operador
+  ("Commit + quitar .pyc") antes de pasarte el turno. Esta línea se agregó después y queda sin commit hasta el siguiente.
+  En ese commit el `.pyc` versionado por error (H7 de la revisión de la 008) dejó de estar en git.
 - **Quién entrega:** Claude (orquestadora)
 - **Revisión interna previa:** el revisor revisó la corrección (`gemelo/docs/informes/revision_p7.md`, entre las 23:24
   y las 23:34 -0500).

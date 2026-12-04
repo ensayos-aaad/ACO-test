@@ -1,0 +1,47 @@
+{
+ "hora": "2026-12-04 13:36:04",
+ "corridas": [
+  {
+   "modo": "repetición",
+   "t_ventana_s": 2.41,
+   "t_cuadro_s": 2.51,
+   "titulo": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · pygame",
+   "codigo_de_salida": 0
+  },
+  {
+   "modo": "en vivo",
+   "t_ventana_s": 0.96,
+   "t_cuadro_s": 1.07,
+   "titulo": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · en vivo · pygame",
+   "codigo_de_salida": 0
+  },
+  {
+   "modo": "repetición",
+   "t_ventana_s": 2.17,
+   "t_cuadro_s": 2.27,
+   "titulo": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · pygame",
+   "codigo_de_salida": 0
+  },
+  {
+   "modo": "en vivo",
+   "t_ventana_s": 0.88,
+   "t_cuadro_s": 0.98,
+   "titulo": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · en vivo · pygame",
+   "codigo_de_salida": 0
+  },
+  {
+   "modo": "repetición",
+   "t_ventana_s": 2.21,
+   "t_cuadro_s": 2.32,
+   "titulo": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · pygame",
+   "codigo_de_salida": 0
+  },
+  {
+   "modo": "en vivo",
+   "t_ventana_s": 0.9,
+   "t_cuadro_s": 1.0,
+   "titulo": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · en vivo · pygame",
+   "codigo_de_salida": 0
+  }
+ ]
+}

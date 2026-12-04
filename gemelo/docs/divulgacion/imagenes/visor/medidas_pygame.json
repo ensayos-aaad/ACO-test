@@ -1,0 +1,123 @@
+{
+ "config": "configs/default.yaml",
+ "semilla": 2026,
+ "pygame": "2.6.1",
+ "controlador_de_video": "windows",
+ "capturas": {
+  "pygame_a_cuadro0.png": {
+   "tamano_px": [
+    560,
+    658
+   ],
+   "titulo_ventana": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · pygame",
+   "texto_estado": "cuadro 0 de 760 · en pausa · 8 cuadros/s",
+   "cuadro": 0,
+   "ultimo": 760,
+   "reproduciendo": false,
+   "velocidad": 8,
+   "terminado": true,
+   "rotulo_del_dibujo": "tick 0 · asentadas 0",
+   "nota": "repetición, recién abierta, en pausa",
+   "hora": "2026-12-04 13:35:32"
+  },
+  "pygame_b_mitad.png": {
+   "tamano_px": [
+    560,
+    658
+   ],
+   "titulo_ventana": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · pygame",
+   "texto_estado": "cuadro 380 de 760 · reproduciendo · 30 cuadros/s",
+   "cuadro": 380,
+   "ultimo": 760,
+   "reproduciendo": true,
+   "velocidad": 30,
+   "terminado": true,
+   "rotulo_del_dibujo": "tick 380 · asentadas 0",
+   "nota": "reproduciendo a 30 cuadros/s, cuadro >= 380",
+   "hora": "2026-12-04 13:35:45"
+  },
+  "pygame_c_final.png": {
+   "tamano_px": [
+    560,
+    658
+   ],
+   "titulo_ventana": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · pygame",
+   "texto_estado": "cuadro 760 de 760 · en pausa · 30 cuadros/s",
+   "cuadro": 760,
+   "ultimo": 760,
+   "reproduciendo": false,
+   "velocidad": 30,
+   "terminado": true,
+   "rotulo_del_dibujo": "tick 760 · camino verificado · ruta 20 / óptima 8",
+   "nota": "último cuadro, tras fin()",
+   "hora": "2026-12-04 13:35:45"
+  },
+  "pygame_d_en_vivo_cuadro0.png": {
+   "tamano_px": [
+    560,
+    658
+   ],
+   "titulo_ventana": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · en vivo · pygame",
+   "texto_estado": "cuadro 0 de 0 calculados (en vivo) · en pausa · 8 cuadros/s",
+   "cuadro": 0,
+   "ultimo": 0,
+   "reproduciendo": false,
+   "velocidad": 8,
+   "terminado": false,
+   "rotulo_del_dibujo": "tick 0 · asentadas 0",
+   "nota": "en vivo, recién abierta (criterio P-7)",
+   "hora": "2026-12-04 13:35:45"
+  },
+  "pygame_e_en_vivo_limite0.png": {
+   "tamano_px": [
+    560,
+    658
+   ],
+   "titulo_ventana": "Gemelo ACO · default.yaml · semilla 2026 · madre: pista_de_baile · en vivo · pygame",
+   "texto_estado": "cuadro 0 de 0 · en pausa · 8 cuadros/s",
+   "cuadro": 0,
+   "ultimo": 0,
+   "reproduciendo": false,
+   "velocidad": 8,
+   "terminado": true,
+   "rotulo_del_dibujo": "tick 0 · se agotó el límite · óptima 8",
+   "nota": "en vivo con limite 0 (P-7: marcador a la derecha)",
+   "hora": "2026-12-04 13:35:45"
+  }
+ },
+ "pantalla": [
+  1366,
+  768
+ ],
+ "n_agentes": 6,
+ "ticks_total": 760,
+ "segundos_hasta_mitad": 12.6,
+ "resultado": {
+  "motivo": "verificada",
+  "ticks_total": 760,
+  "verificada": true,
+  "largo_verificado": 20,
+  "largo_optimo": 8,
+  "ruta_verificada_len": 21,
+  "mecanismos": {
+   "rescates_enviados": 0,
+   "recluta_enviados": 73,
+   "rutas_enviadas": 5,
+   "rutas_difundidas": 0,
+   "mapas_difundidos": 0,
+   "rutas_pedidas": 5,
+   "rutas_heredadas": 5,
+   "rutas_ignoradas": 0,
+   "rescate_usado": 0,
+   "rescate_ya_llego": 0,
+   "rescate_ya_tiene_ruta": 0,
+   "rescate_fallida": 0,
+   "rescate_ocupada": 0,
+   "rescate_no_cabe": 0,
+   "rescate_otro_nido": 0,
+   "rescate_verificadora": 0,
+   "rescate_sin_clasificar": 0
+  },
+  "modo_madre": "pista_de_baile"
+ }
+}

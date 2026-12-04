@@ -1,7 +1,7 @@
 # Estado del relevo
 
 TURNO: DESARROLLO
-RONDA: 008
+RONDA: 009
 
 <!-- Solo el operador cambia este archivo. Valores de TURNO: DESARROLLO | QA | OPERADOR. -->
 
@@ -10,7 +10,7 @@ RONDA: 008
 Las filas desde el 2026-11-25 14:52 las reconstruyó Claude el 2026-12-02 a pedido del operador, que no había llenado el
 historial al cambiar el turno. La hora es la de la entrega o del reporte de cada ronda (`rondas/`), no la hora exacta del
 cambio de turno. `TURNO` y `RONDA` no se tocaron.
-Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -0500 y después del reporte 007), a pedido del operador y con el mismo criterio. Las de la ronda 008, el 2026-12-03 a las 23:40 -0500, igual.
+Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -0500 y después del reporte 007), a pedido del operador y con el mismo criterio. Las de la ronda 008, el 2026-12-03 a las 23:40 -0500, igual; las de la 009, el 2026-12-04 entre las 12:21 y las 13:35 -0500 (primero se anotó "12:25" sin consultar el reloj: recaída de F-006, corregida con `date`).
 
 | Fecha y hora | Turno | Ronda | Nota |
 |---|---|---|---|
@@ -32,3 +32,5 @@ Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -
 | 2026-12-03 15:02 -0500 | DESARROLLO | 007 | Reporte de QA **PASA** (9 PASA · 0 NO PASA · 0 NO PROBADO; 0 hallazgos nuevos; 10 pruebas nuevas, 157 en total). **Opción B cerrada.** |
 | 2026-12-03 21:12 -0500 | QA | 008 | Entrega `008-para_qa.md`: visor pygame (F3 de la decisión K). Commit `30e92d2`, aprobado por el operador. Revisión interna previa: `revision_pygame.md`. |
 | 2026-12-03 22:25 -0500 | DESARROLLO | 008 | Reporte de QA **PASA** (12 PASA · 0 NO PASA · 0 NO PROBADO; 18 pruebas nuevas, 175 en total; H1 cosmético: el marcador de avance con 0 cuadros). El revisor lo reprodujo y midió que el visor Tk hacía lo mismo (`revision_qa008.md`); el operador decidió corregirlo en los dos visores (P-7, ronda 009). |
+| 2026-12-03 23:56 -0500 | QA | 009 | Entrega `009-para_qa.md`: corrección de H1 de la 008 en los dos visores (P-7). Commit `c238910`, aprobado por el operador (incluye quitar el `.pyc` versionado). Revisión interna previa: `revision_p7.md`. |
+| 2026-12-04 08:54 -0500 | DESARROLLO | 009 | Reporte de QA **PASA** (8 PASA · 0 NO PASA · 0 NO PROBADO; 0 hallazgos; 16 pruebas nuevas, 191 en total; ventanas visibles). La orquestadora lo reprodujo (191 passed). **F3 cerrado.** |

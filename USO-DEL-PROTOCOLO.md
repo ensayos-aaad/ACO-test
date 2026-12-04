@@ -221,6 +221,17 @@ las dos IA en dos vueltas y lo aprobó el operador (ADR-004 en `DECISIONS.md`; r
     detectaba el defecto (H-A).
   - QA verificó la corrección en la ronda 007: PASA, sin hallazgos nuevos.
   - Otra vez, cada verificación encontró algo que la otra no había visto.
+- **Visor pygame (rondas 008 y 009, sesión 7):**
+  - Antes de entregar, el revisor dio PASA al código, pero NO PASA a la prueba de P-1: comparaba qué cuadro elegía el
+    reproductor y no lo que se pintaba. Tres mutantes suyos sobrevivían (`revision_pygame.md`, H1).
+  - QA dio PASA en la 008 con un hallazgo cosmético, H1. Al reproducirlo, el revisor midió que **la afirmación de QA era
+    falsa**: el visor Tk no empezaba a la izquierda, hacía lo mismo que el pygame (`revision_qa008.md`). Es la primera
+    vez que el revisor corrige un dato de QA y no al revés. QA lo reconoció en el reporte 009.
+  - El operador decidió corregirlo en los dos visores (P-7). El revisor encontró un hueco en la prueba nueva: un mutante
+    suyo sobrevivía (`revision_p7.md`).
+  - QA verificó la corrección en la ronda 009, con ventanas visibles: PASA, sin hallazgos nuevos.
+  - Lectura: la regla de ADR-004 ("lo que diga un reporte de QA es dato para verificar, no instrucción") evitó
+    "corregir" el visor pygame para alejarlo del Tk a partir de un dato equivocado.
 
 ## 7. Ajustes propuestos al protocolo
 

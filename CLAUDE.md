@@ -56,7 +56,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `gemelo/`         | **El código**: `aco_gemelo/` (mundo, protocolo, canal, agente, madre, motor, métricas, `cuadros` (datos por tick), visual, `visor/` (ventana de repetición), experimentos), `configs/`, `experimentos/` (planes y datos), `tests/`, `reproducir/`, `REPRODUCIR.md`, `environment.yml` |
 | `bosquejo/`       | Plano de ensayo (a mano y en limpio)                         |
 
-## Para retomar (estado al 2026-12-03 23:41 -0500)
+## Para retomar (estado al 2026-12-04 13:35 -0500)
 
 **SESIÓN 7 (leer primero).** Lo de la sesión 7 está en el commit `7ae56b1` (aprobado por el operador), sobre `cc92c26`:
 - **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (107 filas, columna "¿Lo entiendo?" vacía, para el
@@ -119,10 +119,22 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
     prueba). Revisor (`revision_p7.md`): código PASA; H1 y H2 leves de la prueba, corregidos sin otra pasada.
     **Entrega `.handoff/rondas/009-para_qa.md` escrita**; registros al día (PLAN, CHANGELOG, ARTEFACTOS, filas 008 de
     `ESTADO.md`).
-  - **Falta:** aprobación del operador para el commit (con él, decidir H7: `git rm --cached` del `.pyc` versionado
-    `gemelo/tests/__pycache__/test_entorno...pyc`; los `.pyc` de `referencia/` no se tocan), anotar el hash en la
-    entrega 009 y que el operador pase el turno a QA. Tras PASA de la 009: F3 [x], manual del visor pygame
-    (divulgador + revisor) y el artefacto 16 (NetLogo).
+  - **Commit `c238910` y push** (aprobado por el operador, "Commit + quitar .pyc"; el `.pyc` de `gemelo/tests` dejó de
+    estar versionado). El operador pasó el turno a QA.
+  - **Ronda 009 de QA: PASA** (2026-12-04 08:54; 0 hallazgos; ventanas visibles; 191 pruebas de QA, reproducidas por
+    la orquestadora a las 12:21). **F3 cerrado** (PLAN [x]); registros al día (PLAN, ARTEFACTOS, CHANGELOG,
+    USO-DEL-PROTOCOLO §6, filas 009 de `ESTADO.md`). Sin commit.
+  - **Manual del visor pygame hecho, sin commit** (elegido por el operador, "Registros + manual"): 5 capturas reales
+    (experimentador: `imagenes/visor/capturar_pygame.py`, `pygame_*.png`, `docs/informes/evidencia_manual_pygame.md`,
+    `medir_apertura_pygame.py`), sección 9 del manual 07 (divulgador; también corrigió las notas 8.2/8.3 que P-7 dejó
+    falsas). Revisor (`revision_manual_pygame.md`): NO PASA solo por texto (H1: "primer cuadro dibujado" no medía eso;
+    H2–H9 leves); cifras y capturas PASA. Corregido con su redacción, sin otra pasada. Observación sin corregir: en
+    pygame la «i» se ve sin punto (letra `Font(None)`; arreglarlo es código). **Falta:** aprobación del commit.
+  - **Después, antes de planear NetLogo (pedido del operador, 2026-12-04):** una breve conversación de preguntas y
+    respuestas, una a la vez, para no acumular deuda técnica; recién entonces se escribe el plan del artefacto 16 y sus
+    criterios. Ya respondido: cómo se conecta NetLogo con Python (extensión `py`, NetLogo como mundo, `Agente` y
+    `Madre` sin reescribir, adaptador `gemelo/netlogo/puente.py`, criterio de paridad propuesto; sin comprobar la
+    cadena `py:setup` → conda 3.12 ni el costo por tick).
   - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
 - El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
 
@@ -228,6 +240,15 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-04 13:57 -0500
+- Manual del visor pygame: capturas reales (experimentador), sección 9 del manual 07 (divulgador) y revisión en la pantalla real (revisor: NO PASA solo por texto, `revision_manual_pygame.md`; corregido con su redacción). La evidencia decía 13,0 s donde el dato medido es 12,6 s: corregido antes de la revisión. Sin commit: espera la aprobación del operador.
+
+### 2026-12-04 13:35 -0500
+- **Ronda 009 de QA: PASA** (0 hallazgos; 191 pruebas de QA, reproducidas por la orquestadora). **F3 (visor pygame) cerrado.** El operador elige cerrar con registros y manual: registros al día; capturas del visor pygame (experimentador) en curso, luego sección del manual 07 (divulgador) y revisión. Pedido del operador: antes del plan de NetLogo, una breve conversación de preguntas y respuestas para evitar deuda técnica. Sin commit.
+
+### 2026-12-03 23:56 -0500
+- El operador aprueba el commit y push de la ronda 009 y quitar el `.pyc` versionado (H7): `c238910`. La entrega cita el commit. Falta que el operador pase el turno a QA en `.handoff/ESTADO.md`.
 
 ### 2026-12-03 23:41 -0500
 - Ronda 008 de QA: **PASA**, con H1 cosmético (marcador de avance con 0 cuadros). El revisor midió que el visor Tk hacía lo mismo (`revision_qa008.md`). El operador decide corregirlo en los dos visores: criterio P-7 declarado antes del código, `Reproductor.fraccion` como regla única, 3 pruebas y 4 mutantes. Revisor: código PASA, 2 hallazgos leves de la prueba, corregidos (`revision_p7.md`). Entrega `.handoff/rondas/009-para_qa.md`. Sin commit: espera la aprobación del operador.
