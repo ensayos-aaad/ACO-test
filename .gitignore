@@ -20,3 +20,7 @@ token.json
 *.jks
 .netrc
 .claude/settings.local.json
+
+# Mutantes temporales de la prueba de paridad del artefacto 16 (se borran al terminar)
+gemelo/netlogo/mutante_*.nlogox
+gemelo/netlogo/demo_captura.nlogox

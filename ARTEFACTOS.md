@@ -24,7 +24,7 @@ solo con esta definición.
 | 13 | Pruebas automáticas (pytest) | `gemelo/tests/` | **Hecho** | 100 % (1/1) |
 | 14 | Experimentos en lote → CSV (4 modos × 30 semillas) | `gemelo/experimentos/` | **Hecho** | 100 % (2/2) |
 | 15 | Notebook de análisis | `gemelo/notebooks/` | **Hecho** | 100 % (2/2) |
-| 16 | Demostración del mundo en NetLogo + puente Python | `gemelo/netlogo/` | Por hacer | 0 % (0/3) |
+| 16 | Demostración del mundo en NetLogo + puente Python | `gemelo/netlogo/` | Falta 16.8 (lo cierra QA) | 89 % (8/9) |
 | 17 | **Guía de reproducción autocontenida** | `gemelo/REPRODUCIR.md` | **Hecho** | 100 % (4/4) |
 
 **Orden de trabajo vigente** (aprobado el 2026-11-18 23:46 -0500; detalle en `PLAN-MEJORAS.md`): el 17 va **antes**
@@ -55,7 +55,36 @@ que el 16. `[x]` = hecho y revisado con PASA · `[~]` = implementado, pero con N
 13. ✅ Todas las pruebas en PASA: 259 del gemelo y 7 del oráculo, en una sola corrida (2026-11-17 05:05 -0500). Última corrida completa: **536 del gemelo + 7 del oráculo en PASA** (2026-12-03 22:58–23:21 -0500, con las 91 del visor pygame; antes, 445), más **175 pruebas del QA externo** en `.handoff/pruebas_qa/`, todas en PASA en esa corrida (una de la ronda 004 y una de la 005 son intermitentes). Tras la ronda 009: **191 de QA** en PASA (2026-12-04 12:18–12:21 -0500).
 14. ✅ Genera un CSV por condición (más `resumen.csv` con intervalos de confianza) · ✅ se puede reproducir con la semilla, sin importar el número de procesos (`tests/test_experimentos.py`: 11 PASA, 2026-11-17 04:49 -0500). Planes: `experimentos/modos.yaml` y `experimentos/rescate.yaml`; datos en `experimentos/datos/`.
 15. ✅ Gráficas comparativas (4 figuras en `notebooks/figuras/`; desde el bloque D, 9 figuras y un GIF, con un ensayo comentado) · ✅ prueba estadística de la varianza con y sin rescate (Brown-Forsythe, más Mann-Whitney y Fisher, con Bonferroni) (`tests/test_notebook.py`: 1 PASA, 2026-11-17 04:58 -0500). Conclusiones calculadas desde los datos.
-16. El mundo vive en los patches · `py:setup` usa el Python del entorno · un agente Python se mueve según el protocolo.
+16. Criterios declarados el 2026-12-04 21:24 -0500, antes de escribir código, a partir del acuerdo de la ronda de diseño D-001
+    (`.handoff/diseno/D-001/07-acuerdo.md`, aprobado por el operador en D8; reemplazan a los 3 anteriores, que quedan
+    dentro de 16.1–16.3). Cómo se mide cada uno y su umbral, en la tabla del acuerdo. Diagramas aprobados:
+    `diagramas/png/D-001_componentes_netlogo.png`, `D-001_secuencia_acordada.png`, `D-001_estados_netlogo.png` y
+    `D-001_flujo_paridad.png`; criterio fijo: el código hace lo que dicen.
+    (16.1) **El mundo vive en los patches:** un ensayo completo con NetLogo sin ventana y las funciones del `Mundo` de
+    Python que corren las reglas cambiadas por otras que fallan, más choque en esquina y saturación en NetLogo.
+    (16.2) **NetLogo arranca el Python del entorno** (`ACO_PYTHON` o el campo "ruta de Python"); si no lo encuentra,
+    para con un mensaje claro.
+    (16.3) **Solo cruzan bytes del protocolo** (`PERCEPCION` y `ACCION`, también en el viaje de cierre), como listas de
+    enteros; las tramas malas dan un error explícito.
+    (16.4) **Paridad idéntica tick a tick** con el gemelo determinista (`==`, feromona sin redondear) en los 3 YAML × 10
+    semillas, los modos `rescate` y `difusion`, pérdida y retardo y un mundo `personalizado`; la prueba falla con 4 mutantes.
+    *Cómo se mide, ampliado por decisión del operador (2026-12-05, opción A; el umbral no cambia):* además de cada tick,
+    la paridad compara los bytes de cada `PERCEPCION` (H1 de `gemelo/docs/informes/revision_netlogo.md`) y una tabla de
+    reglas que NetLogo escribe al empezar: `mover` desde cada celda en las 8 direcciones y la feromona cuantizada en
+    múltiplos de 1/2 nivel, frente al `Mundo` de Python. Sin la tabla, `cortar_esquinas` no se podía ver: las agentes
+    nunca piden cortar una esquina (H2).
+    (16.5) **Costo medido y publicado** con su método y estadísticas; tope de aviso de 10 ms/tick que señala los ticks que
+    lo pasan y no reprueba.
+    (16.6) **Casos límite** (`limite` 0 y 1, `salida_cada` 0 y 1, los 4 cierres, acción bloqueada, `tick ≥ 65536`, `go`
+    tras el cierre, doble `setup`).
+    (16.7) **La demostración se ve** en la pantalla real y la ventana cabe en 1366 × 768.
+    (16.8) **Sección en `REPRODUCIR.md`**, que QA sigue desde un clon limpio.
+    (16.9) **Sin regresiones ni dependencias nuevas** (todas las suites y comparadores en PASA; `environment.yml` sin
+    cambios; pruebas rápidas del puente sin NetLogo en la suite normal).
+    Decisiones de diseño del operador (D8): no se toca `motor/simulacion.py`; un script aparte
+    `gemelo/netlogo/correr_netlogo.py`. **Estado (2026-12-05):** 8 de 9 en PASA: 16.1–16.7 y 16.9; 16.8 NO PROBADO (lo cierra
+    QA desde un clon limpio). Evidencia `gemelo/docs/informes/evidencia_netlogo.md`; revisor: primera pasada NO PASA
+    (`revision_netlogo.md`, H1 grave), corregida; segunda pasada PASA (`revision_netlogo2.md`, N1–N7 leves, corregidos).
 17. Criterios declarados el 2026-11-25 21:36 -0500, antes de escribir la guía (requisitos en la sección siguiente):
     (17.1) **Prerrequisitos con versiones**, con el hardware de las fases 2 y 3 aparte (requisito 1).
     (17.2) **Desde cero reproduce la salida esperada:** alguien que no escribió la guía la sigue en un clon limpio, en una

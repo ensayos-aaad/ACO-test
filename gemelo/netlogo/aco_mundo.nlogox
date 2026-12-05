@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.4" snapToGrid="true">
+  <code><![CDATA[;; ACO-test, artefacto 16: el mundo del gemelo en NetLogo (ronda de diseño D-001, .handoff/diseno/D-001/07-acuerdo.md).
+;;
+;; NetLogo es el tablero: obstáculos, feromona, movimientos y evaporación viven en los patches.
+;; Los agentes y la madre son los del gemelo (Python, sin reescribir), a través de puente.py.
+;; En cada tick hay UN viaje a Python: NetLogo manda las PERCEPCION (bytes del protocolo) de los
+;; agentes activos y recibe sus ACCION (bytes) más la fase. Al terminar, un viaje de cierre con las
+;; PERCEPCION finales. Diagramas: diagramas/png/D-001_secuencia_acordada.png y D-001_estados_netlogo.png.
+;;
+;; Coordenadas: la celda (x, y) del gemelo, con y hacia abajo, es el patch (x, alto - 1 - y).
+;; Direcciones del protocolo: 0 N, 1 E, 2 S, 3 O, 4 NE, 5 SE, 6 SO, 7 NO.
+
+extensions [ py ]
+
+globals [
+  ancho alto nido meta tau-max unidad rho tau0 n-agentes limite
+  estado            ;; "sin configurar" | "listo" | "colonia" | "verificacion" | "cerrando" | "terminado" | "error"
+  activos           ;; ids de los agentes activos, en orden
+  mensaje           ;; lo último que pasó, para la ventana
+  resumen           ;; [motivo ticks verificada largo bloqueadas] al cerrar
+  dxs dys           ;; desplazamiento de cada dirección
+  python-usado      ;; sys.executable del Python que corre el puente (16.2)
+  tope-ms           ;; tope de aviso por tick (16.5, decisión 3: señala, no reprueba)
+  ms-ultimo         ;; ms del último tick
+  lentos            ;; [[tick ms] ...] de los ticks que pasaron el tope
+  archivo-registro  ;; "" o ruta: estado por tick, para la prueba de paridad (16.4)
+  archivo-tiempos   ;; "" o ruta: ms de cada tick (16.5)
+  archivo-resultado ;; "" o ruta: Resultado completo en JSON
+  tiempos           ;; ms de cada tick
+  tramas-texto      ;; tramas que cruzaron, por tipo, contadas por el puente (16.3)
+  ps-del-tick       ;; las PERCEPCION que salieron en este tick, para el registro (paridad byte a byte)
+]
+
+patches-own [ cx cy libre? tau ]  ;; cx, cy: la celda del gemelo
+turtles-own [ id gx gy ok ]
+
+;; ------------------------------------------------------------------ botones
+
+to setup
+  setup-con ruta-python config semilla "" "" ""
+end
+
+to go
+  if estado = "sin configurar" or estado = "error" [
+    set mensaje "Primero setup (y corregir el error, si lo hay)."
+    stop
+  ]
+  if estado = "terminado" [ stop ]
+  if estado = "listo" [ set estado "colonia" set mensaje "Corriendo el ensayo." ]
+  let t0 timer
+  let ps percepciones-activos
+  set ps-del-tick ps
+  py:set "ps" ps
+  let r py:runresult "PUENTE.paso(ps)"
+  aplicar-acciones item 0 r
+  evaporar
+  tick
+  set ms-ultimo 1000 * (timer - t0)
+  anotar-tiempo
+  registrar-tick
+  aplicar-fase but-first r
+  pintar
+  if estado = "cerrando" [ cerrar ]
+  if estado = "terminado" [ stop ]
+end
+
+;; ------------------------------------------------------------------ sin ventana (correr_netlogo.py)
+
+;; Corre un ensayo completo y deja en `dir-salida`: estado.txt, registro.txt, tiempos.txt y resultado.json.
+to correr-sin-ventana [ exe archivo-config sem dir-salida con-registro? ]
+  let reg ifelse-value con-registro? [ (word dir-salida "/registro.txt") ] [ "" ]
+  setup-con exe archivo-config sem reg (word dir-salida "/tiempos.txt") (word dir-salida "/resultado.json")
+  if con-registro? and estado != "error" [ escribir-reglas (word dir-salida "/reglas.txt") ]
+  while [ estado != "terminado" and estado != "error" ] [ go ]
+  if file-exists? (word dir-salida "/estado.txt") [ file-delete (word dir-salida "/estado.txt") ]
+  file-open (word dir-salida "/estado.txt")
+  file-print (word "estado=" estado)
+  file-print (word "mensaje=" mensaje)
+  file-print (word "python=" python-usado)
+  let t -1
+  carefully [ set t ticks ] [ ]  ;; si el setup falló, el contador de ticks no arrancó
+  file-print (word "ticks=" t)
+  file-print (word "lentos=" length lentos)
+  file-print (word "tramas=" tramas-texto)
+  file-close
+end
+
+to esperar
+end
+
+;; Tabla de reglas para la paridad (16.4, decisión del operador del 2026-12-05): mover desde cada celda en las
+;; 8 direcciones y cuantizar la feromona en múltiplos de 1/2 nivel (los ,5 prueban el redondeo al par).
+to escribir-reglas [ archivo ]
+  if file-exists? archivo [ file-delete archivo ]
+  file-open archivo
+  foreach n-values alto [ i -> i ] [ y ->
+    foreach n-values ancho [ i -> i ] [ x ->
+      foreach n-values 8 [ i -> i ] [ d ->
+        let r mover x y d
+        file-print (word "m " x " " y " " d " " ifelse-value r = false [ "-1 -1" ] [ (word item 0 r " " item 1 r) ])
+      ]
+    ]
+  ]
+  foreach n-values 31 [ i -> i ] [ i ->
+    let v (i / 2) * tau-max / 15
+    file-print (word "q " v " " cuantizar v)
+  ]
+  file-close
+end
+
+;; ------------------------------------------------------------------ setup
+
+to setup-con [ exe archivo-config sem reg arch-tiempos arch-resultado ]
+  clear-all
+  set estado "sin configurar"
+  set mensaje ""
+  set resumen []
+  set lentos []
+  set tiempos []
+  set tope-ms 10
+  set python-usado ""
+  set tramas-texto ""
+  set dxs [0 1 0 -1 1 1 -1 -1]
+  set dys [-1 0 1 0 -1 1 1 -1]
+  set archivo-registro reg
+  set archivo-tiempos arch-tiempos
+  set archivo-resultado arch-resultado
+  ;; Como el gemelo (simulacion.py, F-029): entero >= 0, o -1 = la semilla del YAML (H5 de revision_netlogo.md)
+  if not is-number? sem or sem != floor sem or (sem < 0 and sem != -1) [
+    fallar (word "Semilla inválida: " sem ". Use un entero mayor o igual que 0, o -1 para la semilla del YAML.")
+    stop
+  ]
+  carefully [ arrancar-python exe ] [ fallar (word "No se pudo arrancar el Python del gemelo: " error-message) ]
+  if estado = "error" [ stop ]
+  carefully [
+    py:run "import os, sys"
+    py:run "sys.path.insert(0, os.getcwd())"
+    py:run "import puente as P"
+    py:set "ruta_config" archivo-config
+    py:set "semilla" sem
+    py:run "PUENTE = P.Puente.desde_yaml(P.ruta_config(ruta_config), None if semilla == -1 else int(semilla))"
+  ] [ fallar (word "No se pudo armar el ensayo (¿YAML o semilla?): " error-message) ]
+  if estado = "error" [ stop ]
+  armar-mundo py:runresult "PUENTE.escenario()"
+  reset-ticks
+  if archivo-registro != "" [
+    if file-exists? archivo-registro [ file-delete archivo-registro ]
+  ]
+  set estado "listo"
+  aplicar-fase py:runresult "PUENTE.empezar()"
+  pintar
+  if estado = "cerrando" [ cerrar ]  ;; límite = 0: cierra sin avanzar
+  if estado = "listo" [ set mensaje "Listo: go para correr el ensayo." ]
+end
+
+;; El Python del entorno del gemelo (16.2): la ruta de la ventana; si está vacía, ACO_PYTHON
+;; (se lee con un primer Python cualquiera y luego se cambia; K4 de 05-critica_claude.md).
+to arrancar-python [ exe ]
+  ifelse exe != "" [
+    py:setup exe
+  ] [
+    py:setup py:python3
+    py:run "import os"
+    let r py:runresult "os.environ.get('ACO_PYTHON', '')"
+    if r = "" [ error "Falta ACO_PYTHON (o escriba la ruta de python.exe del entorno aco-gemelo en 'ruta-python')" ]
+    py:setup r
+  ]
+  py:run "import sys"
+  set python-usado py:runresult "sys.executable"
+end
+
+to fallar [ texto ]
+  set estado "error"
+  set mensaje texto
+  print texto
+end
+
+to armar-mundo [ esc ]
+  set ancho item 0 esc
+  set alto item 1 esc
+  set nido item 2 esc
+  set meta item 3 esc
+  set tau-max item 4 esc
+  set unidad item 5 esc
+  set rho item 6 esc
+  set n-agentes item 7 esc
+  set limite item 8 esc
+  set tau0 item 10 esc
+  let obstaculos item 9 esc
+  resize-world 0 (ancho - 1) 0 (alto - 1)
+  set-patch-size floor (400 / max (list ancho alto))
+  ask patches [
+    set cx pxcor
+    set cy alto - 1 - pycor
+    set libre? not member? (list cx cy) obstaculos
+    set tau ifelse-value libre? [ tau0 ] [ 0 ]
+  ]
+  ask patch-de item 0 nido item 1 nido [ set plabel "I" ]
+  ask patch-de item 0 meta item 1 meta [ set plabel "F" ]
+  ;; Las n agentes esperan en el nido desde el tick 0 (C7 de 04-critica_gemini.md): cuentan como ocupada.
+  foreach n-values n-agentes [ i -> i + 1 ] [ i -> crear-agente i ]
+end
+
+to crear-agente [ i ]
+  create-turtles 1 [
+    set id i
+    set gx item 0 nido
+    set gy item 1 nido
+    set ok 1
+    move-to patch-de gx gy
+    set shape "circle"
+    set size 0.6
+    set label id
+    set label-color black
+  ]
+end
+
+;; [terminó activos verificadora-nueva] que devuelve el puente.
+to aplicar-fase [ f ]
+  set activos item 1 f
+  if item 2 f > 0 [ crear-agente item 2 f ]
+  if item 0 f = 1 [ set estado "cerrando" stop ]
+  if estado != "listo" [
+    set estado ifelse-value any? turtles with [ id > n-agentes ] [ "verificacion" ] [ "colonia" ]
+  ]
+end
+
+to cerrar
+  if archivo-registro != "" and file-exists? archivo-registro [ file-open archivo-registro file-close ]
+  let ps percepciones-activos
+  py:set "ps" ps
+  set resumen py:runresult "PUENTE.cerrar(ps)"
+  set tramas-texto py:runresult "repr(PUENTE.tramas)"
+  if archivo-resultado != "" [
+    py:set "ruta_resultado" archivo-resultado
+    py:run "PUENTE.guardar_resultado(ruta_resultado)"
+  ]
+  if archivo-tiempos != "" [
+    if file-exists? archivo-tiempos [ file-delete archivo-tiempos ]
+    file-open archivo-tiempos
+    foreach tiempos [ ms -> file-print ms ]
+    file-close
+  ]
+  set estado "terminado"
+  set mensaje (word "Terminado: " item (item 0 resumen) ["verificada" "límite" "falló la verificadora" "abortado"]
+               " en " item 1 resumen " ticks.")
+  pintar
+end
+
+;; ------------------------------------------------------------------ reglas del mundo (las del gemelo, mundo.py)
+
+to-report patch-de [ x y ]
+  report patch x (alto - 1 - y)
+end
+
+to-report dentro? [ x y ]
+  report x >= 0 and x < ancho and y >= 0 and y < alto
+end
+
+to-report libre-xy? [ x y ]
+  report dentro? x y and [ libre? ] of patch-de x y
+end
+
+;; Celda a la que se llega, o false. Sin cortar esquinas: en diagonal, las dos ortogonales deben estar libres.
+to-report mover [ x y d ]
+  let mx item d dxs
+  let my item d dys
+  if not libre-xy? (x + mx) (y + my) [ report false ]
+  if mx != 0 and my != 0 and not (libre-xy? (x + mx) y and libre-xy? x (y + my)) [ report false ] ;; regla: sin cortar esquinas
+  report list (x + mx) (y + my)
+end
+
+to-report feromona-de [ x y ]
+  report ifelse-value libre-xy? x y [ [ tau ] of patch-de x y ] [ 0 ]
+end
+
+;; Redondeo al par, como round() de Python (el round de NetLogo sube los .5).
+to-report redondear-par [ v ]
+  let piso floor v
+  let resto v - piso
+  if resto > 0.5 [ report piso + 1 ]
+  if resto < 0.5 [ report piso ]
+  report ifelse-value (piso mod 2 = 0) [ piso ] [ piso + 1 ]
+end
+
+to-report q4 [ x y ]
+  report cuantizar feromona-de x y
+end
+
+to-report cuantizar [ f ]
+  if tau-max = 0 [ report 0 ]
+  report redondear-par (15 * f / tau-max) ;; regla: cuantizar
+end
+
+to-report clase [ x y ]
+  if not dentro? x y [ report 3 ]
+  if not [ libre? ] of patch-de x y [ report 1 ]
+  if (list x y) = meta [ report 2 ]
+  report 0
+end
+
+;; ------------------------------------------------------------------ bytes del protocolo
+
+;; PERCEPCION (18 bytes): cabecera larga (ver/fam/tipo/corta, src = mundo 254, dst, seq, tick de 16 bits,
+;; flags) y cuerpo (pos, ok + 7 reservados, 9 vecinas: la propia y las 8 por dirección).
+to-report percepcion-de [ a ]
+  let x [ gx ] of a
+  let y [ gy ] of a
+  let otras [ list gx gy ] of turtles with [ self != a ]
+  let celdas fput (list x y) map [ d -> list (x + item d dxs) (y + item d dys) ] range 8
+  let vecinas map [ c -> byte-vecina c otras ] celdas
+  let t ticks mod 65536
+  report (sentence 0 254 ([ id ] of a) 0 (floor (t / 256)) (t mod 256) 0 (y * 16 + x) ([ ok ] of a * 128) vecinas)
+end
+
+;; clase (2 bits), ocupada (1), nido (1), feromona (4), del bit alto al bajo.
+to-report byte-vecina [ c otras ]
+  let x item 0 c
+  let y item 1 c
+  report (clase x y) * 64 + (ifelse-value member? c otras [ 1 ] [ 0 ]) * 32
+         + (ifelse-value c = nido [ 1 ] [ 0 ]) * 16 + q4 x y
+end
+
+to-report percepciones-activos
+  report map [ i -> percepcion-de one-of turtles with [ id = i ] ] activos
+end
+
+;; ACCION (9 bytes): byte 1 = src; byte 7 = accion (2 bits), dir (3), reservado (3); byte 8 = deposito.
+to aplicar-acciones [ acciones ]
+  foreach acciones [ b -> ;; regla: orden de las ACCION
+    if length b != 9 or item 2 b != 254 [ error (word "ACCION inválida: " b) ]
+    let accion floor (item 7 b / 64)
+    let d (floor (item 7 b / 8)) mod 8
+    let deposito item 8 b
+    ask one-of turtles with [ id = item 1 b ] [ aplicar-accion accion d deposito ]
+  ]
+end
+
+;; Como Mundo.aplicar_accion: deposita en la celda actual antes de moverse; si no puede moverse, ok = 0.
+to aplicar-accion [ accion d deposito ]
+  if (accion = 2 or accion = 3) and deposito > 0 [
+    ask patch-de gx gy [ set tau min (list tau-max (tau + deposito * unidad)) ]
+  ]
+  set ok 1
+  if accion = 1 or accion = 2 [
+    let destino mover gx gy d
+    ifelse destino = false [ set ok 0 ] [
+      set gx item 0 destino
+      set gy item 1 destino
+      move-to patch-de gx gy
+    ]
+  ]
+end
+
+to evaporar
+  if rho != 0 [ ask patches with [ libre? ] [ set tau tau * (1 - rho) ] ]
+end
+
+;; ------------------------------------------------------------------ medición y registro
+
+to anotar-tiempo
+  set tiempos lput ms-ultimo tiempos
+  if ms-ultimo > tope-ms [ set lentos lput (list (ticks - 1) ms-ultimo) lentos ]
+end
+
+;; Una línea por tick: tick|id,x,y,ok;...|tau de cada celda por filas (y, luego x).
+to registrar-tick
+  if archivo-registro = "" [ stop ]
+  file-open archivo-registro
+  let ags reduce [ [a b] -> (word a ";" b) ] map [ i -> [ (word id "," gx "," gy "," ok) ] of one-of turtles with [ id = i ] ]
+    sort [ id ] of turtles
+  let taus reduce [ [a b] -> (word a " " b) ] map [ c -> [ tau ] of c ]
+    sort-by [ [p q] -> [ cy * ancho + cx ] of p < [ cy * ancho + cx ] of q ] patches
+  let tramas reduce [ [a b] -> (word a ";" b) ] map [ tr -> reduce [ [a b] -> (word a "," b) ] tr ] ps-del-tick
+  file-print (word (ticks - 1) "|" ags "|" taus "|" tramas)
+end
+
+;; ------------------------------------------------------------------ dibujo
+
+to pintar
+  ask patches [
+    ifelse libre? [ set pcolor scale-color green tau (tau-max * 1.05) 0 ] [ set pcolor gray - 2 ]
+    if (list cx cy) = nido [ set pcolor red + 2 ]
+    if (list cx cy) = meta [ set pcolor violet + 2 ]
+    set plabel-color black
+  ]
+  ask turtles [
+    set color ifelse-value id > n-agentes [ yellow ] [ ifelse-value member? id activos [ lime - 1 ] [ gray ] ]
+  ]
+end
+
+;; ------------------------------------------------------------------ autoprueba de las reglas (16.1)
+
+;; Sin Python: arma un mundo de 3 × 3 con un obstáculo y comprueba dos reglas en los patches.
+to autoprueba [ salida ]
+  clear-all
+  set dxs [0 1 0 -1 1 1 -1 -1]
+  set dys [-1 0 1 0 -1 1 1 -1]
+  set ancho 3 set alto 3 set tau-max 1.0 set unidad 0.4 set rho 0 set n-agentes 1
+  set nido [0 2] set meta [2 0]
+  resize-world 0 2 0 2
+  ask patches [ set cx pxcor set cy alto - 1 - pycor set libre? not ((list cx cy) = [1 2]) set tau 0 ]
+  crear-agente 1
+  ;; choque en esquina: desde (0, 2) hacia el NE (4) toca la celda ortogonal (1, 2), que es obstáculo
+  let esquina "falla"
+  ask one-of turtles [ aplicar-accion 1 4 0 if ok = 0 and gx = 0 and gy = 2 [ set esquina "ok" ] ]
+  ;; saturación: 3 depósitos de 0.4 en una celda con tope 1.0 dejan 1.0
+  ask one-of turtles [ aplicar-accion 3 0 1 aplicar-accion 3 0 1 aplicar-accion 3 0 1 ]
+  let saturacion ifelse-value ([ tau ] of patch-de 0 2 = 1.0) [ "ok" ] [ "falla" ]
+  ;; tick de 16 bits: en el tick 65540 la PERCEPCION lleva 65540 mod 65536 = 4 (bytes 0 y 4)
+  reset-ticks
+  tick-advance 65540
+  let p percepcion-de one-of turtles
+  let tick16 ifelse-value (item 4 p = 0 and item 5 p = 4 and length p = 18) [ "ok" ] [ (word "falla " p) ]
+  if file-exists? salida [ file-delete salida ]
+  file-open salida
+  file-print (word "esquina=" esquina)
+  file-print (word "saturacion=" saturacion)
+  file-print (word "tick16=" tick16)
+  file-close
+end
+
+;; Casos límite del ciclo del modelo (16.6): setup dos veces seguidas, ensayo completo y go después del cierre.
+to autoprueba-ciclo [ exe archivo-config salida ]
+  setup-con exe archivo-config 1 "" "" ""
+  setup-con exe archivo-config 1 "" "" ""
+  let tras-doble-setup (word estado " " count turtles " " ticks)
+  while [ estado != "terminado" and estado != "error" ] [ go ]
+  let al-cerrar ticks
+  go
+  go
+  if file-exists? salida [ file-delete salida ]
+  file-open salida
+  file-print (word "doble_setup=" tras-doble-setup)
+  file-print (word "n_agentes=" n-agentes)
+  file-print (word "estado=" estado)
+  file-print (word "ticks_al_cerrar=" al-cerrar)
+  file-print (word "ticks_tras_go=" ticks)
+  file-close
+end]]></code>
+  <widgets>
+    <view x="330" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="400" showTickCounter="true" patchSize="25.0" fontSize="12" wrappingAllowedY="false" width="400" tickCounterLabel="ticks" maxPycor="15" updateMode="1" maxPxcor="15" minPxcor="0"></view>
+    <input x="10" multiline="false" y="5" height="50" variable="config" type="string" width="310">configs/default.yaml</input>
+    <input x="10" multiline="false" y="60" height="50" variable="semilla" type="number" width="100">-1.0</input>
+    <note x="115" y="65" backgroundDark="0" fontSize="11" width="205" markdown="false" height="40" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">-1 = la semilla del YAML</note>
+    <input x="10" multiline="false" y="115" height="50" variable="ruta-python" type="string" width="310"></input>
+    <button x="10" y="170" height="35" disableUntilTicks="false" forever="false" kind="Observer" width="100">setup</button>
+    <button x="115" y="170" height="35" disableUntilTicks="true" forever="true" kind="Observer" width="100">go</button>
+    <button x="220" y="170" height="35" disableUntilTicks="true" forever="false" kind="Observer" display="un tick" width="100">go</button>
+    <monitor x="10" precision="0" y="210" height="50" fontSize="11" width="150" display="estado">estado</monitor>
+    <monitor x="165" precision="2" y="210" height="50" fontSize="11" width="155" display="ms del último tick">ms-ultimo</monitor>
+    <monitor x="10" precision="0" y="265" height="50" fontSize="11" width="150" display="ticks sobre el tope (10 ms)">length lentos</monitor>
+    <monitor x="165" precision="0" y="265" height="50" fontSize="11" width="155" display="activos">length activos</monitor>
+    <monitor x="10" precision="0" y="320" height="50" fontSize="11" width="310" display="mensaje">mensaje</monitor>
+    <note x="10" y="375" backgroundDark="0" fontSize="10" width="310" markdown="false" height="45" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">ruta-python: python.exe del entorno aco-gemelo. Si queda vacía, se usa la variable ACO_PYTHON. Rojo: nido (I). Violeta: meta (F). Verde: feromona. Amarilla: verificadora.</note>
+  </widgets>
+  <info><![CDATA[## Qué es
+
+El mundo del gemelo de ACO-test (artefacto 16) en NetLogo: la cuadrícula, los obstáculos y la feromona viven en los patches; las agentes y la madre son las del gemelo en Python, conectadas por `puente.py`. Los mensajes entre el mundo y las agentes cruzan solo como bytes del protocolo (`PERCEPCION` y `ACCION`); además cruzan, una vez, el escenario al iniciar y, en cada tick, el estado de la fase (si terminó, quiénes están activos, si salió la verificadora).
+
+## Cómo se usa
+
+1. En `ruta-python`, la ruta de `python.exe` del entorno `aco-gemelo` (o defina la variable `ACO_PYTHON`).
+2. En `config`, un YAML de `gemelo/configs/` (relativo a la carpeta `gemelo/`).
+3. `setup` y luego `go`.
+
+Diseño: `.handoff/diseno/D-001/07-acuerdo.md`. Guía: `gemelo/REPRODUCIR.md`.
+]]></info>
+  <turtleShapes>
+    <shape name="default" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="5"></point>
+        <point x="40" y="250"></point>
+        <point x="150" y="205"></point>
+        <point x="260" y="250"></point>
+      </polygon>
+    </shape>
+    <shape name="circle" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+    </shape>
+  </turtleShapes>
+</model>

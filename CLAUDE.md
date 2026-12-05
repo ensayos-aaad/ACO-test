@@ -208,6 +208,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
     todavía no lo firma nadie" (cambiarlo exige versión nueva y firmas); lo de N2 se resolvió alineando los documentos
     al acuerdo, sin tocarlo (4.11).
   - **Commit `4957753`** (brújula v3 conforme, B-026, B-027). **Piloto D-001 (NetLogo), aprobado en D8** (2026-12-04 21:20): `.handoff/diseno/D-001/` 01–07b. Las 5 preguntas se respondieron con la opción recomendada. Sondeos con NetLogo real (`02-sondeo/`, `03-sondeo/`, `05-sondeo/`). Revisor: 73 afirmaciones, 3 falsas (`06-revision_hechos.md`). Acuerdo `07-acuerdo.md`: un viaje por tick y uno de cierre, solo bytes del protocolo, paridad idéntica, 9 criterios (16.1–16.9). Decisiones: 1 B (no tocar `simulacion.py`), 2 A (listas), 3 A + B (tope de aviso de 10 ms/tick, no reprueba), 4 B (`correr_netlogo.py`), más el campo "ruta de Python" (nota de Gemini). El operador marcó «no lo entiendo»; se le explicó por partes y dejó la comprensión como deuda técnica, a retomar al terminar el artefacto 16 (B-028). **Sin commit de la ronda.** Sigue: commit (si lo aprueba), criterios en `ARTEFACTOS.md` antes del código, luego el código.
+  - **Artefacto 16 (NetLogo) hecho, sin commit (2026-12-04 22:47; sesión cortada por límite de uso al 99 %):** `gemelo/netlogo/` (`aco_mundo.nlogox`, `puente.py`, `correr_netlogo.py`, `comparar_paridad.py`, `mutantes_paridad.py`), `tests/test_puente.py` (29) y `tests/test_netlogo.py` (15, con `ACO_NETLOGO=1`), evidencia `gemelo/docs/informes/evidencia_netlogo.md` (+ `medidas_netlogo/`, `medir_netlogo.py`, `cierres_netlogo.py`), capturas `docs/divulgacion/imagenes/netlogo/`, `REPRODUCIR.md` §2.9. Paridad 70/70; mutantes 3/4 (`cortar_esquinas` sobrevive: **decisión del operador pendiente**, 16.4 NO PASA mientras tanto); suites 565+15 saltadas, 7, 191, comparadores PASA. **Revisor (primera pasada, `revision_netlogo.md`): NO PASA** (H1 grave: la paridad no veía los bits `ocupada`/`nido` de la `PERCEPCION`; H2–H10 leves). **Corregido (2026-12-05, hasta las 02:13):** bytes de la `PERCEPCION` en la paridad, semilla validada (H5), prueba de 16.3 (H4), textos; **el operador eligió la opción A** para 16.4: tabla de reglas (`mover` × 8 y `q4` en medios niveles) en la paridad. Resultado: paridad 70/70, mutantes 5/5 (incluido `vecina_sin_bits`), `test_netlogo.py` 19 passed. **Segunda pasada del revisor: PASA** (`revision_netlogo2.md`; N1–N7 leves, corregidos sin otra pasada: tabla de `q4` exigida completa, semilla −1 probada, textos). Sigue: registros (ARTEFACTOS estados, CHANGELOG, ESTADO-PREHARDWARE, brújula) → entrega `010-para_qa.md` (borrador escrito) → commit con aprobación. Baúl: B-029 y B-030 (aporte de Gemini) con mapa mental.
   - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
 - El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
 
@@ -226,7 +227,7 @@ Afirmación → fuente (bloque G y acuerdo, sesión 8; acción vigente de `KAIZE
 
 
 **Dónde quedamos.** Fase 1 del gemelo de software casi completa: 15 de 17 artefactos hechos (1, 3–15 y 17; el 2,
-protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA (92 %)**. Guía de reproducción en
+protocolo, en borrador v0.3; el 16, NetLogo, a falta de 16.8, que cierra QA); **53 de 55 criterios en PASA (96 %)** (2026-12-05). Guía de reproducción en
 `gemelo/REPRODUCIR.md`. Bloques A, B + C y D del plan cerrados. **Desde el 2026-11-25 se trabaja en pares con QA externo
 (Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `f264cbd`.
 
@@ -327,6 +328,15 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-05 02:48 -0500
+- Segunda pasada del revisor sobre el artefacto 16: PASA (N1–N7 leves, corregidos sin otra pasada). Suite del gemelo 566 passed + 20 saltadas; 20 pruebas con NetLogo real en PASA. Registros al día (16 en 8 de 9; 53 de 55 criterios). Entrega `010-para_qa.md` escrita. Sin commit: espera la aprobación del operador.
+
+### 2026-12-05 02:14 -0500
+- Revisión del artefacto 16: NO PASA (H1 grave y H2–H10). Corregido; el operador eligió la opción A para 16.4 (tabla de reglas en la paridad). Paridad 70/70, mutantes 5/5, 19 pruebas con NetLogo en PASA; segunda pasada del revisor en curso. Ideas de Gemini al baúl (B-029, B-030) con su mapa mental. Sin commit.
+
+### 2026-12-04 22:49 -0500
+- Artefacto 16 (NetLogo) implementado y medido (paridad 70/70, mutantes 3/4, suites en PASA); revisor en curso. El operador avisa 99 % de uso: estado guardado en "Para retomar". Sin commit.
 
 ### 2026-12-04 21:20 -0500
 - Piloto D-001 (NetLogo) hecho hasta D8: preguntas, propuestas de Claude y Gemini (a ciegas), críticas, revisión de hechos (3 afirmaciones falsas, ninguna en el acuerdo), acuerdo y visto de Gemini. El operador marcó «no lo entiendo», se le explicó por partes en el chat y aprobó con sus decisiones (tope de aviso de costo, campo "ruta de Python"); la comprensión queda como deuda técnica (B-028). Sin commit.

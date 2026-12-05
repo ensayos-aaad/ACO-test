@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [Sesión 8] — 2026-12-04 y 2026-12-05 (Claude Opus 5.5 con su equipo de agentes; Gemini como par de diseño y QA)
+### Añadido
+- **Artefacto 16: el mundo del gemelo en NetLogo** (diseño D-001, aprobado por el operador en D8): `gemelo/netlogo/`
+  (`aco_mundo.nlogox`, `puente.py`, `correr_netlogo.py`, `comparar_paridad.py`, `mutantes_paridad.py`),
+  `tests/test_puente.py` (30, en la suite normal) y `tests/test_netlogo.py` (20, con `ACO_NETLOGO=1`),
+  `REPRODUCIR.md` §2.9, evidencia `gemelo/docs/informes/evidencia_netlogo.md` con `medidas_netlogo/`, capturas con ventana
+  real en `docs/divulgacion/imagenes/netlogo/`. Paridad idéntica con el gemelo en 70 casos (posiciones, `ok`, feromona,
+  bytes de cada `PERCEPCION`, tabla de reglas y `Resultado`); mutantes 5 de 5. `motor/simulacion.py` y `environment.yml`
+  sin cambios.
+- Baúl: B-028 (explicación del acuerdo D-001 pendiente), B-029 y B-030 (aporte de Gemini traído por el operador), con
+  un mapa mental en `diagramas/`.
+### Corregido
+- Revisor, primera pasada (`revision_netlogo.md`): NO PASA por H1 (la paridad no veía los bits `ocupada` y `nido`) y
+  H2–H10 leves; corregidos. El operador amplió cómo se mide 16.4 (opción A, 2026-12-05): tabla de reglas en la paridad.
+  Segunda pasada (`revision_netlogo2.md`): PASA, con N1–N7 leves, corregidos sin otra pasada.
+- Con `limite 0`, NetLogo no crea los archivos de tiempos y registro (abrir y cerrar sin escribir); el lector los toma
+  como vacíos solo con 0 ticks.
+### Pendiente
+- 16.8: QA sigue `REPRODUCIR.md` §2.9 desde un clon limpio (ronda 010).
+
 ## [Sesión 7] — 2026-12-03 (Claude Opus 5.5 con su equipo de agentes y Gemini como QA externo)
 ### Añadido
 - **Mapa técnico** `gemelo/docs/divulgacion/08_mapa_tecnico.md` (divulgador; 107 filas con dónde está cada pieza, qué es, por qué está y una columna "¿Lo entiendo?" para el operador), a raíz de "Tengo mucha deuda técnica" (`ASSUMPTIONS.md`). Revisión: NO PASA, corregido con la redacción del revisor (`revision_mapa.md`); sin segunda pasada.

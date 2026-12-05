@@ -2,8 +2,8 @@
 
 **Para quién:** cualquier persona con un computador, Git y Anaconda que quiera comprobar por su cuenta que el gemelo de
 software de ACO-test da los resultados que dice el repositorio, sin preguntarle nada a nadie.
-**Qué se reproduce:** la fase 1 (el gemelo en Python). Las fases 2 y 3 (NetLogo, ESP32, Raspberry Pi) todavía no tienen
-nada que reproducir; sus prerrequisitos van aparte, al final de la sección 1.
+**Qué se reproduce:** la fase 1 (el gemelo en Python) y, de forma opcional, el mundo en NetLogo (sección 2.9). El hardware
+(ESP32, Raspberry Pi) todavía no tiene nada que reproducir; sus prerrequisitos van aparte, al final de la sección 1.
 **Cuánto tarda:** crear el entorno depende de la conexión; después, unos 10 minutos (pruebas ≈ 6–7 min, comparación ≈
 30 s; la comparación completa, ≈ 3–4 min más). Tiempos medidos en la máquina de desarrollo (Windows 10 Pro).
 
@@ -24,6 +24,8 @@ nada que reproducir; sus prerrequisitos van aparte, al final de la sección 1.
 | Entorno `aco-gemelo` | Python 3.12.7, numpy 1.26.4, scipy 1.13.1, matplotlib 3.9.2, pandas 2.2.3, statsmodels 0.14.2, sympy 1.13.2, networkx 3.3, pyyaml 6.0.1, pillow 10.4.0, pytest 7.4.4, nbconvert 7.16.4, ipykernel 6.28.0, jupyterlab 4.2.5 | Todo el gemelo, el oráculo y el notebook | [`environment.yml`](environment.yml) |
 
 No hace falta nada más: los notebooks de referencia que sirven de oráculo están copiados en [`../referencia/`](../referencia/).
+
+Solo para la sección 2.9 (opcional, el mundo en NetLogo, artefacto 16): **NetLogo 7.0.4**, que trae su propio Java y la extensión `py`. No hace falta instalar nada en el entorno `aco-gemelo`; para usar `ACO_PYTHON` con el campo `ruta-python` vacío hace falta algún Python en el PATH.
 
 ### Para las fases 2 y 3 (todavía no se reproducen aquí)
 
@@ -177,6 +179,51 @@ Python). No escribe nada en el repositorio.
 3. `comparar.py` deja lo que produjo en la carpeta temporal `aco-reproducir-ultima`: compáralo con `reproducir/esperado/`.
 4. Anota lo que encontraste (sección 6).
 
+### 2.9 Opcional: el mundo en NetLogo (artefacto 16)
+
+El tablero (cuadrícula, obstáculos, feromona, movimientos y evaporación) corre en NetLogo; las agentes y la madre son las
+del gemelo, en Python, conectadas por [`netlogo/puente.py`](netlogo/puente.py). Los mensajes entre el mundo y las agentes cruzan solo como bytes
+del protocolo (`PERCEPCION` y `ACCION`); además cruzan, una vez, el escenario al iniciar y, en cada tick, el estado de
+la fase (si terminó, quiénes están activos, si salió la verificadora). El diseño aprobado está en [`../.handoff/diseno/D-001/07-acuerdo.md`](../.handoff/diseno/D-001/07-acuerdo.md).
+Desde `gemelo/`, con el entorno activado:
+
+1. **Un ensayo sin ventana:**
+
+   ```
+   python -X utf8 netlogo/correr_netlogo.py --config configs/default.yaml --semilla 1
+   ```
+
+   En la máquina de desarrollo da `motivo=verificada ticks=294 verificada=True bloqueadas=0` y el `python=` del entorno,
+   lo mismo que `python -X utf8 -m aco_gemelo run --config configs/default.yaml --semilla 1` (`ticks_total 294`).
+   La segunda línea da los milisegundos por tick (mínimo, mediana, p95, máximo y media) y cuántos ticks pasan el
+   tope de aviso de 10 ms. Pasarlo no es un error: es un aviso para la depuración.
+2. **La prueba de paridad:** `python -X utf8 netlogo/comparar_paridad.py --rapido` corre un caso de cada tipo con el gemelo y
+   con NetLogo y los compara tick a tick (posición y `ok` de cada agente, feromona de cada celda sin redondear, los bytes de cada
+   `PERCEPCION` y el resultado completo) y, al empezar, una tabla de reglas del mundo (`mover` desde cada celda en las 8
+   direcciones y la feromona cuantizada en medios niveles) frente al `Mundo` de Python. Debe terminar con `7 de 7 idénticos`. Sin `--rapido` corre los 70 casos del criterio 16.4.
+3. **Las pruebas con NetLogo** se saltan en la suite normal porque son lentas. Para correrlas:
+   `$env:ACO_NETLOGO = "1"` (PowerShell) o `set ACO_NETLOGO=1` (cmd), y luego
+   `python -I -X utf8 -m pytest -q tests/test_netlogo.py`.
+4. **Con ventana:** abrir NetLogo 7.0.4, *File → Open* `gemelo/netlogo/aco_mundo.nlogox`. En `ruta-python`, la ruta de
+   `python.exe` del entorno: la da `python -c "import sys; print(sys.executable)"` con el entorno activado. Si se deja vacía,
+   el modelo arranca primero el Python que encuentre la extensión `py` (el del PATH) y con él lee `ACO_PYTHON`; si no hay
+   ningún Python en el PATH, se detiene con un mensaje de la extensión que no nombra `ACO_PYTHON`: en ese caso, llene
+   `ruta-python`. Si hay Python pero falta `ACO_PYTHON`, se detiene con un mensaje que la nombra. La `semilla` debe ser un
+   entero mayor o igual que 0, o −1; otra cosa detiene el modelo con un mensaje. En `config` va un YAML
+   de `configs/`. Luego `setup` y `go`. Con `configs/default.yaml` y `semilla` −1 (la del YAML, 2026), el campo
+   `mensaje` termina en `Terminado: verificada en 760 ticks.`, los mismos ticks que da
+   `python -X utf8 -m aco_gemelo run --config configs/default.yaml` (`ticks_total 760`). Así se ve:
+   [`docs/divulgacion/imagenes/netlogo/netlogo_ventana_final.png`](docs/divulgacion/imagenes/netlogo/netlogo_ventana_final.png).
+5. **Los mutantes de la paridad:** `python -X utf8 netlogo/mutantes_paridad.py` copia el modelo con un error a propósito en
+   una regla del mundo y corre la paridad rápida con cada copia. Son los 4 del criterio 16.4 más `vecina_sin_bits` (manda mal
+   los bits `ocupada` y `nido`, que las agentes no leen: solo lo ve la comparación byte a byte de las `PERCEPCION`). En
+   la máquina de desarrollo los 5 salen `DETECTADO` y el script termina con código 0. `cortar_esquinas` lo ve la tabla de
+   reglas y no los ensayos: las agentes descartan esas direcciones antes de moverse (`aco_gemelo/agente/agente.py:266-274`)
+   y en los ensayos de la paridad ninguna acción fue rechazada (`bloqueadas` = 0,
+   `docs/informes/medidas_netlogo/cierres.json`).
+
+Si NetLogo está instalado en otra carpeta, defina la variable `NETLOGO` con esa carpeta antes de los pasos 1, 2, 3 y 5.
+
 ---
 
 ## 3. Por qué cada paso
@@ -220,6 +267,9 @@ La reproducibilidad se ganó con trabajo: el motor de hilos daba resultados dist
 | `python -m jupyter nbconvert` | Busca el subcomando en el PATH y puede ejecutar el notebook con otro Python: corre, pero sin figuras | `python -m nbconvert` (2.6) | F-027 |
 | Escribir sobre los datos publicados | `aco_gemelo experimentos` escribe en `experimentos/datos/` si no se le da `--salida` | `reproducir/comparar.py --completo` usa una carpeta temporal | [`../.handoff/README.md`](../.handoff/README.md) |
 | Figuras versionadas | `tests/test_notebook.py` y el paso 2.6 las regeneran | `git status` / `git diff` después (2.3, 2.6) | — |
+| `netlogo-headless.bat` falla | En la máquina de desarrollo, `JAVA_HOME` apunta a una carpeta que no existe y, con la ruta buena, Java 8 no acepta `--add-exports` | `netlogo/correr_netlogo.py` usa el Java que trae NetLogo (2.9) | `../.handoff/diseno/D-001/06-revision_hechos.md`, fila 35 |
+| NetLogo arranca el Python equivocado | `py:python3` abre el `python` del PATH (en la máquina de desarrollo, `C:\Python311`, 3.11.5) | `ruta-python` o `ACO_PYTHON` (2.9); el modelo informa `sys.executable` | F-005; `05-sondeo/salida.txt` de D-001 |
+| "Python is not responding" | Apareció 11 y 5 veces en dos corridas de 70 ensayos con 3 NetLogo a la vez; la causa no se midió (posiblemente el arranque lento de Python con varios procesos) | `correr_netlogo.py` reintenta ese error hasta 2 veces; `comparar_paridad.py` usa 3 procesos | — |
 
 ---
 
@@ -232,5 +282,4 @@ Si algo no coincide, lo que sirve es: el paso, el comando exacto, su salida, `py
 y el sistema operativo. En este proyecto, una diferencia encontrada vale más que una coincidencia supuesta: se registra en
 [`../FAILURES.md`](../FAILURES.md), que nunca se borra.
 
-**Qué no cubre esta guía:** las fases 2 y 3, la demostración con NetLogo (artefacto 16, pendiente, que tendrá su sección
-aquí) y otras plataformas, que no se han probado.
+**Qué no cubre esta guía:** el hardware (ESP32, Raspberry Pi) y otras plataformas, que no se han probado.

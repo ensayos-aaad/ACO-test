@@ -2,8 +2,8 @@
 
 TURNO: DESARROLLO
 RONDA: D-001
-PASO: D-001, D8 aprobado por el operador (2026-12-04 21:19): decisiones 1 B, 2 A, 3 A + B (tope de aviso), 4 B, más la nota 1 de Gemini. Sigue: declarar los 9 criterios en ARTEFACTOS.md antes del código
-TE TOCA HACER: decidir si se hace primero el commit de la ronda D-001 (Claude da la lista de archivos y el escáner) o se sigue directo
+PASO: artefacto 16 (NetLogo) listo para QA, sin commit (2026-12-05 02:47): revisor PASA en la segunda pasada; 8 de 9 criterios en PASA (16.8 lo cierra QA); paridad 70 de 70, mutantes 5 de 5, 566 + 20 pruebas en PASA; entrega .handoff/rondas/010-para_qa.md escrita
+TE TOCA HACER: aprobar (o no) el commit con la lista de archivos y el escáner; luego, si quieres, pasar el turno a QA (ronda 010)
 HUELLA: D-001 02=5464a432703271bf9180c429f08691adad3f1f9dfc7ee1a0212db82ec16ad3e4 03=11a6c074556486e60e2e887fc2ac7298ae0813d1eb0f8054920cd72fa9a4df62
 
 <!-- TURNO, RONDA y HUELLA: solo el operador (acuerdo, sección 3). Valores de TURNO: DESARROLLO | QA | OPERADOR.

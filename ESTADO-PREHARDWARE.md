@@ -41,10 +41,10 @@ Avance = criterios de aceptación en PASA ÷ total (definición de `ARTEFACTOS.m
 | 13 | Pruebas automáticas | Hecho | 100 % | 366 del gemelo + 7 del oráculo en PASA, más 125 del QA externo |
 | 14 | Experimentos en lote | Hecho | 100 % | Planes `modos` y `rescate` (480 ensayos) |
 | 15 | Notebook de análisis | Hecho | 100 % | Un ensayo explicado, el mapa de la madre, el tamaño de los mensajes y el tráfico |
-| 16 | Demostración con NetLogo + puente Python | Por hacer | 0 % | **Es el paso intermedio hacia el hardware** (fase 2) |
+| 16 | Demostración con NetLogo + puente Python | Falta 16.8 (QA) | 89 % (8/9) | El mundo vive en NetLogo; agentes y madre en Python; paridad idéntica con el gemelo en 70 casos ([`gemelo/docs/informes/evidencia_netlogo.md`](gemelo/docs/informes/evidencia_netlogo.md)). **Es el paso intermedio hacia el hardware** (fase 2) |
 | 17 | Guía de reproducción autocontenida | Hecho | 100 % | [`gemelo/REPRODUCIR.md`](gemelo/REPRODUCIR.md) |
 
-**15 de 17 artefactos hechos y 45 de 49 criterios en PASA**; faltan el 16 (3 criterios) y la aprobación del protocolo (1).
+**15 de 17 artefactos hechos, el 16 a falta de un criterio, y 53 de 55 criterios en PASA** (2026-12-05); faltan 16.8 (la guía de NetLogo, que cierra QA) y la aprobación del protocolo (1).
 
 ### Criterios de PROMPT-ZERO frente al oráculo (`oraculo/RESULTADOS.md`)
 

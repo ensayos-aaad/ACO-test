@@ -1,0 +1,18 @@
+{
+ "hora": "2026-12-04 22:38:54 -0500",
+ "paridad_70": {
+  "motivos": {
+   "verificada": 57,
+   "verificadora_fallo": 13
+  },
+  "bloqueadas_total": 0
+ },
+ "semillas_1_39": {
+  "motivos": {
+   "verificada": 105,
+   "verificadora_fallo": 12
+  },
+  "bloqueadas_total": 0,
+  "abortados": []
+ }
+}

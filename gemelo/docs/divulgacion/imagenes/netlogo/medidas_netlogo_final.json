@@ -1,0 +1,53 @@
+{
+ "hora_inicio": "2026-12-04 21:58:10",
+ "ticks_pedidos": 1000,
+ "pantalla": [
+  1366,
+  768
+ ],
+ "area_de_trabajo": [
+  0,
+  0,
+  1366,
+  728
+ ],
+ "aco_python": "C:\\Users\\Usuario\\anaconda3\\envs\\aco-gemelo\\python.exe",
+ "segundos_hasta_exportar": 45.6,
+ "estado": "terminado",
+ "ticks": 760,
+ "ms_ultimo_tick": 33.99999999999892,
+ "ventanas": [
+  {
+   "titulo": "demo_captura - NetLogo {D:\\experimento\\ACO-test\\gemelo\\netlogo}",
+   "rect": [
+    214,
+    1,
+    1153,
+    728
+   ]
+  }
+ ],
+ "cabe_en_area_de_trabajo": true,
+ "ventana": {
+  "rect_getwindowrect": [
+   214,
+   1,
+   1153,
+   728
+  ],
+  "marco_visible": [
+   221,
+   1,
+   1146,
+   721
+  ],
+  "ancho": 925,
+  "alto": 720,
+  "maximizada": false
+ },
+ "capturas": [
+  "netlogo_interfaz_final.png (export-interface)",
+  "netlogo_ventana_final.png (pantalla recortada al marco visible de la ventana)"
+ ],
+ "hora_fin": "2026-12-04 21:58:57"
+}

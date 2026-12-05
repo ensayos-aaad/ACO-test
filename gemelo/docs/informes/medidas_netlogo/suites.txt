@@ -1,0 +1,23 @@
+Fri Dec  4 22:20:33 HPS 2026
+== gemelo
+........................................................................ [ 99%]
+....                                                                     [100%]
+565 passed, 15 skipped in 488.53s (0:08:08)
+== oraculo
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 17 warnings in 7.86s
+== QA
+........................................................................ [ 75%]
+...............................................                          [100%]
+191 passed in 160.23s (0:02:40)
+== reproducir --completo
+PASA     Experimento publicado `modos` (9/9 CSV iguales)
+PASA     Experimento publicado `rescate` (9/9 CSV iguales)
+Resultado: PASA. Esta máquina reproduce la salida de referencia.
+== cc92c26
+Modos de la madre: ['ausente', 'difusion', 'pista_de_baile', 'rescate']; motivos: ['limite', 'verificada', 'verificadora_fallo']
+Distintos: ninguno
+Resultado: PASA
+== environment.yml
+(vacío = sin cambios)
+Fri Dec  4 22:38:36 HPS 2026
