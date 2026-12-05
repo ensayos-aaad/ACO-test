@@ -28,6 +28,8 @@ AQUI = Path(__file__).resolve().parent
 GEMELO = AQUI.parent
 MODELO = AQUI / "aco_mundo.nlogox"
 TOPE_MS = 10.0  #: tope de aviso por tick (16.5): señala, no reprueba
+REINTENTOS_DE_ARRANQUE = 2  #: tope de reintentos del error "Python is not responding"
+PAUSA_DE_REINTENTO_S = 2.0  #: espera antes del reintento n: n × esta pausa (R11-1)
 
 
 def carpeta_netlogo() -> Path:
@@ -126,10 +128,13 @@ def correr(config: str | Path, semilla: int | None = None, salida: str | Path | 
             segundos = time.perf_counter() - t0
             estado = leer_estado(carpeta)
             # Con varios NetLogo a la vez, la extensión py a veces dice "Python is not responding" al arrancar
-            # (11 y 5 veces en dos corridas de 70 ensayos con 3 a la vez; la causa no se midió). Solo ese error se reintenta, a lo más 2 veces.
-            if "not responding" not in estado.get("mensaje", "") or reintentos == 2:
+            # (11 y 5 veces en dos corridas de 70 ensayos con 3 a la vez; en la ronda 010, QA agotó los reintentos
+            # en 6 casos; la causa no se midió). Solo ese error se reintenta, con una pausa creciente (R11-1); que
+            # la pausa lo evite no está medido.
+            if "not responding" not in estado.get("mensaje", "") or reintentos == REINTENTOS_DE_ARRANQUE:
                 break
             reintentos += 1
+            time.sleep(PAUSA_DE_REINTENTO_S * reintentos)
         salida_dict: dict = {"rc": r.returncode, "estado": estado, "segundos_con_arranque": round(segundos, 2),
                              "carpeta": str(carpeta) if salida else None,
                              "reintentos_de_arranque": reintentos}
@@ -159,6 +164,26 @@ def autoprueba(modelo: Path = MODELO, timeout: float = 300) -> dict[str, str]:
         if r.returncode != 0 or not salida.exists():
             return {"error": (r.stdout[-2000:] + r.stderr[-2000:]).strip()}
         return dict(linea.split("=", 1) for linea in salida.read_text(encoding="utf-8").splitlines())
+
+
+def go_sin_setup(modelo: Path = MODELO, timeout: float = 300) -> dict[str, dict[str, str]]:
+    """``go`` antes de ``setup`` (R11-3): con el modelo recién abierto y tras ``clear-all``. Devuelve, por caso,
+    ``estado``, ``mensaje`` y ``err`` (``sin_error`` si ``go`` no lanzó un error de NetLogo)."""
+    casos = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for nombre, antes in (("recien_abierto", ""), ("tras_clear_all", "clear-all ")):
+            carpeta = Path(tmp) / nombre
+            carpeta.mkdir()
+            salida = carpeta / "go.txt"
+            setup = (antes + 'let err "sin_error" carefully [ go ] [ set err error-message ] '
+                     f'file-open "{_barra(salida)}" file-print (word "estado=" estado) '
+                     'file-print (word "mensaje=" mensaje) file-print (word "err=" err) file-close')
+            r = _correr_experimento(modelo, setup, carpeta, timeout)
+            if r.returncode != 0 or not salida.exists():
+                casos[nombre] = {"error": (r.stdout[-2000:] + r.stderr[-2000:]).strip()}
+            else:
+                casos[nombre] = dict(linea.split("=", 1) for linea in salida.read_text(encoding="utf-8").splitlines())
+    return casos
 
 
 def ciclo(config: str | Path, python: str | None = None, modelo: Path = MODELO, timeout: float = 600) -> dict[str, str]:
@@ -194,6 +219,9 @@ def main(argv: list[str] | None = None) -> int:
     res, t = r["resultado"], r["tiempos"]
     print(f"motivo={res['motivo']} ticks={res['ticks_total']} verificada={res['verificada']} "
           f"bloqueadas={res['bloqueadas']} python={r['estado'].get('python')}")
+    if t["ticks"] == 0:  # limite 0 (R11-2, H2 del reporte de QA 010)
+        print("ms por tick: sin ticks (0 ticks)")
+        return 0
     print(f"ms por tick: min={t['min']:.0f} mediana={t['mediana']:.0f} p95={t['p95']:.0f} max={t['max']:.0f} "
           f"media={t['media']:.2f}; sobre el tope de {t['tope_aviso_ms']:.0f} ms: {t['sobre_tope']} de {t['ticks']} "
           f"(resolución del reloj de NetLogo: 1 ms)")

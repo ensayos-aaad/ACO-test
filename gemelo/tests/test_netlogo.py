@@ -108,6 +108,17 @@ def test_16_6_doble_setup_y_go_despues_del_cierre():
     assert r["estado"] == "terminado" and r["ticks_tras_go"] == r["ticks_al_cerrar"], r
 
 
+def test_r11_3_go_antes_de_setup_da_el_mensaje_sin_error():
+    """R11-3 (H3 del reporte de QA 010): como dice D-001_estados_netlogo.png, "go antes de setup: mensaje, no hace
+    nada", también con el modelo recién abierto (estado = 0) y tras clear-all."""
+    casos = C.go_sin_setup()
+    assert set(casos) == {"recien_abierto", "tras_clear_all"}
+    for nombre, r in casos.items():
+        assert r.get("err") == "sin_error", (nombre, r)
+        assert r.get("mensaje", "").startswith("Primero setup"), (nombre, r)
+        assert r.get("estado") == "0", (nombre, r)  # no hizo nada: el estado sigue sin asignar
+
+
 @pytest.mark.parametrize("semilla", [2.7, -3])
 def test_16_6_semilla_invalida_para_con_un_mensaje(semilla):
     """H5 de revision_netlogo.md: como el gemelo, solo enteros >= 0 (o -1 = la del YAML)."""

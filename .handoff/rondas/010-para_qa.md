@@ -1,8 +1,8 @@
 # Ronda 010 — entrega de Desarrollo a QA
 
-- **Fecha y hora:** (se completa al entregar)
-- **Commit base:** `e91c77c` (ronda de diseño D-001 aprobada). **Commit de esta ronda:** (pendiente de la aprobación del
-  operador).
+- **Fecha y hora:** 2026-12-05 08:46 -0500
+- **Commit base:** `e91c77c` (ronda de diseño D-001 aprobada). **Los cambios de esta ronda están en el commit `50f03b7`**, aprobado por el
+  operador ("Commit y push"). Esta línea se agregó después y queda sin commit hasta el siguiente.
 - **Quién entrega:** Claude (orquestadora)
 - **Revisión interna previa:** primera pasada del revisor, NO PASA (`gemelo/docs/informes/revision_netlogo.md`: H1 grave,
   la paridad no veía los bits `ocupada` y `nido` de la `PERCEPCION`; H2–H10 leves). Todo corregido; segunda pasada:

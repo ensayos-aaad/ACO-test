@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "D:\experimento\ACO-test\gemelo\netlogo\mutantes_paridad.py", line 91, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\mutantes_paridad.py", line 81, in main
+    informe = [probar(nombre, lista) for nombre in MUTANTES]
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\mutantes_paridad.py", line 63, in probar
+    informe = CP.comparar(lista, procesos, modelo=ruta)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\comparar_paridad.py", line 189, in comparar
+    return list(pool.map(lambda c: comparar_caso(c, carpeta, modelo), lista))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\comparar_paridad.py", line 189, in <lambda>
+    return list(pool.map(lambda c: comparar_caso(c, carpeta, modelo), lista))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\comparar_paridad.py", line 162, in comparar_caso
+    nl = C.correr(ruta, semilla, registro=True, modelo=modelo)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\correr_netlogo.py", line 127, in correr
+    r = _correr_experimento(modelo, setup, carpeta, timeout, env)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\correr_netlogo.py", line 60, in _correr_experimento
+    return subprocess.run(orden, capture_output=True, text=True, timeout=timeout, env=env)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\subprocess.py", line 1634, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Program Files\\NetLogo 7.0.4\\runtime\\bin\\java.exe', '-XX:MaxRAMPercentage=25', '-Dfile.encoding=UTF-8', '-Dnetlogo.extensions.dir=C:\\Program Files\\NetLogo 7.0.4\\extensions', '--add-exports=java.base/java.lang=ALL-UNNAMED', '--add-exports=java.desktop/sun.awt=ALL-UNNAMED', '--add-exports=java.desktop/sun.java2d=ALL-UNNAMED', '-classpath', 'C:\\Program Files\\NetLogo 7.0.4\\app\\netlogo-7.0.4.jar', 'org.nlogo.headless.Main', '--model', 'D:\\experimento\\ACO-test\\gemelo\\netlogo\\mutante_evaporar_antes.nlogox', '--setup-file', 'C:\\Users\\Usuario\\AppData\\Local\\Temp\\tmphert_col\\exp.xml', '--table', 'C:\\Users\\Usuario\\AppData\\Local\\Temp\\tmphert_col\\tabla.csv', '--threads', '1']' timed out after 1800 seconds

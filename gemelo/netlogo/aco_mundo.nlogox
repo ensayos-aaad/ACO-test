@@ -42,7 +42,8 @@ to setup
 end
 
 to go
-  if estado = "sin configurar" or estado = "error" [
+  ;; Antes del primer setup (o tras clear-all) estado vale 0, no "sin configurar" (H3 del reporte de QA 010).
+  if not is-string? estado or estado = "sin configurar" or estado = "error" [
     set mensaje "Primero setup (y corregir el error, si lo hay)."
     stop
   ]
@@ -450,7 +451,7 @@ end]]></code>
     <button x="220" y="170" height="35" disableUntilTicks="true" forever="false" kind="Observer" display="un tick" width="100">go</button>
     <monitor x="10" precision="0" y="210" height="50" fontSize="11" width="150" display="estado">estado</monitor>
     <monitor x="165" precision="2" y="210" height="50" fontSize="11" width="155" display="ms del último tick">ms-ultimo</monitor>
-    <monitor x="10" precision="0" y="265" height="50" fontSize="11" width="150" display="ticks sobre el tope (10 ms)">length lentos</monitor>
+    <monitor x="10" precision="0" y="265" height="50" fontSize="11" width="150" display="ticks sobre 10 ms">length lentos</monitor>
     <monitor x="165" precision="0" y="265" height="50" fontSize="11" width="155" display="activos">length activos</monitor>
     <monitor x="10" precision="0" y="320" height="50" fontSize="11" width="310" display="mensaje">mensaje</monitor>
     <note x="10" y="375" backgroundDark="0" fontSize="10" width="310" markdown="false" height="45" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">ruta-python: python.exe del entorno aco-gemelo. Si queda vacía, se usa la variable ACO_PYTHON. Rojo: nido (I). Violeta: meta (F). Verde: feromona. Amarilla: verificadora.</note>

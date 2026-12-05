@@ -17,3 +17,5 @@ Ninguna IA hace commit por esta regla: el commit sigue necesitando la aprobació
 
 | Fecha y hora | IA | Uso | Ventana | Paso en curso | Qué se decidió |
 |---|---|---|---|---|---|
+| 2026-12-05 09:01 -0500 | Gemini | 27 % | semanal (2 % en 5 h; captura del operador: queda 73 % semanal / 98 % en 5 h) | Ronda 010 (artefacto 16, NetLogo) | Normal (< 80 %); se arranca la auditoría completa |
+| 2026-12-05 08:58 -0500 (señal recibida en turno de QA; anotada al volver el turno, 10:38) | Claude | 11 % | 5 h (semanal 5 %; captura del operador) | Turno de QA (ronda 010); Claude sin trabajo en el repositorio | Normal (< 80 %) |

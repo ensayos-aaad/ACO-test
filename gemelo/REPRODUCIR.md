@@ -65,7 +65,7 @@ cd ..
 python -B -I -X utf8 -m pytest oraculo -q -p no:cacheprovider -W ignore
 ```
 
-**Debe dar:** `366 passed` en el gemelo (≈ 5–7 min) y `7 passed` en el oráculo (≈ 10 s).
+**Debe dar:** `578 passed, 21 skipped` en el gemelo (≈ 8–14 min: 8 min 28 s y 11 min 19 s en la máquina de desarrollo, 14 min en la corrida de QA de la ronda 010; las 21 saltadas son las de NetLogo, ver 2.9) y `7 passed` en el oráculo (≈ 10 s).
 
 Una advertencia: `gemelo/tests/test_notebook.py` borra y vuelve a generar las figuras del notebook, que están en el
 repositorio. Con el entorno de `environment.yml` salieron iguales en la máquina de desarrollo; `environment.yml` fija las
@@ -200,7 +200,10 @@ Desde `gemelo/`, con el entorno activado:
 2. **La prueba de paridad:** `python -X utf8 netlogo/comparar_paridad.py --rapido` corre un caso de cada tipo con el gemelo y
    con NetLogo y los compara tick a tick (posición y `ok` de cada agente, feromona de cada celda sin redondear, los bytes de cada
    `PERCEPCION` y el resultado completo) y, al empezar, una tabla de reglas del mundo (`mover` desde cada celda en las 8
-   direcciones y la feromona cuantizada en medios niveles) frente al `Mundo` de Python. Debe terminar con `7 de 7 idénticos`. Sin `--rapido` corre los 70 casos del criterio 16.4.
+   direcciones y la feromona cuantizada en medios niveles) frente al `Mundo` de Python. Debe terminar con `7 de 7 idénticos`. Sin `--rapido` corre los 70 casos del criterio 16.4, con 3 NetLogo a la vez
+   (≈ 13–22 min); debe terminar con `70 de 70 idénticos` y código 0. La línea final dice también cuántos reintentos de
+   arranque hubo y cuántos casos NetLogo no pudo correr. Si alguno falla por "Python is not responding" (ver la tabla de
+   problemas), repita la orden con `--procesos 1`: corre un NetLogo a la vez (unos 32 min o más; no medido de punta a punta).
 3. **Las pruebas con NetLogo** se saltan en la suite normal porque son lentas. Para correrlas:
    `$env:ACO_NETLOGO = "1"` (PowerShell) o `set ACO_NETLOGO=1` (cmd), y luego
    `python -I -X utf8 -m pytest -q tests/test_netlogo.py`.
@@ -269,7 +272,7 @@ La reproducibilidad se ganó con trabajo: el motor de hilos daba resultados dist
 | Figuras versionadas | `tests/test_notebook.py` y el paso 2.6 las regeneran | `git status` / `git diff` después (2.3, 2.6) | — |
 | `netlogo-headless.bat` falla | En la máquina de desarrollo, `JAVA_HOME` apunta a una carpeta que no existe y, con la ruta buena, Java 8 no acepta `--add-exports` | `netlogo/correr_netlogo.py` usa el Java que trae NetLogo (2.9) | `../.handoff/diseno/D-001/06-revision_hechos.md`, fila 35 |
 | NetLogo arranca el Python equivocado | `py:python3` abre el `python` del PATH (en la máquina de desarrollo, `C:\Python311`, 3.11.5) | `ruta-python` o `ACO_PYTHON` (2.9); el modelo informa `sys.executable` | F-005; `05-sondeo/salida.txt` de D-001 |
-| "Python is not responding" | Apareció 11 y 5 veces en dos corridas de 70 ensayos con 3 NetLogo a la vez; la causa no se midió (posiblemente el arranque lento de Python con varios procesos) | `correr_netlogo.py` reintenta ese error hasta 2 veces; `comparar_paridad.py` usa 3 procesos | — |
+| "Python is not responding" | Apareció 11 y 5 veces en dos corridas de 70 ensayos con 3 NetLogo a la vez, y 6 veces en la del revisor del 2026-12-05; a QA se le agotaron los reintentos en 6 de 70 casos (ronda 010). La causa no se midió | `correr_netlogo.py` reintenta ese error hasta 2 veces, con una pausa de 2 y 4 s (que la pausa lo evite no está medido); si aun así falla, `comparar_paridad.py --procesos 1` (esos 6 casos dieron 6 de 6 idénticos, sin reintentos, a QA y al revisor) | `../.handoff/rondas/010-reporte_qa.md` (H1); `docs/informes/revision_qa010.md` |
 
 ---
 

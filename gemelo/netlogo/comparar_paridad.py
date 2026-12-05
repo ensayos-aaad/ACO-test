@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -105,6 +106,16 @@ def correr_gemelo(ruta_yaml: Path, semilla: int):
     return sim.resultado, registro
 
 
+def medio_nivel(tau: float, tau_max: float) -> int | None:
+    """Cuántos medios niveles de q4 es ``tau`` (0 a 30), o ``None`` si no cae en uno. Con tolerancia: con algunos
+    ``tau_max`` (10, 20, 100, 0,3…) la ida y vuelta por coma flotante no da el entero exacto (H4 del reporte de QA 010).
+    Por eso el contador de medios niveles impares del informe incluye puntos que en coma flotante no son empates exactos
+    (con ``tau_max`` 10: 15 contados, 14 exactos); en esos puntos no se prueba el redondeo al par (H-A de
+    ``revision_r011.md``). Con ``tau_max`` 0 lanza ``ZeroDivisionError``, como el código anterior (H-H)."""
+    k = 2 * 15 * tau / tau_max
+    return round(k) if math.isclose(k, round(k), rel_tol=0, abs_tol=1e-9) else None
+
+
 def diferencia_de_reglas(ruta_yaml: Path, semilla: int, reglas: dict) -> str | None:
     """Compara la tabla de reglas de NetLogo con las reglas del ``Mundo`` de Python en el mismo mundo."""
     mundo = crear_mundo(cargar(ruta_yaml), semilla)
@@ -114,7 +125,8 @@ def diferencia_de_reglas(ruta_yaml: Path, semilla: int, reglas: dict) -> str | N
     for (x, y, d), destino in sorted(reglas["mover"].items()):
         if mundo.mover((x, y), d) != destino:
             return f"regla mover desde {(x, y)} en la dirección {d}: {mundo.mover((x, y), d)} frente a {destino} en NetLogo"
-    if mundo.tau_max and {2 * 15 * tau / mundo.tau_max for tau, _ in reglas["q4"]} != set(range(31)):
+    medios = [medio_nivel(tau, mundo.tau_max) for tau, _ in reglas["q4"]] if mundo.tau_max else list(range(31))
+    if None in medios or sorted(medios) != list(range(31)):
         return f"tabla de q4 incompleta: {len(reglas['q4'])} valores, no los 31 medios niveles de 0 a 15"  # N2
     libre = mundo.celdas_libres()[0]
     for tau, nivel in reglas["q4"]:
@@ -152,16 +164,16 @@ def comparar_caso(caso: tuple, carpeta: Path, modelo: Path = C.MODELO) -> dict:
     esperado, reg_g = correr_gemelo(ruta, semilla)
     nl = C.correr(ruta, semilla, registro=True, modelo=modelo)
     salida = {"caso": nombre, "semilla": semilla, "ticks": esperado.ticks_total, "motivo": esperado.motivo,
-              "percepciones": sum(len(f[3]) for f in reg_g)}
+              "percepciones": sum(len(f[3]) for f in reg_g),
+              "reintentos_de_arranque": nl.get("reintentos_de_arranque", 0)}
     if "error" in nl:
         return {**salida, "pasa": False, "diferencia": f"NetLogo falló: {nl['error'][-500:]}"}
     salida["ms"] = {k: nl["tiempos"].get(k) for k in ("media", "mediana", "p95", "max", "sobre_tope")}
     salida["segundos_netlogo"] = nl["segundos_con_arranque"]
-    salida["reintentos_de_arranque"] = nl["reintentos_de_arranque"]
     reg_n = [(t, [tuple(a) for a in ags], taus, ps) for t, ags, taus, ps in nl["registro"]]
     salida["reglas"] = {"mover": len(nl["reglas"]["mover"]), "q4": len(nl["reglas"]["q4"]),
                         "q4_en_medio_nivel": sum(1 for tau, _ in nl["reglas"]["q4"]
-                                                 if (15 * tau / cargar_tau_max(ruta, semilla)) % 1 == 0.5)}
+                                                 if medio_nivel(tau, cargar_tau_max(ruta, semilla)) in range(1, 31, 2))}
     diferencia = diferencia_de_reglas(ruta, semilla, nl["reglas"]) or primera_diferencia(reg_g, reg_n)
     if diferencia is None:
         obtenido = nl["resultado"]
@@ -191,7 +203,12 @@ def main(argv: list[str] | None = None) -> int:
         estado = "PASA" if r["pasa"] else "NO PASA"
         print(f"{estado:8} {r['caso']:22} ticks={r['ticks']:5} {r['motivo']:20} {r.get('diferencia') or ''}")
     pasan = sum(r["pasa"] for r in informe)
-    print(f"{pasan} de {len(informe)} idénticos")
+    reintentos = sum(r.get("reintentos_de_arranque", 0) for r in informe)
+    arranque = sum(1 for r in informe if (r.get("diferencia") or "").startswith("NetLogo falló"))
+    print(f"{pasan} de {len(informe)} idénticos; reintentos de arranque: {reintentos}; "
+          f"casos que NetLogo no pudo correr: {arranque}")
+    if arranque:
+        print("Si fallan por \"Python is not responding\", repítalo con --procesos 1 (REPRODUCIR.md §2.9).")
     if args.json:
         Path(args.json).write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0 if pasan == len(informe) else 1

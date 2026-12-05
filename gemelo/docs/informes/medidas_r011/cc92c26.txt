@@ -1,0 +1,4 @@
+Ensayos: 84 (3 configuraciones × 4 semillas × 7 variantes)
+Modos de la madre: ['ausente', 'difusion', 'pista_de_baile', 'rescate']; motivos: ['limite', 'verificada', 'verificadora_fallo']
+Distintos: ninguno
+Resultado: PASA

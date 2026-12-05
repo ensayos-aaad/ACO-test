@@ -1,0 +1,71 @@
+[
+ {
+  "mutante": "redondeo_normal",
+  "detectado": true,
+  "casos_que_fallan": [
+   "default-1",
+   "aleatorio-1",
+   "puente_doble-1",
+   "rescate-1",
+   "difusion-1",
+   "perdida_retardo-1",
+   "personalizado-1"
+  ],
+  "fallos_de_netlogo": [],
+  "primera_diferencia": "regla q4 con tau 0.03333333333333333: 0 frente a 1 en NetLogo"
+ },
+ {
+  "mutante": "evaporar_antes",
+  "detectado": true,
+  "casos_que_fallan": [
+   "default-1",
+   "aleatorio-1",
+   "rescate-1",
+   "difusion-1",
+   "perdida_retardo-1",
+   "personalizado-1"
+  ],
+  "fallos_de_netlogo": [],
+  "primera_diferencia": "tick 7: feromona de la celda 40 0.2484705882352941 frente a 0.25098039215686274 en NetLogo"
+ },
+ {
+  "mutante": "cortar_esquinas",
+  "detectado": true,
+  "casos_que_fallan": [
+   "default-1",
+   "aleatorio-1",
+   "puente_doble-1",
+   "rescate-1",
+   "difusion-1",
+   "perdida_retardo-1",
+   "personalizado-1"
+  ],
+  "fallos_de_netlogo": [],
+  "primera_diferencia": "regla mover desde (0, 1) en la dirección 4: None frente a (1, 0) en NetLogo"
+ },
+ {
+  "mutante": "otro_orden",
+  "detectado": true,
+  "casos_que_fallan": [
+   "aleatorio-1",
+   "personalizado-1"
+  ],
+  "fallos_de_netlogo": [],
+  "primera_diferencia": "tick 10: feromona de la celda 14 0.49111955929196466 frente a 0.4911195592919647 en NetLogo"
+ },
+ {
+  "mutante": "vecina_sin_bits",
+  "detectado": true,
+  "casos_que_fallan": [
+   "default-1",
+   "aleatorio-1",
+   "puente_doble-1",
+   "rescate-1",
+   "difusion-1",
+   "perdida_retardo-1",
+   "personalizado-1"
+  ],
+  "fallos_de_netlogo": [],
+  "primera_diferencia": "tick 0: PERCEPCION 0 [0, 254, 1, 0, 0, 0, 0, 16, 128, 48, 0, 64, 0, 192, 0, 64, 192, 192] frente a [0, 254, 1, 0, 0, 0, 0, 16, 128, 0, 0, 64, 0, 192, 0, 64, 192, 192] en NetLogo"
+ }
+]

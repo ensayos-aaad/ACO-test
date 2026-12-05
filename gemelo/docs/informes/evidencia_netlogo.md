@@ -14,8 +14,8 @@ Windows 10, pantalla 1366 × 768 (área de trabajo 1366 × 728). Diseño aprobad
 | `netlogo/correr_netlogo.py` | Script aparte (decisión 4 B) para correr un ensayo sin ventana |
 | `netlogo/comparar_paridad.py` | Paridad tick a tick con el gemelo determinista |
 | `netlogo/mutantes_paridad.py` | Los 4 mutantes de 16.4 y `vecina_sin_bits` (H1) |
-| `tests/test_puente.py` | 30 pruebas rápidas, sin NetLogo (puente + un NetLogo simulado en Python); corren en la suite normal |
-| `tests/test_netlogo.py` | 20 pruebas con NetLogo real; se saltan salvo con `ACO_NETLOGO=1` |
+| `tests/test_puente.py` | 30 pruebas rápidas, sin NetLogo (puente + un NetLogo simulado en Python); corren en la suite normal (40 desde la ronda 011, `evidencia_r011.md`) |
+| `tests/test_netlogo.py` | 20 pruebas con NetLogo real; se saltan salvo con `ACO_NETLOGO=1` (21 desde la ronda 011) |
 | `docs/informes/medir_netlogo.py` | Medición del costo (16.5) |
 | `docs/divulgacion/imagenes/netlogo/capturar_netlogo.py` | Captura con ventana real (16.7) |
 | `REPRODUCIR.md` §2.9 | Guía (16.8) |
@@ -48,7 +48,7 @@ con `timer` (resolución 1 ms) desde que arma las `PERCEPCION` hasta después de
 El máximo de 133 ms es el de un solo ensayo (`default.yaml`, semilla 2); el p95 de cada ensayo está entre 17 y 26 ms
 y el máximo entre 24 y 133 ms (`costo.json`). No se separó qué parte
 es Python y qué parte NetLogo. **Con ventana** la cifra es otra: en las dos capturas de 16.7 el último tick midió 35 y
-34 ms y el monitor "ticks sobre el tope" marcaba todos los ticks (150 de 150 y 760 de 760; `netlogo_ventana*.png`). No
+34 ms y el monitor "ticks sobre el tope" marcaba todos los ticks (150 de 150 y 760 de 760; capturas del 2026-12-04, reemplazadas en la ronda 011 por otras con 33 y 35 ms y el monitor ya llamado "ticks sobre 10 ms", `evidencia_r011.md`). No
 se midió por qué; con la vista en "actualizar en cada tick", el redibujo podría entrar en la medición, pero eso no se
 comprobó. Con ventana, el aviso de 10 ms marca todos los ticks y no sirve para la depuración; las cifras de 16.5 valen
 solo sin ventana. El costo se midió antes de las correcciones de la revisión. Dos tocan el camino medido: guardar en una
@@ -150,6 +150,6 @@ entorno. NetLogo 7.0.4 es un programa externo (con la extensión `py` que trae),
 | Suites | cifra | `medidas_netlogo/suites.txt`, `medidas_netlogo/test_netlogo.txt`; `final_pruebas.txt` (586 recolectadas, 02:39), `suite_gemelo_final.txt` |
 | 1 754 `ACCION` y 1 754 + 7 `PERCEPCION` con `default.yaml`, semilla 1 | cifra | línea `tramas=` de `estado.txt`, en `correr_netlogo.correr("configs/default.yaml", 1, registro=True)` (medido por Claude y por el revisor el 2026-12-05, `revision_netlogo2.md`); `percepciones` de `default-1` en `paridad_completa.json` |
 | Costo sin ventana: 4 555 ticks, media 8,30 ms, mediana 7, p95 18, máx. 133, 1 810 sobre el tope | cifra | `medidas_netlogo/costo.json` |
-| Con ventana, 34–35 ms el último tick y todos sobre el tope | cifra | `imagenes/netlogo/medidas_netlogo*.json` (`ms_ultimo_tick`), capturas |
+| Con ventana, 34–35 ms el último tick y todos sobre el tope (2026-12-04; 33–35 ms en la ronda 011) | cifra | `imagenes/netlogo/medidas_netlogo*.json` (`ms_ultimo_tick`), capturas |
 | Ventana 925 × 720 dentro de 1366 × 728 | cifra | `imagenes/netlogo/medidas_netlogo*.json` |
 | 760 ticks con semilla 2026 en los dos | cifra | `medidas_netlogo_final.json`; `aco_gemelo run`, 21:58 |

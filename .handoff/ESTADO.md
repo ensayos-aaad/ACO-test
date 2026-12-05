@@ -1,9 +1,9 @@
 # Estado del relevo
 
 TURNO: DESARROLLO
-RONDA: D-001
-PASO: artefacto 16 (NetLogo) listo para QA, sin commit (2026-12-05 02:47): revisor PASA en la segunda pasada; 8 de 9 criterios en PASA (16.8 lo cierra QA); paridad 70 de 70, mutantes 5 de 5, 566 + 20 pruebas en PASA; entrega .handoff/rondas/010-para_qa.md escrita
-TE TOCA HACER: aprobar (o no) el commit con la lista de archivos y el escáner; luego, si quieres, pasar el turno a QA (ronda 010)
+RONDA: 010
+PASO: ronda 011 lista (2026-12-05 16:02): H1–H4 y cosméticos corregidos, 13 pruebas nuevas, suites en PASA, revisor (revision_r011.md) corregido; capturas regeneradas; entrega .handoff/rondas/011-para_qa.md escrita, sin commit
+TE TOCA HACER: aprobar (o no) el commit de la ronda 011.
 HUELLA: D-001 02=5464a432703271bf9180c429f08691adad3f1f9dfc7ee1a0212db82ec16ad3e4 03=11a6c074556486e60e2e887fc2ac7298ae0813d1eb0f8054920cd72fa9a4df62
 
 <!-- TURNO, RONDA y HUELLA: solo el operador (acuerdo, sección 3). Valores de TURNO: DESARROLLO | QA | OPERADOR.
@@ -40,3 +40,5 @@ Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -
 | 2026-12-03 22:25 -0500 | DESARROLLO | 008 | Reporte de QA **PASA** (12 PASA · 0 NO PASA · 0 NO PROBADO; 18 pruebas nuevas, 175 en total; H1 cosmético: el marcador de avance con 0 cuadros). El revisor lo reprodujo y midió que el visor Tk hacía lo mismo (`revision_qa008.md`); el operador decidió corregirlo en los dos visores (P-7, ronda 009). |
 | 2026-12-03 23:56 -0500 | QA | 009 | Entrega `009-para_qa.md`: corrección de H1 de la 008 en los dos visores (P-7). Commit `c238910`, aprobado por el operador (incluye quitar el `.pyc` versionado). Revisión interna previa: `revision_p7.md`. |
 | 2026-12-04 08:54 -0500 | DESARROLLO | 009 | Reporte de QA **PASA** (8 PASA · 0 NO PASA · 0 NO PROBADO; 0 hallazgos; 16 pruebas nuevas, 191 en total; ventanas visibles). La orquestadora lo reprodujo (191 passed). **F3 cerrado.** |
+| 2026-12-05 08:47 -0500 | QA | 010 | Entrega `010-para_qa.md`: artefacto 16 (NetLogo). Commit `50f03b7`, aprobado por el operador. Revisión interna previa: `revision_netlogo.md` (NO PASA) y `revision_netlogo2.md` (PASA). El operador cambió el turno entre las 08:47 y las 08:51 (hora exacta no anotada). |
+| 2026-12-05 10:31 -0500 | DESARROLLO | 010 | Reporte de QA **PASA** (11 PASA · 0 NO PASA · 0 NO PROBADO; 30 pruebas nuevas, 221 en total; H1–H4 no bloqueantes). La hora es la del reporte; Claude comprobó las huellas del sobre `S-010-QA-R` a las 10:38. El revisor reproduce H1–H4. |

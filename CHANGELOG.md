@@ -17,8 +17,16 @@
   Segunda pasada (`revision_netlogo2.md`): PASA, con N1–N7 leves, corregidos sin otra pasada.
 - Con `limite 0`, NetLogo no crea los archivos de tiempos y registro (abrir y cerrar sin escribir); el lector los toma
   como vacíos solo con 0 ticks.
+- **Ronda 010 de QA: PASA** (11 PASA; H1–H4 no bloqueantes; 30 pruebas nuevas de QA, 221 en total). El revisor los
+  reprodujo (`revision_qa010.md`); el operador abrió la **ronda 011** (F-040): pausa entre reintentos de arranque y
+  línea final con reintentos (H1), `correr_netlogo.py` con 0 ticks (H2), `go` antes de `setup` (H3), tolerancia en la
+  tabla de `q4` (H4), etiqueta "ticks sobre 10 ms", `REPRODUCIR.md` al día; 13 pruebas nuevas. Revisor
+  (`revision_r011.md`): código PASA, 7 hallazgos leves corregidos; el operador decidió quitar las imágenes de
+  `export-interface` (R11-5).
+- **F-041:** una captura de pantalla recogió una ventana privada del operador; restaurada al instante, no entró en git.
+  `capturar_netlogo.py` ya no captura si NetLogo no está delante.
 ### Pendiente
-- 16.8: QA sigue `REPRODUCIR.md` §2.9 desde un clon limpio (ronda 010).
+- Ronda 011: QA prueba las correcciones de H1–H4 (`.handoff/rondas/011-para_qa.md`).
 
 ## [Sesión 7] — 2026-12-03 (Claude Opus 5.5 con su equipo de agentes y Gemini como QA externo)
 ### Añadido

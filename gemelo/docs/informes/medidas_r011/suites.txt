@@ -1,0 +1,80 @@
+== suite del gemelo · inicio 2026-12-05 12:20:29 -0500
+   rc=0 · fin 2026-12-05 12:29:00 -0500
+576 passed, 21 skipped in 508.25s (0:08:28)
+== test_netlogo.py (ACO_NETLOGO=1) · inicio 2026-12-05 12:29:00 -0500
+   rc=0 · fin 2026-12-05 12:40:20 -0500
+21 passed in 677.85s (0:11:17)
+== paridad completa (70, procesos 3) · inicio 2026-12-05 12:40:20 -0500
+   rc=0 · fin 2026-12-05 12:53:51 -0500
+PASA     personalizado-10       ticks=  496 verificadora_fallo   
+70 de 70 idénticos; reintentos de arranque: 8; casos que NetLogo no pudo correr: 0
+== mutantes · inicio 2026-12-05 12:53:51 -0500
+   rc=1 · fin 2026-12-05 14:40:09 -0500
+Traceback (most recent call last):
+  File "D:\experimento\ACO-test\gemelo\netlogo\mutantes_pari
+    sys.exit(main())
+             ^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\mutantes_pari
+    informe = [probar(nombre, lista) for nombre in MUTANTES]
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\mutantes_pari
+    informe = CP.comparar(lista, procesos, modelo=ruta)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\comparar_pari
+    return list(pool.map(lambda c: comparar_caso(c, carpeta,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concu
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concu
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concu
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concu
+    raise self._exception
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\concu
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\comparar_pari
+    return list(pool.map(lambda c: comparar_caso(c, carpeta,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\comparar_pari
+    nl = C.correr(ruta, semilla, registro=True, modelo=model
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\correr_netlog
+    r = _correr_experimento(modelo, setup, carpeta, timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experimento\ACO-test\gemelo\netlogo\correr_netlog
+    return subprocess.run(orden, capture_output=True, text=T
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\subpr
+    stdout, stderr = process.communicate(input, timeout=time
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\subpr
+    stdout, stderr = self._communicate(input, endtime, timeo
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\anaconda3\envs\aco-gemelo\Lib\subpr
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Program Files\\Net
+== comparar.py --completo · inicio 2026-12-05 14:40:10 -0500
+   rc=0 · fin 2026-12-05 14:42:32 -0500
+Resultado: PASA. Esta máquina reproduce la salida de referencia.
+== comparar_con_cc92c26.py · inicio 2026-12-05 14:42:32 -0500
+   rc=0 · fin 2026-12-05 14:48:15 -0500
+Resultado: PASA
+== pruebas de QA · inicio 2026-12-05 14:48:15 -0500
+   rc=0 · fin 2026-12-05 14:51:05 -0500
+221 passed in 166.65s (0:02:46)
+== oráculo · inicio 2026-12-05 14:51:05 -0500
+   rc=0 · fin 2026-12-05 14:51:17 -0500
+7 passed in 9.49s
+== todo terminado 2026-12-05 14:51:17 -0500
+== mutantes (repetición tras la suspensión de 12:56–14:39) · inicio 2026-12-05 14:51:25 -0500
+   rc=0 · fin 2026-12-05 15:00:58 -0500
+DETECTADO  redondeo_normal  fallan 7 de 7: regla q4 con tau 0.03333333
+DETECTADO  evaporar_antes   fallan 6 de 7: tick 7: feromona de la celd
+DETECTADO  cortar_esquinas  fallan 7 de 7: regla mover desde (0, 1) en
+DETECTADO  otro_orden       fallan 2 de 7: tick 10: feromona de la cel
+DETECTADO  vecina_sin_bits  fallan 7 de 7: tick 0: PERCEPCION 0 [0, 25

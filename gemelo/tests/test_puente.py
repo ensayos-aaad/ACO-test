@@ -317,3 +317,129 @@ def test_tabla_de_reglas_de_la_paridad():
     assert "regla mover" in CP.diferencia_de_reglas(ruta, 1, {"mover": malo, "q4": q4})
     con_redondeo_normal = [(tau, int(15 * tau / mundo.tau_max + 0.5)) for tau, _ in q4]
     assert "regla q4" in CP.diferencia_de_reglas(ruta, 1, {"mover": mover, "q4": con_redondeo_normal})
+
+
+@pytest.mark.parametrize("tau_max", [10.0, 20.0, 100.0, 0.3, 0.7, 1.0, 300.0])
+def test_r11_4_tabla_de_q4_con_otros_tau_max(tau_max, tmp_path):
+    """R11-4 (H4 del reporte de QA 010): con tau_max 10, 20, 100, 0,3 o 0,7 la tabla correcta de q4 se rechazaba
+    por igualdad exacta de flotantes. Los tau se arman con el mismo orden de operaciones que ``escribir-reglas``
+    del modelo, (i / 2) * tau-max / 15, que el revisor comprobó igual bit a bit a lo que escribe NetLogo."""
+    import comparar_paridad as CP
+
+    ruta = CP.escribir_yaml("default.yaml", {"mundo": {"tau_max": tau_max}}, tmp_path, f"tau{tau_max}")
+    mundo = crear_mundo(cargar(ruta), 1)
+    assert mundo.tau_max == tau_max
+    mover = {(x, y, d): mundo.mover((x, y), d) for y in range(mundo.alto) for x in range(mundo.ancho) for d in range(8)}
+    libre = mundo.celdas_libres()[0]
+    q4 = []
+    for i in range(31):
+        tau = (i / 2) * tau_max / 15
+        mundo._tau[libre] = tau
+        q4.append((tau, mundo.feromona_q4(libre)))
+    assert CP.diferencia_de_reglas(ruta, 1, {"mover": mover, "q4": q4}) is None
+    # Sigue viendo una tabla incompleta, un valor que no cae en medio nivel y un nivel equivocado.
+    assert "incompleta" in CP.diferencia_de_reglas(ruta, 1, {"mover": mover, "q4": q4[1:]})
+    # A 1e-6 relativo de un medio nivel (3e-5 de medio nivel en el último): con una tolerancia floja pasaría (H-B).
+    fuera = q4[:-1] + [(q4[-1][0] * (1 + 1e-6), q4[-1][1])]
+    assert "incompleta" in CP.diferencia_de_reglas(ruta, 1, {"mover": mover, "q4": fuera})
+    mal = q4[:3] + [(q4[3][0], q4[3][1] + 1)] + q4[4:]
+    assert "regla q4" in CP.diferencia_de_reglas(ruta, 1, {"mover": mover, "q4": mal})
+    # El contador del informe usa la misma regla: 15 de los 31 son medios niveles impares.
+    assert sum(1 for tau, _ in q4 if CP.medio_nivel(tau, tau_max) in range(1, 31, 2)) == 15
+
+
+class _Completado:
+    returncode = 0
+    stdout = stderr = ""
+
+
+def test_r11_1_reintento_de_arranque_con_pausa_y_tope(monkeypatch, tmp_path):
+    """R11-1 (H1 del reporte de QA 010): el error "Python is not responding" se reintenta con una pausa creciente
+    y sin pasar el tope; los demás estados no se reintentan. Sin NetLogo: el experimento y el estado son falsos."""
+    import correr_netlogo as C
+
+    llamadas, pausas = [], []
+    monkeypatch.setattr(C, "_correr_experimento", lambda *a, **k: llamadas.append(1) or _Completado())
+    monkeypatch.setattr(C, "leer_estado", lambda carpeta: {"estado": "error", "mensaje": "Python is not responding"})
+    monkeypatch.setattr(C.time, "sleep", pausas.append)
+    r = C.correr(CONFIGS / "default.yaml", 1, salida=tmp_path)
+    assert len(llamadas) == C.REINTENTOS_DE_ARRANQUE + 1
+    assert r["reintentos_de_arranque"] == C.REINTENTOS_DE_ARRANQUE
+    assert pausas == [C.PAUSA_DE_REINTENTO_S * n for n in range(1, C.REINTENTOS_DE_ARRANQUE + 1)]
+    assert all(p > 0 for p in pausas)
+    llamadas.clear(), pausas.clear()
+    monkeypatch.setattr(C, "leer_estado", lambda carpeta: {"estado": "error", "mensaje": "Semilla inválida"})
+    C.correr(CONFIGS / "default.yaml", 1, salida=tmp_path)
+    assert len(llamadas) == 1 and pausas == []
+
+
+def test_r11_1_la_linea_final_cuenta_reintentos_y_fallos_de_arranque(monkeypatch, capsys):
+    """R11-1: la salida de comparar_paridad.py dice cuántos reintentos hubo y cuántos casos no corrieron."""
+    import comparar_paridad as CP
+
+    informe = [{"caso": "a", "ticks": 3, "motivo": "limite", "pasa": True, "diferencia": None, "reintentos_de_arranque": 1},
+               {"caso": "b", "ticks": 3, "motivo": "limite", "pasa": False, "reintentos_de_arranque": 2,
+                "diferencia": "NetLogo falló: Python is not responding"}]
+    monkeypatch.setattr(CP, "comparar", lambda lista, procesos, modelo=None: informe)
+    assert CP.main(["--rapido"]) == 1
+    salida = capsys.readouterr().out
+    assert "1 de 2 idénticos; reintentos de arranque: 3; casos que NetLogo no pudo correr: 1" in salida
+    assert "--procesos 1" in salida
+    monkeypatch.setattr(CP, "comparar", lambda lista, procesos, modelo=None: informe[:1])
+    assert CP.main(["--rapido"]) == 0
+    salida = capsys.readouterr().out
+    assert "casos que NetLogo no pudo correr: 0" in salida and "--procesos 1" not in salida
+
+
+def test_r11_2_linea_de_comandos_con_cero_ticks(monkeypatch, capsys):
+    """R11-2 (H2 del reporte de QA 010): con limite 0, correr_netlogo.py termina con código 0 y dice "sin ticks"."""
+    import correr_netlogo as C
+
+    falso = {"rc": 0, "estado": {"estado": "terminado", "python": "py"}, "reintentos_de_arranque": 0,
+             "resultado": {"motivo": "limite", "ticks_total": 0, "verificada": False, "bloqueadas": 0},
+             "tiempos": C.estadisticas([])}
+    monkeypatch.setattr(C, "correr", lambda *a, **k: falso)
+    assert C.main(["--config", "configs/default.yaml", "--semilla", "1"]) == 0
+    assert "sin ticks (0 ticks)" in capsys.readouterr().out
+
+
+def _nl_falso(reglas=None, error=None, reintentos=0):
+    """Lo que devolvería ``correr_netlogo.correr`` sin correr NetLogo: un error de arranque o un ensayo sin ticks."""
+    if error:
+        return {"rc": 0, "estado": {"estado": "error"}, "segundos_con_arranque": 1.0,
+                "reintentos_de_arranque": reintentos, "error": error}
+    return {"rc": 0, "estado": {"estado": "terminado"}, "segundos_con_arranque": 1.0, "reintentos_de_arranque": reintentos,
+            "resultado": {}, "tiempos": {"ticks": 0}, "registro": [], "reglas": reglas}
+
+
+def test_r11_4_contador_de_medios_niveles_en_comparar_caso(monkeypatch, tmp_path):
+    """H-A de revision_r011.md: el contador ``q4_en_medio_nivel`` de ``comparar_caso`` (no una cuenta aparte) da 15
+    con tau_max 10, donde el contador de 50f03b7 daba 14."""
+    import comparar_paridad as CP
+
+    caso = ("tau10", "default.yaml", 1, {"mundo": {"tau_max": 10.0}, "ensayo": {"limite": 3}})
+    mundo = crear_mundo(cargar(CP.escribir_yaml(*caso[1:2], caso[3], tmp_path, "previo")), 1)
+    q4 = [((i / 2) * 10.0 / 15, 0) for i in range(31)]
+    monkeypatch.setattr(CP.C, "correr", lambda *a, **k: _nl_falso({"mover": {}, "q4": q4}))
+    r = CP.comparar_caso(caso, tmp_path)
+    assert mundo.tau_max == 10.0
+    assert r["reglas"]["q4_en_medio_nivel"] == 15
+
+
+def test_r11_1_comparar_caso_cuenta_reintentos_de_un_arranque_fallido(monkeypatch, tmp_path, capsys):
+    """H-C de revision_r011.md: un caso que no arranca lleva sus reintentos al informe, y en la línea final una
+    diferencia de paridad no se cuenta como "NetLogo no pudo correr"."""
+    import comparar_paridad as CP
+
+    caso = ("arranque", "default.yaml", 1, {"ensayo": {"limite": 3}})
+    monkeypatch.setattr(CP.C, "correr", lambda *a, **k: _nl_falso(error="Python is not responding", reintentos=2))
+    r = CP.comparar_caso(caso, tmp_path)
+    assert r["pasa"] is False and r["reintentos_de_arranque"] == 2
+    assert r["diferencia"].startswith("NetLogo falló")
+    distinto = {"caso": "d", "ticks": 3, "motivo": "limite", "pasa": False, "reintentos_de_arranque": 0,
+                "diferencia": "tick 2: feromona de la celda 5"}
+    monkeypatch.setattr(CP, "comparar", lambda lista, procesos, modelo=None: [r, distinto])
+    assert CP.main(["--rapido"]) == 1
+    salida = capsys.readouterr().out
+    assert "0 de 2 idénticos; reintentos de arranque: 2; casos que NetLogo no pudo correr: 1" in salida
+

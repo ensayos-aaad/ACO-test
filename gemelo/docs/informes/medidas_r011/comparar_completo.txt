@@ -1,0 +1,7 @@
+Python: C:\Users\Usuario\anaconda3\envs\aco-gemelo\python.exe  (3.12.7)
+PASA     Ensayo de referencia (texto de `run`, semilla 2026)
+PASA     Lote de referencia (10 semillas, CSV)
+PASA     Imagen del estado final (PNG, píxel a píxel)
+PASA     Experimento publicado `modos` (9/9 CSV iguales)
+PASA     Experimento publicado `rescate` (9/9 CSV iguales)
+Resultado: PASA. Esta máquina reproduce la salida de referencia.

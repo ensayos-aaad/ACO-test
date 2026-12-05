@@ -24,7 +24,7 @@ solo con esta definición.
 | 13 | Pruebas automáticas (pytest) | `gemelo/tests/` | **Hecho** | 100 % (1/1) |
 | 14 | Experimentos en lote → CSV (4 modos × 30 semillas) | `gemelo/experimentos/` | **Hecho** | 100 % (2/2) |
 | 15 | Notebook de análisis | `gemelo/notebooks/` | **Hecho** | 100 % (2/2) |
-| 16 | Demostración del mundo en NetLogo + puente Python | `gemelo/netlogo/` | Falta 16.8 (lo cierra QA) | 89 % (8/9) |
+| 16 | Demostración del mundo en NetLogo + puente Python | `gemelo/netlogo/` | **Hecho** | 100 % (9/9) |
 | 17 | **Guía de reproducción autocontenida** | `gemelo/REPRODUCIR.md` | **Hecho** | 100 % (4/4) |
 
 **Orden de trabajo vigente** (aprobado el 2026-11-18 23:46 -0500; detalle en `PLAN-MEJORAS.md`): el 17 va **antes**
@@ -82,9 +82,29 @@ que el 16. `[x]` = hecho y revisado con PASA · `[~]` = implementado, pero con N
     (16.9) **Sin regresiones ni dependencias nuevas** (todas las suites y comparadores en PASA; `environment.yml` sin
     cambios; pruebas rápidas del puente sin NetLogo en la suite normal).
     Decisiones de diseño del operador (D8): no se toca `motor/simulacion.py`; un script aparte
-    `gemelo/netlogo/correr_netlogo.py`. **Estado (2026-12-05):** 8 de 9 en PASA: 16.1–16.7 y 16.9; 16.8 NO PROBADO (lo cierra
+    `gemelo/netlogo/correr_netlogo.py`. **Estado (2026-12-05):** 9 de 9 en PASA; 16.8 lo dio PASA QA en la ronda 010 (`.handoff/rondas/010-reporte_qa.md`; antes, NO PROBADO: lo cierra
     QA desde un clon limpio). Evidencia `gemelo/docs/informes/evidencia_netlogo.md`; revisor: primera pasada NO PASA
     (`revision_netlogo.md`, H1 grave), corregida; segunda pasada PASA (`revision_netlogo2.md`, N1–N7 leves, corregidos).
+    **Ronda 011 (corrección de H1–H4 del reporte de QA 010; decisión del operador, "abre ronda 11", 2026-12-05).**
+    Criterios declarados el 2026-12-05 a las 12:13 -0500, antes del código; cada prueba nueva debe fallar sin la corrección:
+    (R11-1, H1) `correr_netlogo.correr` espera antes de cada reintento de arranque (pausa creciente) y sigue con el tope;
+    `comparar_paridad.py` dice en su línea final cuántos reintentos hubo; `REPRODUCIR.md` §2.9 da el resultado esperado de
+    los 70 casos y qué hacer con "Python is not responding" (`--procesos 1`), también en la tabla de problemas. No se
+    afirma que la pausa quite el error: su causa no se midió.
+    (R11-2, H2) `correr_netlogo.py` por línea de comandos con `limite: 0` termina con código 0 y una línea "sin ticks".
+    (R11-3, H3) `go` antes de `setup` (modelo recién abierto o tras `clear-all`) se detiene con el mensaje
+    "Primero setup…", sin error, como dice `D-001_estados_netlogo.png`; probado con NetLogo real.
+    (R11-4, H4) `diferencia_de_reglas` acepta la tabla correcta de `q4` con `tau_max` 10, 20, 100, 0,3 y 0,7 y sigue
+    rechazando una tabla incompleta o equivocada; el contador de medios niveles usa la misma regla.
+    (R11-5, cosméticos) la etiqueta del monitor del tope se lee completa en la ventana; `REPRODUCIR.md` §2.3 con la cifra
+    vigente; los monitores vacíos de `netlogo_interfaz_final.png`: causa medida, y corregida o declarada. *Decisión del
+    operador (2026-12-05, tras H-D de `revision_r011.md`):* se quitan las imágenes de `export-interface`; los monitores
+    se ven en la captura de la ventana.
+    (R11-6) Sin regresiones: suites, paridad, mutantes 5/5 y comparadores en PASA.
+    **Estado de la ronda 011 (2026-12-05 16:02):** R11-1 a R11-6 en PASA (R11-5 tras la decisión del operador); evidencia
+    `gemelo/docs/informes/evidencia_r011.md`; revisor `revision_r011.md` (código PASA, 7 hallazgos leves y R11-5,
+    corregidos sin segunda pasada); F-040 y F-041. Entrega `.handoff/rondas/011-para_qa.md`. 16.8 sigue en PASA por la
+    ronda 010 de QA; la ronda 011 la cierra QA.
 17. Criterios declarados el 2026-11-25 21:36 -0500, antes de escribir la guía (requisitos en la sección siguiente):
     (17.1) **Prerrequisitos con versiones**, con el hardware de las fases 2 y 3 aparte (requisito 1).
     (17.2) **Desde cero reproduce la salida esperada:** alguien que no escribió la guía la sigue en un clon limpio, en una

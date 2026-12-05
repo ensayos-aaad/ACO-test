@@ -1,0 +1,9 @@
+== suite del gemelo · inicio 2026-12-05 15:23:32 -0500
+   rc=0 · fin 2026-12-05 15:33:09 -0500
+578 passed, 21 skipped in 572.61s (0:09:32)
+== test_netlogo.py (ACO_NETLOGO=1) · inicio 2026-12-05 15:33:09 -0500
+   rc=0 · fin 2026-12-05 15:45:40 -0500
+21 passed in 749.03s (0:12:29)
+== pruebas de QA · inicio 2026-12-05 15:45:40 -0500
+   rc=0 · fin 2026-12-05 15:48:35 -0500
+221 passed in 171.80s (0:02:51)
