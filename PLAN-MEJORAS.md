@@ -192,10 +192,13 @@ la deuda técnica "ya está muy alta" (`ASSUMPTIONS.md`, 2026-12-03; B-031 del b
 
 **Principio:** quien explica no evalúa. Claude explica; Gemini pregunta (como Desarrollo y QA).
 
-- [ ] **H1. Línea base.** El operador marca la columna "¿Lo entiendo?" de `gemelo/docs/divulgacion/08_mapa_tecnico.md`
+- [x] **H1. Línea base.** El operador marca la columna "¿Lo entiendo?" de `gemelo/docs/divulgacion/08_mapa_tecnico.md`
       (107 filas: Sí / A medias / No). Claude cuenta el resultado; es el número de partida.
+      **Hecho (2026-12-05 17:22 -0500): 107 de 107 en No** (decisión del operador: "por ahora solo opera la fe";
+      conteo en la sección 9 del mapa).
 - [ ] **H2. Compuerta declarada antes de empezar** (la fija el operador; propuesta: quiz de cada bloque ≥ 80 % y las
       filas del mapa que tocan el hardware en "Sí" o "A medias"). Hasta cumplirla, B1–B5 no se deciden.
+      **Pendiente (operador, 2026-12-05 17:24 -0500, en vez de fijar el umbral):** «Definir estrategia de mejora para resolver el grave problema de deuda tecnica del operador».
 - [ ] **H3. Bloques**, en el orden en que los necesita el hardware; cada uno es una sesión de pair programming invertido
       (el operador maneja, la IA navega):
   1. El modelo de Deneubourg y la feromona → B5.
