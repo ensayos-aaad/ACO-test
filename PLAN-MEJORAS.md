@@ -183,3 +183,33 @@ queda fijo solo con la ADR-005, tras la retrospectiva del piloto.
   datos personales, capturas con escritorio u otras ventanas). `.gitignore` ampliado; antes de cada commit, lista
   explícita de archivos (sin `git add -A` ni `.`) y escaneo de patrones (`herramientas/revisar_privado.py`). Si algo se
   filtra: primero se cambia la clave, luego se limpia (decide el operador).
+
+## H. Ponerse al día: pagar la deuda técnica del operador antes del hardware (idea del operador, 2026-12-05)
+
+Origen: idea del operador en `IDEAS.md` (2026-12-05 16:14), aprobada por el operador ("Sí, así") el mismo día. Motivo:
+la deuda técnica "ya está muy alta" (`ASSUMPTIONS.md`, 2026-12-03; B-031 del baúl) y las decisiones del hardware
+(B1–B5 de `ESTADO-PREHARDWARE.md`) no deben tomarse "con bendición".
+
+**Principio:** quien explica no evalúa. Claude explica; Gemini pregunta (como Desarrollo y QA).
+
+- [ ] **H1. Línea base.** El operador marca la columna "¿Lo entiendo?" de `gemelo/docs/divulgacion/08_mapa_tecnico.md`
+      (107 filas: Sí / A medias / No). Claude cuenta el resultado; es el número de partida.
+- [ ] **H2. Compuerta declarada antes de empezar** (la fija el operador; propuesta: quiz de cada bloque ≥ 80 % y las
+      filas del mapa que tocan el hardware en "Sí" o "A medias"). Hasta cumplirla, B1–B5 no se deciden.
+- [ ] **H3. Bloques**, en el orden en que los necesita el hardware; cada uno es una sesión de pair programming invertido
+      (el operador maneja, la IA navega):
+  1. El modelo de Deneubourg y la feromona → B5.
+  2. El protocolo (mensajes, bits, JSON o binario) → B1, B2.
+  3. El agente y la madre → B3.
+  4. El diseño D-001 y NetLogo → B-028.
+  5. El método (pruebas, mutantes, paridad, QA) → leer los informes sin depender de la fe.
+- [ ] **H4. Por bloque:** Claude prepara la explicación con diagrama y guía al operador mientras él corre comandos o
+      cambia parámetros; Gemini prepara un quiz en NotebookLM con los archivos del bloque; opcional, una página de
+      práctica de Claude (artefacto privado en claude.ai). Las respuestas equivocadas vuelven como la siguiente
+      explicación, sin corregirlas al paso.
+- [ ] **H5. Registro** de cada sesión (fecha, bloque, resultado del quiz, qué quedó flojo) y repaso de la línea base.
+- [ ] **H6. Privacidad:** a NotebookLM o a claude.ai solo van archivos del repositorio, pasados antes por
+      `herramientas/revisar_privado.py`; ninguna captura de pantalla sin mirarla antes (F-041).
+
+Pendiente de definir con el operador al empezar: dónde se registran las sesiones (archivo nuevo o `KAIZEN.md`) y el
+umbral exacto de H2.

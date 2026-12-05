@@ -25,8 +25,12 @@
   `export-interface` (R11-5).
 - **F-041:** una captura de pantalla recogió una ventana privada del operador; restaurada al instante, no entró en git.
   `capturar_netlogo.py` ya no captura si NetLogo no está delante.
+- **Ronda 011 de QA: PASA** (0 hallazgos; 26 pruebas nuevas de QA, 247 en total; `.handoff/rondas/011-reporte_qa.md`).
+  Artefacto 16 cerrado.
+- Idea del operador (`IDEAS.md`, 2026-12-05): ponerse al día con la deuda técnica antes del hardware. Aprobada como
+  **bloque H** de `PLAN-MEJORAS.md` (línea base con el mapa técnico, compuerta, 5 bloques, quizzes de Gemini).
 ### Pendiente
-- Ronda 011: QA prueba las correcciones de H1–H4 (`.handoff/rondas/011-para_qa.md`).
+- Bloque H: H1 (el operador marca el mapa técnico) y H2 (umbral de la compuerta).
 
 ## [Sesión 7] — 2026-12-03 (Claude Opus 5.5 con su equipo de agentes y Gemini como QA externo)
 ### Añadido

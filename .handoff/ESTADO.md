@@ -1,9 +1,9 @@
 # Estado del relevo
 
 TURNO: DESARROLLO
-RONDA: 010
-PASO: ronda 011 lista (2026-12-05 16:02): H1–H4 y cosméticos corregidos, 13 pruebas nuevas, suites en PASA, revisor (revision_r011.md) corregido; capturas regeneradas; entrega .handoff/rondas/011-para_qa.md escrita, sin commit
-TE TOCA HACER: aprobar (o no) el commit de la ronda 011.
+RONDA: 011
+PASO: ronda 011 de QA PASA (0 hallazgos; 247 pruebas de QA, reproducidas por Claude a las 17:18); artefacto 16 cerrado; registros al día, sin commit
+TE TOCA HACER: aprobar (o no) el commit del cierre de la ronda 011 y del bloque H.
 HUELLA: D-001 02=5464a432703271bf9180c429f08691adad3f1f9dfc7ee1a0212db82ec16ad3e4 03=11a6c074556486e60e2e887fc2ac7298ae0813d1eb0f8054920cd72fa9a4df62
 
 <!-- TURNO, RONDA y HUELLA: solo el operador (acuerdo, sección 3). Valores de TURNO: DESARROLLO | QA | OPERADOR.
@@ -42,3 +42,5 @@ Las filas de las rondas 006 y 007 las reconstruyó Claude el 2026-12-03 (13:08 -
 | 2026-12-04 08:54 -0500 | DESARROLLO | 009 | Reporte de QA **PASA** (8 PASA · 0 NO PASA · 0 NO PROBADO; 0 hallazgos; 16 pruebas nuevas, 191 en total; ventanas visibles). La orquestadora lo reprodujo (191 passed). **F3 cerrado.** |
 | 2026-12-05 08:47 -0500 | QA | 010 | Entrega `010-para_qa.md`: artefacto 16 (NetLogo). Commit `50f03b7`, aprobado por el operador. Revisión interna previa: `revision_netlogo.md` (NO PASA) y `revision_netlogo2.md` (PASA). El operador cambió el turno entre las 08:47 y las 08:51 (hora exacta no anotada). |
 | 2026-12-05 10:31 -0500 | DESARROLLO | 010 | Reporte de QA **PASA** (11 PASA · 0 NO PASA · 0 NO PROBADO; 30 pruebas nuevas, 221 en total; H1–H4 no bloqueantes). La hora es la del reporte; Claude comprobó las huellas del sobre `S-010-QA-R` a las 10:38. El revisor reproduce H1–H4. |
+| 2026-12-05 16:10 -0500 | QA | 011 | Entrega `011-para_qa.md`: corrección de H1–H4 del reporte 010 (R11-1 a R11-6). Commit `2285e82`, aprobado por el operador. Revisión interna previa: `revision_r011.md` (código PASA). La hora es la de la señal de uso de Gemini al empezar (bitácora); el operador cambió el turno antes, hora exacta no anotada. |
+| 2026-12-05 17:03 -0500 | DESARROLLO | 011 | Reporte de QA **PASA** (8 PASA · 0 NO PASA · 0 NO PROBADO; 0 hallazgos; 26 pruebas nuevas, 247 en total). Claude comprobó las huellas del sobre `S-011-QA-R` a las 17:15 y reprodujo las 247 pruebas de QA (17:18). **Artefacto 16 cerrado.** |

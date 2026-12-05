@@ -104,7 +104,9 @@ que el 16. `[x]` = hecho y revisado con PASA · `[~]` = implementado, pero con N
     **Estado de la ronda 011 (2026-12-05 16:02):** R11-1 a R11-6 en PASA (R11-5 tras la decisión del operador); evidencia
     `gemelo/docs/informes/evidencia_r011.md`; revisor `revision_r011.md` (código PASA, 7 hallazgos leves y R11-5,
     corregidos sin segunda pasada); F-040 y F-041. Entrega `.handoff/rondas/011-para_qa.md`. 16.8 sigue en PASA por la
-    ronda 010 de QA; la ronda 011 la cierra QA.
+    ronda 010 de QA.
+    **Ronda 011 de QA (2026-12-05 17:03 -0500): PASA**, 0 hallazgos (8 PASA; paridad 70/70 con 5 reintentos y 0 casos
+    sin correr; 26 pruebas nuevas de QA, 247 en total, reproducidas por la orquestadora a las 17:18). **Ronda 011 cerrada.**
 17. Criterios declarados el 2026-11-25 21:36 -0500, antes de escribir la guía (requisitos en la sección siguiente):
     (17.1) **Prerrequisitos con versiones**, con el hardware de las fases 2 y 3 aparte (requisito 1).
     (17.2) **Desde cero reproduce la salida esperada:** alguien que no escribió la guía la sigue en un clon limpio, en una

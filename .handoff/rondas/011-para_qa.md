@@ -1,8 +1,8 @@
 # Ronda 011 — entrega de Desarrollo a QA
 
 - **Fecha y hora:** 2026-12-05 16:02 -0500 (borrador escrito a las 15:48; cerrado tras las capturas de las 16:00–16:01)
-- **Commit base:** `50f03b7`. Los cambios de esta ronda irán en un commit propio, si el operador lo aprueba; su
-  identificador se agrega aquí después.
+- **Commit base:** `50f03b7`. **Los cambios de esta ronda están en el commit `2285e82`**, aprobado por el operador ("si",
+  commit y push). Esta línea se agregó después y queda sin commit hasta el siguiente.
 - **Quién entrega:** Claude (orquestadora)
 - **Revisión interna previa:** **PASA en el código, NO PASA a la letra en R11-5 y 7 hallazgos leves**
   (`gemelo/docs/informes/revision_r011.md`). Todo corregido; R11-5 se resolvió con una decisión del operador. **Sin

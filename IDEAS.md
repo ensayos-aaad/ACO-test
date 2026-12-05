@@ -120,3 +120,14 @@ anotó en el baúl como B-026.
 > lo hacen? Como propoenes agregarlo al baul y que le podemos poner"
 
 → Qué pasó: Claude respondió en la conversación (2026-12-04) y lo anotó en el baúl como B-027, junto a B-026.
+
+### 2026-12-05 — Reducir la deuda técnica antes del hardware (estilo pair programming, con quizes)
+> "Idea: Centrarnos en reducir la deuda tecnica a seguir antes de ir a la parte de hardware y tomar decisiones esto es
+> con el fin de evitar el aumento de deuda tecnica que ya esta muy alto. Para ello definir una estrategia de trabajo en
+> equipo o algo estilo pair programming donde es operador humano se pueda ir poniendo al dia con todo lo que tiene
+> retrasado desde que se inicio el repo. La IA (claude y gemini) a de generar quizes o artefactos usnado las
+> herramientas apropoiadas en la nube que ofrecen las empresas como tal y evaluar la deuda tecnica antes de desbloquear
+> el paso al hardware"
+
+→ Qué pasó: dicha en turno de QA (ronda 011), 2026-12-05 16:14 -0500; anotada al volver el turno (17:18). Claude propuso en la
+conversación una estrategia; el operador la aprobó ("Sí, así") y quedó como bloque H de `PLAN-MEJORAS.md`.
