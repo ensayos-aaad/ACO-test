@@ -1,10 +1,10 @@
 # Estado del relevo
 
 TURNO: DESARROLLO
-RONDA: 009
-PASO: Estructura del bloque G y acuerdo en el commit f264cbd, con push (18:58). Gemini conforme con la brújula v3 (19:06; 3 diferencias menores corregidas a las 19:30). Sigue el piloto D-001 (NetLogo), paso D1
-TE TOCA HACER: decir si empezamos el piloto D-001 ahora (antes: poner RONDA: D-001) o en otra sesión
-HUELLA: (sin ronda de diseño abierta)
+RONDA: D-001
+PASO: D-001, D8 aprobado por el operador (2026-12-04 21:19): decisiones 1 B, 2 A, 3 A + B (tope de aviso), 4 B, más la nota 1 de Gemini. Sigue: declarar los 9 criterios en ARTEFACTOS.md antes del código
+TE TOCA HACER: decidir si se hace primero el commit de la ronda D-001 (Claude da la lista de archivos y el escáner) o se sigue directo
+HUELLA: D-001 02=5464a432703271bf9180c429f08691adad3f1f9dfc7ee1a0212db82ec16ad3e4 03=11a6c074556486e60e2e887fc2ac7298ae0813d1eb0f8054920cd72fa9a4df62
 
 <!-- TURNO, RONDA y HUELLA: solo el operador (acuerdo, sección 3). Valores de TURNO: DESARROLLO | QA | OPERADOR.
      RONDA: NNN (QA) o D-NNN (diseño). HUELLA, en rondas de diseño: D-NNN 02=<sha256> 03=<sha256> (.handoff/diseno/README.md).

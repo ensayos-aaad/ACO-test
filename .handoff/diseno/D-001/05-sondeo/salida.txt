@@ -1,0 +1,4 @@
+Python 3.11.5
+PY_PYTHON3=python
+SYS_EXECUTABLE=C:\Python311\python.exe
+SYS_VERSION=3.11.5

@@ -18,7 +18,7 @@ dice en qué paso vamos y a quién le toca. **Se pone al día cada vez que el pr
   9/9 huellas), con 3 diferencias menores corregidas a las 19:30: el Mermaid de D2, la hora de esta lista y el sobre
   de `04-*` en `.handoff/diseno/README.md`.
 
-## Estás aquí (2026-12-04 19:30 -0500; el recuadro rojo del diagrama lo resume, con la hora 18:58)
+## Estás aquí (2026-12-04 19:51 -0500; el recuadro rojo del diagrama lo resume)
 
 1. ✅ El acuerdo 0.2 está firmado por las tres partes (`.handoff/acuerdo/FIRMAS.md`).
 2. ✅ Pasos 0.6 del acuerdo: (a) `.handoff/README.md`, (b) `GEMINI.md` y `aco-test-qa.md`, (c) `CLAUDE.md` importa el
@@ -26,7 +26,15 @@ dice en qué paso vamos y a quién le toca. **Se pone al día cada vez que el pr
 3. ✅ Estructura del bloque G: tres pasadas del revisor (la última, NO PASA leve) y sus correcciones (secciones
    "Corrección" de `gemelo/docs/informes/revision_bloque_G.md`, `revision_bloque_G2.md` y `revision_bloque_G3.md`).
 4. ✅ Commit `f264cbd` y push (18:58). Gemini conforme con la brújula v3 (19:06; 3 diferencias menores corregidas).
-5. ⏳ **ESTÁS AQUÍ: piloto D-001 (NetLogo), cuando digas.** Empieza poniendo `RONDA: D-001` y sigue en **D1**.
+5. ✅ Commit `4957753` y push (Gemini conforme con la v3; B-026 y B-027). `RONDA: D-001` puesta por el operador.
+6. ✅ D-001, paso D1: 5 preguntas en `.handoff/diseno/D-001/01-preguntas.md`, respondidas (19:39).
+7. ✅ D-001, paso D2 (19:51): `02-propuesta_claude.md`, 3 diagramas `D-001_*` y el sondeo con NetLogo real.
+8. ✅ D-001, pasos D3 y D4 (Gemini, 20:05–20:07): `03-propuesta_gemini.md` y `04-critica_gemini.md`.
+9. ✅ D-001, pasos D5, D6 y D7 (20:10–20:23): `05-critica_claude.md`, `06-revision_hechos.md` (revisor) y `07-acuerdo.md`.
+10. ✅ D-001, visto de Gemini (20:33, `07b`: de acuerdo; retira `hex`). D8: «no lo entiendo» (21:03) → explicación en el
+    chat, parte por parte → **aprobado** (2026-12-04 21:19; la comprensión queda como deuda técnica del operador, a retomar al terminar).
+11. ⏳ **ESTÁS AQUÍ: D-001 aprobado.** Sigue: commit de la ronda (si el operador lo aprueba), criterios en
+    `ARTEFACTOS.md` antes del código, código y pruebas.
 
 ## Respaldo en Mermaid
 

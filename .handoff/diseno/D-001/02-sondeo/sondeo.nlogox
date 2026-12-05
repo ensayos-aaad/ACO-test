@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.4" snapToGrid="true">
+  <code><![CDATA[;; Sondeo de la ronda D-001, paso 2 (no es el artefacto 16). Lo corre correr.py sin ventana.
+;; Mide: decimales de la feromona, bytes del protocolo armados y leídos en NetLogo, y costo por tick de `py`.
+extensions [ py ]
+
+to sondear [ python-exe gemelo-dir sondeo-dir salida ]
+  py:setup python-exe
+  py:run "import sys"
+  py:run (word "sys.path.insert(0, r'" gemelo-dir "')")
+  py:run (word "sys.path.insert(0, r'" sondeo-dir "')")
+  py:run "import sondeo_py as S"
+  py:run "R = {'python': sys.executable, 'version_python': sys.version}"
+  py:set "nl_version" netlogo-version
+  py:run "R['netlogo'] = nl_version"
+  ;; 1. decimales, con los parámetros de las configuraciones del gemelo
+  sondear-decimales "default (L)" 0.01 1.0 1 255
+  sondear-decimales "puente doble" 0.0 300 1 1
+  sondear-decimales "rho 0.05" 0.05 1.0 1 255
+  let valores [0.5 1.5 2.5 6.5 7.5 14.5]
+  py:set "valores" valores
+  py:set "nl_round" map round valores
+  py:run "S.redondeo(R, valores, nl_round)"
+  ;; 2. bytes
+  sondear-bytes
+  ;; 3. costo por tick, 3 veces
+  repeat 3 [ sondear-costo 6 1000 ]
+  py:run (word "S.guardar(R, r'" salida "')")
+end
+
+to sondear-decimales [ caso rho tau-max unidad-num unidad-den ]
+  let unidad unidad-num / unidad-den
+  let tau 0.0
+  let taus []
+  let qs []
+  let k 0
+  repeat 20000 [
+    if k mod 3 = 0 [
+      let deposito k mod 7
+      set tau min (list tau-max (tau + deposito * unidad))
+    ]
+    set tau tau * (1 - rho)
+    set taus lput tau taus
+    set qs lput (round (15 * tau / tau-max)) qs
+    set k k + 1
+  ]
+  py:set "caso" caso
+  py:set "rho" rho
+  py:set "tau_max" tau-max
+  py:set "un" unidad-num
+  py:set "ud" unidad-den
+  py:set "nl_taus" taus
+  py:set "nl_qs" qs
+  py:run "S.decimales(R, caso, rho, tau_max, int(un), int(ud), nl_taus, nl_qs)"
+end
+
+;; Un byte de vecina: clase (2 bits), ocupada (1), nido (1), fero (4), del bit alto al bajo.
+to-report byte-vecina [ v ]
+  report (item 0 v) * 64 + (item 1 v) * 32 + (item 2 v) * 16 + (item 3 v)
+end
+
+;; PERCEPCION completa: cabecera larga (ver, fam, tipo, corta en el primer byte; src, dst, seq, tick de 16 bits, flags)
+;; y cuerpo (pos, ok + 7 bits reservados, 9 vecinas).
+to-report percepcion-bytes [ src dst seq tck flags pos ok vecinas ]
+  let primero 0 * 64 + 0 * 16 + 0 * 2 + 0
+  report (sentence primero src dst seq (floor (tck / 256)) (tck mod 256) flags pos (ok * 128) (map byte-vecina vecinas))
+end
+
+;; ACCION: devuelve src, dst, seq, tick, flags, accion, dir, deposito.
+to-report leer-accion [ b ]
+  let cuerpo item 7 b
+  report (list (item 1 b) (item 2 b) (item 3 b) ((item 4 b) * 256 + (item 5 b)) (item 6 b)
+               (floor (cuerpo / 64)) ((floor (cuerpo / 8)) mod 8) (item 8 b))
+end
+
+to sondear-bytes
+  random-seed 7
+  let casos []
+  repeat 300 [
+    let vecinas n-values 9 [ (list (random 4) (random 2) (random 2) (random 16)) ]
+    let campos (list (254) (1 + random 253) (random 256) (random 65536) 0 (random 256) (random 2) vecinas)
+    let b (percepcion-bytes (item 0 campos) (item 1 campos) (item 2 campos) (item 3 campos) (item 4 campos)
+                            (item 5 campos) (item 6 campos) (item 7 campos))
+    set casos lput (list campos b) casos
+  ]
+  py:set "casos" casos
+  py:run "S.percepciones_esperadas(R, casos)"
+  py:run "muestra = S.acciones_muestra(512, 11)"
+  let muestra py:runresult "muestra"
+  py:set "leidos" map [ m -> leer-accion (item 0 m) ] muestra
+  py:run "S.acciones_comparar(R, muestra, leidos)"
+end
+
+to sondear-costo [ n-agentes n-ticks ]
+  let p py:runresult "S.muestra_percepcion()"
+  reset-timer
+  repeat n-ticks [ repeat n-agentes [ let r py:runresult "0" ] ]
+  let t-vacio timer
+  reset-timer
+  repeat n-ticks [ repeat n-agentes [ py:set "p" p let a py:runresult "S.responder(p)" ] ]
+  let t-uno timer
+  let lote n-values n-agentes [ p ]
+  reset-timer
+  repeat n-ticks [ py:set "ps" lote let a py:runresult "S.responder_lote(ps)" ]
+  let t-lote timer
+  py:set "costos" (list n-agentes n-ticks t-vacio t-uno t-lote)
+  py:run "S.costos(R, costos)"
+end
+
+to esperar
+end]]></code>
+  <widgets>
+    <view x="210" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="200" showTickCounter="true" patchSize="12.0" fontSize="10" wrappingAllowedY="false" width="200" tickCounterLabel="ticks" maxPycor="15" updateMode="1" maxPxcor="15" minPxcor="0"></view>
+  </widgets>
+  <info>Sondeo de diseño de la ronda D-001 (paso 2). Ver correr.py.</info>
+</model>

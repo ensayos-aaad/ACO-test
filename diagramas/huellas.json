@@ -7,9 +7,29 @@
     "fuente": "d65107d57a02159b7cb0e4506a95a82343dfc617a5b9c2e43e5d733a97b9a458",
     "png": "15b946c181a7fb52d00cec8b810e1a6d9a6094e321b7e01044c46b3eed4188a8"
   },
+  "drawio/D-001_componentes_netlogo.drawio": {
+    "fuente": "7b2992e5aa93caa37c58400bf541fb0716c28a0351b799f8a54df9855958321c",
+    "png": "b38ed67605eb1112de02f501c1b6cc512a5f829b7003db271fd681a804916840"
+  },
+  "drawio/D-001_estados_netlogo.drawio": {
+    "fuente": "246adffa41e99a6f490b2082fbb30f6dbcd0ea64a0b04ad17c543c48446b1d28",
+    "png": "394e13a8e79dfc9db3d7ec61616a7b47486df6a6145822983d5d1a30706c6b8f"
+  },
+  "drawio/D-001_flujo_paridad.drawio": {
+    "fuente": "0aaa6d7bf3f4798c737cb1d616b34537c1663e7e94f4a4eae7860df999bbe704",
+    "png": "6cfcb896cacb069ec85f58b3e972329af5915ad0fcfe3e445fd4882c0da81c6a"
+  },
+  "drawio/D-001_secuencia_acordada.drawio": {
+    "fuente": "c271dc7263922b017f423e026e338d2724532913fddc26c550b94dcb3752677b",
+    "png": "39dbd8027e6c9b7f4e697fa00afd0aeaa5161a3303c9928bd4fcd1a25de8df61"
+  },
+  "drawio/D-001_secuencia_tick.drawio": {
+    "fuente": "36264fd8ebdaf86afc420eccf5f52ce18b30d4bb215c5a9dd691bf12d4c5f75d",
+    "png": "d42d726d5bc3440bdc4da001be254ec705b59ad45170ab28281b7e732dffca75"
+  },
   "drawio/brujula_flujo_partes.drawio": {
-    "fuente": "3462be5dc1f5a19abb674c7896d9d6ba9ecbe35a801584123cf65b368a320f8c",
-    "png": "e21b5519babd2e75098f388b89773b50c36cf59ee775e19ec3af781089a91c5e"
+    "fuente": "6851031b367090b3bf7ff6b37356327adcd267db04258bf770c42738afe2eae1",
+    "png": "d6131e40b45428979b00e11f5f92b38d619bacd7c32104e941433a47f5794de6"
   },
   "respaldo/brujula_flujo_partes.puml": {
     "fuente": "9adfe86ed9b72b227b3d6e7e0902b52bdd2b616f700dd0b5d937304c81d0bdcf",

@@ -1,0 +1,110 @@
+{
+  "python": "~\\anaconda3\\envs\\aco-gemelo\\python.exe",
+  "version_python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "netlogo": "7.0.4",
+  "decimales": [
+    {
+      "caso": "default (L)",
+      "rho": 0.01,
+      "tau_max": 1,
+      "unidad": "1/255",
+      "n": 20000,
+      "tau_distintos": 0,
+      "primer_tau_distinto": null,
+      "q4_distintos": 0,
+      "primer_q4_distinto": null,
+      "max_tau": 0.40002004557723325,
+      "min_tau_no_cero": 0.011415282352941175
+    },
+    {
+      "caso": "puente doble",
+      "rho": 0,
+      "tau_max": 300,
+      "unidad": "1/1",
+      "n": 20000,
+      "tau_distintos": 0,
+      "primer_tau_distinto": null,
+      "q4_distintos": 9,
+      "primer_q4_distinto": 207,
+      "max_tau": 300,
+      "min_tau_no_cero": 3.0
+    },
+    {
+      "caso": "rho 0.05",
+      "rho": 0.05,
+      "tau_max": 1,
+      "unidad": "1/255",
+      "n": 20000,
+      "tau_distintos": 0,
+      "primer_tau_distinto": null,
+      "q4_distintos": 0,
+      "primer_q4_distinto": null,
+      "max_tau": 0.08624752992182243,
+      "min_tau_no_cero": 0.010086764705882352
+    }
+  ],
+  "redondeo": [
+    {
+      "x": 0.5,
+      "python_round": 0,
+      "netlogo_round": 1
+    },
+    {
+      "x": 1.5,
+      "python_round": 2,
+      "netlogo_round": 2
+    },
+    {
+      "x": 2.5,
+      "python_round": 2,
+      "netlogo_round": 3
+    },
+    {
+      "x": 6.5,
+      "python_round": 6,
+      "netlogo_round": 7
+    },
+    {
+      "x": 7.5,
+      "python_round": 8,
+      "netlogo_round": 8
+    },
+    {
+      "x": 14.5,
+      "python_round": 14,
+      "netlogo_round": 15
+    }
+  ],
+  "percepcion_netlogo_vs_python": {
+    "casos": 300,
+    "distintos": 0
+  },
+  "accion_leida_en_netlogo": {
+    "casos": 512,
+    "distintos": 0
+  },
+  "costo": [
+    {
+      "n_agentes": 6,
+      "n_ticks": 1000,
+      "ms_por_tick_llamada_vacia_por_agente": 3.39,
+      "ms_por_tick_un_viaje_por_agente": 4.609,
+      "ms_por_tick_un_viaje_por_tick": 1.6
+    },
+    {
+      "n_agentes": 6,
+      "n_ticks": 1000,
+      "ms_por_tick_llamada_vacia_por_agente": 1.733,
+      "ms_por_tick_un_viaje_por_agente": 4.7,
+      "ms_por_tick_un_viaje_por_tick": 1.533
+    },
+    {
+      "n_agentes": 6,
+      "n_ticks": 1000,
+      "ms_por_tick_llamada_vacia_por_agente": 1.669,
+      "ms_por_tick_un_viaje_por_agente": 5.066,
+      "ms_por_tick_un_viaje_por_tick": 1.765
+    }
+  ],
+  "segundos_totales_con_arranque": 33.0
+}

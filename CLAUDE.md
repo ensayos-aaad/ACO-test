@@ -207,6 +207,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
     (NetLogo) desde D1, cuando el operador lo diga; Kaizen de la sesión 8 pendiente. **Avisos para el operador:** `ACUERDO.md` firmado sigue diciendo "BORRADOR…
     todavía no lo firma nadie" (cambiarlo exige versión nueva y firmas); lo de N2 se resolvió alineando los documentos
     al acuerdo, sin tocarlo (4.11).
+  - **Commit `4957753`** (brújula v3 conforme, B-026, B-027). **Piloto D-001 (NetLogo), aprobado en D8** (2026-12-04 21:20): `.handoff/diseno/D-001/` 01–07b. Las 5 preguntas se respondieron con la opción recomendada. Sondeos con NetLogo real (`02-sondeo/`, `03-sondeo/`, `05-sondeo/`). Revisor: 73 afirmaciones, 3 falsas (`06-revision_hechos.md`). Acuerdo `07-acuerdo.md`: un viaje por tick y uno de cierre, solo bytes del protocolo, paridad idéntica, 9 criterios (16.1–16.9). Decisiones: 1 B (no tocar `simulacion.py`), 2 A (listas), 3 A + B (tope de aviso de 10 ms/tick, no reprueba), 4 B (`correr_netlogo.py`), más el campo "ruta de Python" (nota de Gemini). El operador marcó «no lo entiendo»; se le explicó por partes y dejó la comprensión como deuda técnica, a retomar al terminar el artefacto 16 (B-028). **Sin commit de la ronda.** Sigue: commit (si lo aprueba), criterios en `ARTEFACTOS.md` antes del código, luego el código.
   - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
 - El operador aceptó acumular deuda técnica hasta terminar el software (`ASSUMPTIONS.md`, 07:19).
 
@@ -326,6 +327,9 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-04 21:20 -0500
+- Piloto D-001 (NetLogo) hecho hasta D8: preguntas, propuestas de Claude y Gemini (a ciegas), críticas, revisión de hechos (3 afirmaciones falsas, ninguna en el acuerdo), acuerdo y visto de Gemini. El operador marcó «no lo entiendo», se le explicó por partes en el chat y aprobó con sus decisiones (tope de aviso de costo, campo "ruta de Python"); la comprensión queda como deuda técnica (B-028). Sin commit.
 
 ### 2026-12-04 19:30 -0500
 - Gemini da conforme la brújula v3 (9/9 huellas; 3 diferencias menores, las tres ciertas, corregidas). Ideas del operador anotadas tal cual en `IDEAS.md` y en el baúl como B-026 (la inyección dialéctica y el proceso de ida y vuelta) y B-027 (la pila de interacción humano-IA), con los parientes que se encontraron en la literatura y un diagrama draw.io cada una, mostrado en `BAUL.md`. Sin commit.

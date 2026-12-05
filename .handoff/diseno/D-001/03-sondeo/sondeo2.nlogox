@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.4" snapToGrid="true">
+  <code><![CDATA[
+extensions [ py ]
+globals [ res-doble-setup res-resize ]
+
+to setup
+  clear-all
+  py:setup "C:/Users/Usuario/anaconda3/envs/aco-gemelo/python.exe"
+  clear-all
+  carefully [
+    py:setup "C:/Users/Usuario/anaconda3/envs/aco-gemelo/python.exe"
+    set res-doble-setup "OK"
+  ] [
+    set res-doble-setup (word "ERR:" error-message)
+  ]
+  resize-world 0 9 0 5
+  set res-resize (word world-width "x" world-height)
+  reset-ticks
+end
+
+to go
+  tick
+end
+]]></code>
+  <widgets>
+    <view x="10" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="200" showTickCounter="true" patchSize="20.0" fontSize="10" wrappingAllowedY="false" width="200" tickCounterLabel="ticks" maxPycor="7" updateMode="0" maxPxcor="7" minPxcor="0"></view>
+  </widgets>
+  <info></info>
+  <turtleShapes/>
+  <linkShapes/>
+  <previewCommands></previewCommands>
+  <experiments>
+    <experiment name="s2" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="false" timeLimit="1">
+      <setup>setup</setup>
+      <go>go</go>
+      <metrics>
+        <metric>res-doble-setup</metric>
+        <metric>res-resize</metric>
+      </metrics>
+    </experiment>
+  </experiments>
+</model>

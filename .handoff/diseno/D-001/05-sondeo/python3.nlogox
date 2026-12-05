@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.4" snapToGrid="true">
+  <code><![CDATA[;; Sondeo de la crítica de Claude (D-001, paso 5): ¿qué Python da py:python3 sin quemar una ruta?
+extensions [ py ]
+to probar
+  let ruta py:python3
+  print (word "PY_PYTHON3=" ruta)
+  py:setup ruta
+  py:run "import sys"
+  print (word "SYS_EXECUTABLE=" py:runresult "sys.executable")
+  print (word "SYS_VERSION=" py:runresult "sys.version.split()[0]")
+end
+to esperar
+end]]></code>
+  <widgets>
+    <view x="210" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="200" showTickCounter="true" patchSize="12.0" fontSize="10" wrappingAllowedY="false" width="200" tickCounterLabel="ticks" maxPycor="15" updateMode="1" maxPxcor="15" minPxcor="0"></view>
+  </widgets>
+  <info>Sondeo D-001 paso 5.</info>
+</model>
