@@ -2,8 +2,8 @@
 
 TURNO: DESARROLLO
 RONDA: 009
-PASO: Estructura del bloque G: tercera pasada del revisor NO PASA leve, corregida con su redacción (18:54)
-TE TOCA HACER: decidir si apruebas el commit de la estructura (Claude te muestra la lista y el escaneo)
+PASO: Estructura del bloque G y acuerdo en el commit f264cbd, con push (18:58). Gemini conforme con la brújula v3 (19:06; 3 diferencias menores corregidas a las 19:30). Sigue el piloto D-001 (NetLogo), paso D1
+TE TOCA HACER: decir si empezamos el piloto D-001 ahora (antes: poner RONDA: D-001) o en otra sesión
 HUELLA: (sin ronda de diseño abierta)
 
 <!-- TURNO, RONDA y HUELLA: solo el operador (acuerdo, sección 3). Valores de TURNO: DESARROLLO | QA | OPERADOR.

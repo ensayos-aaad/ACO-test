@@ -95,3 +95,28 @@ Las primeras entradas son intuiciones que el operador ya había dicho en la conv
 > con lo que hau se puede portar?"
 
 → Qué pasó: Claude respondió en la conversación (2026-12-04 15:50) y lo anotó en el baúl como B-024.
+
+### 2026-12-04 — La inyección dialéctica y el proceso progresivo-regresivo
+> "Al principio este repo se creo con base en una idea de aplicar un procedimiento que estaba llevando a cabo para
+> analizar la interaccion humano-IA y que empezo a aplicarse cuando estallo la guerra entre EEUU-Iran-Israel
+> (https://github.com/ensayos-aaad/iran-conflict-model), conforme se ha ido avanzando, se ha tratado de mirar si este
+> proceso de interaccion se puede generalizar y como casos de aplicacion estan estos dos repos: 1)
+> https://github.com/ensayos-aaad/ACO-test (este) y 2) https://github.com/ensayos-aaad/modelo-electoral-colombia. Dentro
+> del trabajo artesanal de conversacion en el human in the loop las cosas inyectadas por el humano a la IA le pusimos
+> inyecciones dialecticas. Al respecto, quisiera ver si en la literaura esto que llamamos inyeccion dialectica tiene un
+> nombre y si esto que hemos hecho da pie para generalizarse pues estamos modviendo mediante una especie de proceso
+> progresivo-regresivo expuesto Daniel Solow pero no a una demostracioon matematica sino a una interaccion con humano-IA
+> para producir un productto. Entoendes el punto?"
+
+→ Qué pasó: Claude respondió en la conversación (2026-12-04 19:18) con los parientes que encontró en la literatura y lo
+anotó en el baúl como B-026.
+
+### 2026-12-04 — Escalar la interacción como un edificio (un "stack" humano-IA)
+> "Adicional a esto esta la escalabilidad, conforme se ha ido tratando cada problema hay cosas especirficas que se han
+> agregado, por ejemplo al principio es solo un humano y una IA; luego ya hablamso de un humano y dos IAs, por asi
+> decirlo estamos pensando en un escalado. Si esto lo construimos como un edificio esta la linea base (columnas) y de
+> acuerdo al problema lo especifico, algo como cuando se habla de un stack en arquitectra pero aplicado a la interaccion
+> humano-IA. Como pudes intepretar esto? en la literatura cmo se llama esto en teminos de interacion humano-IA. Quienes
+> lo hacen? Como propoenes agregarlo al baul y que le podemos poner"
+
+→ Qué pasó: Claude respondió en la conversación (2026-12-04) y lo anotó en el baúl como B-027, junto a B-026.

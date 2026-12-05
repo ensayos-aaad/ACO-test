@@ -72,7 +72,8 @@ Huella de 02-propuesta_claude.md, para que la compruebes en el paso 4: <sha256 c
 - El identificador es `S-<ronda sin guion>-<paso>`.
 - Quien responde empieza su archivo con la línea `Respuesta a S-<id>` y, en la segunda, parte, hora del reloj, versión
   leída y huella comprobada. Los archivos que no responden a un sobre (`01-*`, `02-*`) empiezan con
-  `Ronda D-NNN, paso N` en lugar de `Respuesta a S-<id>`.
+  `Ronda D-NNN, paso N` en lugar de `Respuesta a S-<id>`. `04-*` empieza con `Respuesta a S-DNNN-03`: el sobre del
+  paso 3 cubre los pasos 3 y 4 (como en `plantillas/diseno_critica.md`).
 - La huella se calcula al escribir el sobre. Si el archivo cambia antes de enviarlo, se rehace el sobre.
 - La verdad está en los archivos. Lo que se dice en el chat de una IA y no está en un archivo no cuenta.
 

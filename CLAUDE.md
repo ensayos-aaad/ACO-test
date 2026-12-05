@@ -199,7 +199,12 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
     sin otra pasada):** las huellas detectan solo hasta el paso 6 (README, manual, L2); el escáner ve valores con
     comentario detrás y declara el resto (41 passed; `--todo` 609 archivos, 0, rc 0); borrados no se cuentan; cabeceras
     de 01 y 04; brújula versión 3 (**Gemini no la ha revisado**); B-015 = 12; "Dónde quedamos" al día.
-    **Sigue:** aprobación del commit por el operador (lista explícita + escáner tras `git add`). **Avisos para el operador:** `ACUERDO.md` firmado sigue diciendo "BORRADOR…
+    **Commit `f264cbd` y push** (aprobado por el operador, "Commit y push", entre las 18:55 y las 18:58; 35 archivos, escáner sobre lo preparado:
+    35 revisados, 0). B-025: con `core.autocrlf` un clon nuevo cambia la huella del acuerdo. **Después del commit, sin commit:** Gemini dio conforme la brújula v3 (`Respuesta a S-BRUJULA-03`, 19:06, 9/9
+    huellas; 3 diferencias menores, comprobadas y corregidas a las 19:30); ideas del operador en `IDEAS.md` y en el baúl:
+    B-026 (inyección dialéctica y método de ida y vuelta) y B-027 (pila de interacción humano-IA), con un diagrama cada una
+    en `diagramas/` mostrado en `BAUL.md`. **Sigue:** piloto D-001
+    (NetLogo) desde D1, cuando el operador lo diga; Kaizen de la sesión 8 pendiente. **Avisos para el operador:** `ACUERDO.md` firmado sigue diciendo "BORRADOR…
     todavía no lo firma nadie" (cambiarlo exige versión nueva y firmas); lo de N2 se resolvió alineando los documentos
     al acuerdo, sin tocarlo (4.11).
   - Las pruebas de QA siguen en `.handoff/pruebas_qa/`.
@@ -222,7 +227,7 @@ Afirmación → fuente (bloque G y acuerdo, sesión 8; acción vigente de `KAIZE
 **Dónde quedamos.** Fase 1 del gemelo de software casi completa: 15 de 17 artefactos hechos (1, 3–15 y 17; el 2,
 protocolo, en borrador v0.3; falta el 16, NetLogo); **45 de 49 criterios en PASA (92 %)**. Guía de reproducción en
 `gemelo/REPRODUCIR.md`. Bloques A, B + C y D del plan cerrados. **Desde el 2026-11-25 se trabaja en pares con QA externo
-(Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `8af460a`.
+(Gemini en Antigravity, ADR-004, `.handoff/README.md`).** Último commit: `f264cbd`.
 
 **Relevo con QA** (`.handoff/rondas/`), todas cerradas con commit:
 - 000 prueba en seco: PASA · 001 semillas y reproducibilidad: NO PASA (F-029, regresión de Claude que el revisor no vio)
@@ -321,6 +326,12 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-04 19:30 -0500
+- Gemini da conforme la brújula v3 (9/9 huellas; 3 diferencias menores, las tres ciertas, corregidas). Ideas del operador anotadas tal cual en `IDEAS.md` y en el baúl como B-026 (la inyección dialéctica y el proceso de ida y vuelta) y B-027 (la pila de interacción humano-IA), con los parientes que se encontraron en la literatura y un diagrama draw.io cada una, mostrado en `BAUL.md`. Sin commit.
+
+### 2026-12-04 18:59 -0500
+- El operador aprueba "Commit y push": `f264cbd` (estructura del bloque G, acuerdo firmado, brújula, escáner y las tres revisiones; 35 archivos, escáner sobre lo preparado: 35 revisados, 0 hallazgos). B-025 al baúl (finales de línea y huella del acuerdo). Sigue el piloto D-001 cuando el operador lo diga.
 
 ### 2026-12-04 18:54 -0500
 - Tercera pasada del revisor sobre el bloque G: NO PASA leve (P1 las huellas solo detectan hasta el paso 6; P2 puntos ciegos del escáner sin declarar; P3–P10 textos; `revision_bloque_G3.md`). Corregido con su redacción, sin otra pasada: escáner con 41 pruebas en PASA y 0 hallazgos en 609 archivos; brújula versión 3, que Gemini no ha revisado; "Dónde quedamos" al día. Sin commit: espera la aprobación del operador.

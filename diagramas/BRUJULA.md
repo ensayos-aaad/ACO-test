@@ -14,17 +14,19 @@ dice en qué paso vamos y a quién le toca. **Se pone al día cada vez que el pr
   y sobres de D7 y de la vuelta de QA, quién hace el commit, los cambios de RONDA, D5 y D6 separados y las frases de
   «para», «estado» y «retomemos».
 - Versión 3 (16:15): visto de Gemini en `07b` (N2) y sha256 de los diagramas en `02` (N11), de
-  `gemelo/docs/informes/revision_bloque_G2.md`. **Gemini no la ha revisado.**
+  `gemelo/docs/informes/revision_bloque_G2.md`. Gemini la dio conforme (`Respuesta a S-BRUJULA-03`, 2026-12-04 19:06,
+  9/9 huellas), con 3 diferencias menores corregidas a las 19:30: el Mermaid de D2, la hora de esta lista y el sobre
+  de `04-*` en `.handoff/diseno/README.md`.
 
-## Estás aquí (2026-12-04 18:54 -0500; el mismo texto está en el recuadro rojo del diagrama)
+## Estás aquí (2026-12-04 19:30 -0500; el recuadro rojo del diagrama lo resume, con la hora 18:58)
 
 1. ✅ El acuerdo 0.2 está firmado por las tres partes (`.handoff/acuerdo/FIRMAS.md`).
 2. ✅ Pasos 0.6 del acuerdo: (a) `.handoff/README.md`, (b) `GEMINI.md` y `aco-test-qa.md`, (c) `CLAUDE.md` importa el
    acuerdo.
 3. ✅ Estructura del bloque G: tres pasadas del revisor (la última, NO PASA leve) y sus correcciones (secciones
    "Corrección" de `gemelo/docs/informes/revision_bloque_G.md`, `revision_bloque_G2.md` y `revision_bloque_G3.md`).
-4. ⏳ **ESTÁS AQUÍ: tu decisión sobre el commit.**
-5. ⏳ Piloto D-001 (NetLogo): empieza en **D1**.
+4. ✅ Commit `f264cbd` y push (18:58). Gemini conforme con la brújula v3 (19:06; 3 diferencias menores corregidas).
+5. ⏳ **ESTÁS AQUÍ: piloto D-001 (NetLogo), cuando digas.** Empieza poniendo `RONDA: D-001` y sigue en **D1**.
 
 ## Respaldo en Mermaid
 
@@ -42,7 +44,7 @@ flowchart TD
   q0 -- no --> i1
   o0 --> d1[Claude: D1 preguntas de diseño]:::cl
   d1 --> o1[Operador: responde cada pregunta]:::op
-  o1 --> d2[Claude: D2 propuesta + diagramas + huella]:::cl
+  o1 --> d2[Claude: D2 propuesta + diagramas (02 lista sus sha256) + huella]:::cl
   d2 -. sobre .-> o2[Operador: anota HUELLA de 02 · TURNO: QA]:::op
   o2 -. sobre .-> d3[Gemini: D3 propuesta A CIEGAS · huella de 03]:::ge
   d3 -- huella de 03 --> o2b[Operador: anota HUELLA de 03<br/>antes de que Gemini abra 02]:::op

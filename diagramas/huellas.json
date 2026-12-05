@@ -1,7 +1,15 @@
 {
+  "drawio/B-026_flujo_inyeccion_dialectica.drawio": {
+    "fuente": "dcfb44f1f1cc69615791ef54f02c8aa59efb0f6288cca43c59925d44d5f3bb3c",
+    "png": "5a2a4d577918c5938ede63bf2973bc32ee0f480e23587fa95fa92af7dc463506"
+  },
+  "drawio/B-027_capas_pila_humano_ia.drawio": {
+    "fuente": "d65107d57a02159b7cb0e4506a95a82343dfc617a5b9c2e43e5d733a97b9a458",
+    "png": "15b946c181a7fb52d00cec8b810e1a6d9a6094e321b7e01044c46b3eed4188a8"
+  },
   "drawio/brujula_flujo_partes.drawio": {
-    "fuente": "2d1493e9db1f1663c1ea07ba34574950dbbdc383b667e20f7d7e01ae2c139b7f",
-    "png": "cf5a3208b388ebe0eb8b12e209fbaf0f90ffa659ad347907b8c4d8a433c16e1a"
+    "fuente": "3462be5dc1f5a19abb674c7896d9d6ba9ecbe35a801584123cf65b368a320f8c",
+    "png": "e21b5519babd2e75098f388b89773b50c36cf59ee775e19ec3af781089a91c5e"
   },
   "respaldo/brujula_flujo_partes.puml": {
     "fuente": "9adfe86ed9b72b227b3d6e7e0902b52bdd2b616f700dd0b5d937304c81d0bdcf",

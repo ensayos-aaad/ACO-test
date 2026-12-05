@@ -12,7 +12,8 @@ proceso: quién hace qué en cada paso, con "ESTÁS AQUÍ".
 Además, los diagramas clave llevan una versión en Mermaid dentro del `.md` que los usa (GitHub la dibuja sola).
 
 - Nombres: `<ronda o artefacto>_<tipo>_<tema>`, por ejemplo `D-001_componentes_netlogo.drawio`. Tipos: `componentes`,
-  `secuencia`, `estados`.
+  `secuencia`, `estados`, `flujo` y `capas`. Los diagramas de una entrada del baúl llevan su id
+  (`B-026_flujo_inyeccion_dialectica.drawio`) y se muestran en `BAUL.md`.
 - Cada elemento lleva su marca: **EXISTE** (archivo:línea), **NUEVO** o **POR DECIDIR**.
 - Exportar, desde la raíz, con el Python del entorno (`<python>` = `C:/Users/Usuario/anaconda3/envs/aco-gemelo/python.exe`,
   no el del PATH): `<python> -I -X utf8 diagramas/exportar.py` (solo lo que cambió) o `--todo`. Comprobar sin exportar:
