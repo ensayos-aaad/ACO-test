@@ -62,7 +62,7 @@ gantt
 
 | Tarea | Inicio plan | Fin plan | Sesiones plan | Inicio real | Fin real | Sesiones reales | Evidencia | Estado |
 |---|---|---|---|---|---|---|---|---|
-| T0 Preparación | 2026-12-07 | 2026-12-07 | 2 | | | | | NO PROBADO |
+| T0 Preparación | 2026-12-07 | 2026-12-07 | 2 | 2026-12-05 | 2026-12-05 | 0 del operador (la hizo Claude) | `ESTUDIO.md`; mapa técnico, sección 8.1 (NL-1 a NL-8) | PASA (hecha) |
 | B1 Deneubourg y la feromona | 2026-12-09 | 2026-12-23 | 21 | | | | | NO PROBADO |
 | B2 El protocolo | 2026-12-28 | 2027-01-07 | 13 | | | | | NO PROBADO |
 | B3 El agente y la madre | 2027-01-08 | 2027-01-25 | 21 | | | | | NO PROBADO |
@@ -78,7 +78,7 @@ quiz y el commit de la síntesis.
 | Indicador | Línea base (2026-12-05) | Ahora |
 |---|---|---|
 | Bloques que cumplen la compuerta | 0 de 5 | 0 de 5 |
-| Temas del mapa en Sí o A medias | 0 de 107 (más 8 temas NL sin marcar) | 0 de 107 |
+| Temas del mapa en Sí o A medias | 0 de 107 (más 8 temas NL sin marcar) | 0 de 107; los 8 temas NL, agregados en T0, sin marcar |
 
 ## 6. Versiones del plan
 

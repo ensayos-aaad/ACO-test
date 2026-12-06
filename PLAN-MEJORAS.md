@@ -227,4 +227,4 @@ la deuda técnica "ya está muy alta" (`ASSUMPTIONS.md`, 2026-12-03; B-031 del b
 - [ ] **H6. Privacidad:** a NotebookLM o a claude.ai solo van archivos del repositorio, pasados antes por
       `herramientas/revisar_privado.py`; ninguna captura de pantalla sin mirarla antes (F-041).
 
-Pendiente de definir con el operador al empezar: dónde se registran las sesiones (archivo nuevo o `KAIZEN.md`).
+Las sesiones se registran en `ESTUDIO.md` (creado en T0, 2026-12-05 22:08 -0500), que es también la única puerta del operador.

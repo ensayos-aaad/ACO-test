@@ -194,6 +194,23 @@ propósito: la celda deneubourg [7] termina en `plt.show()` y A2 de `oraculo/TOL
 matplotlib sin ventana». Solo lo importan `oraculo/comparar.py` y `oraculo/test_oraculo.py`; ningún archivo de `gemelo/`
 lo importa.
 
+## 8.1 NetLogo y el diseño D-001 (temas agregados el 2026-12-05)
+
+El mapa se hizo sobre el commit `cc92c26`, antes del artefacto 16. Estas 8 filas se agregaron en la preparación (T0) del
+bloque H (`CRONOGRAMA.md`, supuesto S6); las rutas son de `gemelo/` en el commit `68d1d42` y se citan por función, no
+por línea.
+
+| ID | Nombre | Qué es (una línea) | Dónde | Por qué se usó | Para saber más | ¿Lo entiendo? |
+|---|---|---|---|---|---|---|
+| NL-1 | NetLogo como mundo del gemelo | NetLogo tiene el mundo y el reloj: obstáculos, feromona, movimientos y evaporación viven en los patches; el `Mundo` de Python solo arma el escenario | `netlogo/aco_mundo.nlogox`; `netlogo/puente.py` (docstring) | Meta de la fase 1: demostración con NetLogo (ADR-003); criterio 16.1 | `.handoff/diseno/D-001/07-acuerdo.md`; `diagramas/png/D-001_componentes_netlogo.png` | |
+| NL-2 | Extensión `py` de NetLogo | NetLogo arranca el Python del entorno (variable `ACO_PYTHON` o campo "ruta de Python") y le pasa los datos de cada tick | `aco_mundo.nlogox` (`extensions [ py ]`, `py:setup`) | Usar `Agente` y `Madre` sin reescribirlos (D-001); criterio 16.2 | `REPRODUCIR.md` §2.9 | |
+| NL-3 | NetLogo sin ventana (BehaviorSpace) | Corre ensayos con el Java que trae NetLogo y un experimento de BehaviorSpace, sin abrir la ventana | `netlogo/correr_netlogo.py` (`_correr_experimento`, `correr`) | Decisión 4 B de D-001; en la máquina de desarrollo `JAVA_HOME` apunta a una carpeta que no existe (docstring) | `correr_netlogo.py` (docstring) | |
+| NL-4 | Adaptador `puente.py` | Clase `Puente`: un viaje por tick y uno de cierre; recibe las `PERCEPCION` y devuelve las `ACCION`, solo como bytes del protocolo validados | `netlogo/puente.py` (`Puente`, `leer_trama`) | Decisiones 1 B (no tocar `motor/simulacion.py`) y 2 A (listas de enteros); criterios 16.1 y 16.3 | `diagramas/png/D-001_secuencia_acordada.png`; Ing-8, Ing-9 | |
+| NL-5 | Paridad idéntica con el gemelo | Compara con `==`, tick a tick, NetLogo y el gemelo determinista en 70 casos, más los bytes de cada `PERCEPCION` y una tabla de reglas | `netlogo/comparar_paridad.py` (`comparar_caso`, `diferencia_de_reglas`) | Criterio 16.4; H1 y H2 de `docs/informes/revision_netlogo.md`; opción A del operador | `docs/informes/evidencia_netlogo.md`; `diagramas/png/D-001_flujo_paridad.png` | |
+| NL-6 | Mutantes de la paridad | 5 cambios hechos a propósito en el modelo (redondeo, evaporar antes, cortar esquinas, otro orden de las acciones, vecina sin bits); la paridad debe fallar con cada uno | `netlogo/mutantes_paridad.py` (`MUTANTES`) | Criterio 16.4 | Ing-19 | |
+| NL-7 | Tope de aviso de 10 ms por tick | Mide los ms de cada tick y cuenta los que pasan de 10 ms; señala, no reprueba | `aco_mundo.nlogox` (`tope-ms`, `lentos`); `correr_netlogo.py` (`TOPE_MS`) | Decisión 3 (A + B) de D-001; criterio 16.5 | `docs/informes/medidas_netlogo/` | |
+| NL-8 | Método de diseño D-001 | Ronda de diseño antes del código: preguntas, propuestas de Claude y Gemini a ciegas con huella sha256 (detecta cambios posteriores; no prueba que se escribió a ciegas, L2), críticas, revisión de hechos y acuerdo | `.handoff/diseno/D-001/`; `.handoff/diseno/README.md` | Bloque G (decisión L), piloto aprobado por el operador en D8 | `diagramas/BRUJULA.md`; B-028 del baúl | |
+
 ## 9. Conteo (línea base de la deuda técnica)
 
 | Sección | Filas | No | A medias |
@@ -205,6 +222,7 @@ lo importa.
 | 7. Herramientas del proceso | 7 | 7 | 0 |
 | 8. Deuda técnica ya visible | 13 | 13 | 0 |
 | **Total** | **107** | **107** | **0** |
+| 8.1 NetLogo y el diseño D-001 (agregada después de la línea base) | 8 | sin marcar | sin marcar |
 
 Fecha del conteo: 2026-12-05 17:22 -0500 (H1 del bloque H de `PLAN-MEJORAS.md`). Las 107 filas en **No**, por decisión del
 operador, con sus palabras: "Rellena No, estoy en deuda tecnica, demasiada informacion y por ahora solo opera la fe". Repetirlo más adelante con la misma tabla.
