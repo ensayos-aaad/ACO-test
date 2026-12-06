@@ -18,13 +18,58 @@ El punto 4 **agrega un punto a los 3 de `PROMPT-ZERO.md` §4**: es un cambio de 
 **aprobado por el operador** el 2026-12-02 a las 23:18 -0500.
 
 **Corte entre sesiones** (por la fecha y hora de cada registro): S0 = 2026-11-16 hasta las 20:31; S1 = 2026-11-16 desde las
-20:50; S2 = 2026-11-17; S3 = 2026-11-18; S4 = 2026-11-19 y 2026-11-20; S5 = 2026-11-25; S6 = 2026-12-02; S7 = 2026-12-03. Por eso F-010 y
+20:50; S2 = 2026-11-17; S3 = 2026-11-18; S4 = 2026-11-19 y 2026-11-20; S5 = 2026-11-25; S6 = 2026-12-02; S7 = 2026-12-03; S8 = 2026-12-04 y 2026-12-05. Por eso F-010 y
 F-011 (21:27) van en la S1, aunque `CHANGELOG.md` pone el artefacto 7 en la S2, la del commit.
 
 La clasificación de las fallas por tipo (sección final) es de la orquestadora (Claude) y es discutible; cada F-xxx está en
 `FAILURES.md` con su detalle.
 
 ---
+
+## Sesión 8 — 2026-12-04 y 2026-12-05 (hecha al cierre, 2026-12-05)
+
+1. **Qué funcionó**
+   - El método de diseño del bloque G se probó en un caso real: la ronda D-001 (NetLogo) llegó al acuerdo con propuestas
+     a ciegas y huellas, y el código del artefacto 16 salió de ese acuerdo (`.handoff/diseno/D-001/`).
+   - El revisor frenó antes del commit un defecto grave: la paridad con NetLogo no veía los bits `ocupada` y `nido` de la
+     `PERCEPCION` (H1 de `revision_netlogo.md`).
+   - Los mutantes del revisor encontraron 4 pruebas nuevas que no detectaban su defecto (m5 a m8 de `revision_r011.md`);
+     se corrigieron antes de entregar a QA. La ronda 011 de QA dio PASA con 0 hallazgos (`011-reporte_qa.md`).
+   - El acuerdo de trabajo quedó firmado por las tres partes (`.handoff/acuerdo/FIRMAS.md`).
+   - Cuando el operador declaró la deuda técnica, el trabajo paró y se planeó cómo pagarla antes del hardware: bloque H,
+     compuerta y `CRONOGRAMA.md`.
+2. **Qué falló**
+   - Tres hallazgos de código escaparon al commit `50f03b7` y los encontró QA (F-040): 0 ticks por línea de comandos (H2),
+     `go` antes de `setup` (H3) e igualdad exacta de flotantes en la tabla de `q4` (H4). H4 lo introdujo una corrección
+     (N2 de la segunda pasada del revisor).
+   - En el bloque G, una corrección introdujo una frase falsa: "la huella de 03 prueba la propuesta a ciegas" (N1 de
+     `revision_bloque_G2.md`). Al corregirla, la frase de al lado afirmó de más (P1 de `revision_bloque_G3.md`). Hicieron
+     falta tres pasadas del revisor.
+   - Una captura de pantalla recogió una ventana privada del operador (F-041). No entró en git.
+   - No se dio el resumen de 5 líneas al abrir la sesión (F-004 otra vez).
+   - Varias horas se escribieron sin consultar `date` y se corrigieron antes de guardar (la última, 17:20 por 17:18 el
+     2026-12-05).
+   - La suspensión del equipo cortó una corrida de mutantes (12:56 a 14:39); hubo que repetirla.
+3. **Qué cambiar**
+   - **Acción para la sesión 9:** toda corrección que toque una comparación numérica o un rango se prueba también con
+     valores distintos de los que usan los YAML y las pruebas existentes (lección de H4). Se comprueba contando, en la
+     sesión 9, las regresiones por corrección que encuentren el revisor o QA.
+   - El primer mensaje de cada sesión es el resumen de 5 líneas (F-004).
+   - Bloque H: plan contra real cada viernes en `CRONOGRAMA.md`. El primero es el 2026-12-11.
+4. **¿Se sostuvo lo anterior?**
+   - Tabla que separa cifras de mecanismos (acción de la sesión 7): **En parte.** Se aplicó, pero el revisor encontró 3
+     mecanismos no sostenidos: N1, P1 y H-F (`revision_r011.md`: la prueba fallaba por un nombre ausente, no por la
+     pausa). QA no encontró ninguno.
+   - Mutantes antes del revisor: **En parte.** Las pruebas nuevas de la ronda 011 se corrieron contra el código de
+     `50f03b7`, pero los mutantes del revisor encontraron 4 que sobrevivían.
+   - Casos límite 0, 1 y el último antes de QA: **No.** El caso de 0 ticks por línea de comandos lo encontró QA (H2).
+   - Bucles de prueba con tope desde que se escriben: **Sin dato** (no se midió).
+   - Horas con `date` (F-006): **En parte.** Las horas guardadas salen de `date`, pero hubo estimaciones corregidas antes de
+     guardar.
+   - Indicadores: (1) mecanismos o afirmaciones de más detectados: 3 del revisor (N1, P1, H-F), además de los textos leves
+     de las tres pasadas del bloque G; ninguno de QA. (2) Regresiones introducidas por una corrección: 2 (N1; H4 de QA 010).
+     (3) Fallas que escaparon a un commit: 3 (H2, H3 y H4 de QA 010, en `50f03b7`). (4) Recurrencias de lecciones escritas:
+     F-004, F-006, F-029 (una corrección que introduce un defecto) y F-034 (caso límite).
 
 ## Sesión 7 — 2026-12-03 (hecha al cierre)
 
@@ -209,14 +254,14 @@ por eso F-021 aparece en la S3 aunque sus afirmaciones son de la S1 y la S2). Un
 incluye los registros que son solo resultados de experimentos (F-009, F-010, F-012, F-014, F-015, F-018, F-024). F-013,
 F-017, F-019, F-022 y F-026 son resultados que además registran una falla; cuentan solo por esa falla.
 
-| Tipo | S0 | S1 | S2 | S3 | S4 | S5 | S6 | S7 | Registros |
-|---|---|---|---|---|---|---|---|---|---|
-| Afirmar más de lo que el dato sostiene (en texto o deducido sin medir) | | | | 1 | 1 | 3 | 4 | 2 | F-021, F-028, F-030, F-031, F-032, F-033, F-034, F-035, F-036 (primera versión de este archivo), F-037 (2), F-038 (el mapa). Los 5 textos leves de `revision_r007.md` (H-B a H-F) no tienen registro propio y no se cuentan |
-| Una corrección introduce un defecto nuevo | | | 1 | | 1 | 1 | 1 | | F-016, F-025, F-029, F-034 |
-| Defecto de código (no regresión) | | 1 | 3 | 3 | 1 | 1 | 1 | 2 | F-011, F-013, F-016, F-017, F-020, F-022, F-023, F-026, F-031, F-033, F-037 (1), F-039 |
-| Paso del método omitido o hecho a ojo | 3 | | 1 | | 2 | | 1 | 1 | F-004, F-006, F-007, F-019, F-026 (hora estimada), F-028 (punto 6), F-036, F-038 (tolerancias sin versión nueva tras J3; I10 sin registro de aplazamiento; ambos de sesiones anteriores, detectados en la S7). Las horas estimadas de la S6 están anotadas en `CLAUDE.md`, y las de la S7 se corrigieron antes de guardar; sin registro propio, no se cuentan |
-| Entorno o intérprete | 3 | 1 | | | 1 | | | | F-002, F-003, F-005, F-008, F-027 (F-003 y F-005 son el mismo hecho) |
-| Referencia incompleta | 1 | | | | | | | | F-001 |
+| Tipo | S0 | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | Registros |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Afirmar más de lo que el dato sostiene (en texto o deducido sin medir) | | | | 1 | 1 | 3 | 4 | 2 | | F-021, F-028, F-030, F-031, F-032, F-033, F-034, F-035, F-036 (primera versión de este archivo), F-037 (2), F-038 (el mapa). Los 5 textos leves de `revision_r007.md` (H-B a H-F) no tienen registro propio y no se cuentan |
+| Una corrección introduce un defecto nuevo | | | 1 | | 1 | 1 | 1 | | 1 | F-016, F-025, F-029, F-034; F-040 (H4) |
+| Defecto de código (no regresión) | | 1 | 3 | 3 | 1 | 1 | 1 | 2 | 1 | F-011, F-013, F-016, F-017, F-020, F-022, F-023, F-026, F-031, F-033, F-037 (1), F-039, F-040 (H2, H3) |
+| Paso del método omitido o hecho a ojo | 3 | | 1 | | 2 | | 1 | 1 | 1 | F-004, F-006, F-007, F-019, F-026 (hora estimada), F-028 (punto 6), F-036, F-038 (tolerancias sin versión nueva tras J3; I10 sin registro de aplazamiento; ambos de sesiones anteriores, detectados en la S7). Las horas estimadas de la S6 están anotadas en `CLAUDE.md`, y las de la S7 se corrigieron antes de guardar; sin registro propio, no se cuentan. S8: F-041 (captura sin comprobar qué ventana se veía) |
+| Entorno o intérprete | 3 | 1 | | | 1 | | | | | F-002, F-003, F-005, F-008, F-027 (F-003 y F-005 son el mismo hecho) |
+| Referencia incompleta | 1 | | | | | | | | | F-001 |
 
 **Lectura:**
 - **Los registros con afirmaciones de más no bajan** (3 y 4 en las dos últimas sesiones). El conteo es por registro y por
@@ -233,6 +278,8 @@ F-017, F-019, F-022 y F-026 son resultados que además registran una falla; cuen
   produce Claude.
 - **Las fallas de entorno bajan tras la S0** (3 en la S0, 1 en la S1, 1 en la S4 y ninguna después); **las de método
   omitido no desaparecen:** reaparecen en la S2 (F-019), la S4 (F-026 y F-028 punto 6) y la S6 (F-036, el propio Kaizen).
+- **S8:** vuelve una regresión por corrección (F-040, H4) y escapan a un commit tres defectos de código que encontró QA.
+  Las afirmaciones de más del revisor (N1, P1, H-F) no tienen registro propio y no se cuentan en la tabla.
 - **Desde la S3, 8 de los 9 registros de defectos de código y regresiones (F-022, F-023, F-025, F-026, F-029, F-031,
   F-033, F-034) los detectó alguien distinto de quien los hizo antes de cerrar el bloque;** F-020 apareció dos sesiones
   después.

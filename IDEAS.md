@@ -137,4 +137,5 @@ conversación una estrategia; el operador la aprobó ("Sí, así") y quedó como
 > donde se pueda realizar un proceso de vigilancia tecnologica, un estudio del estado del arte y reporte tecnico que de
 > alguna manera sea organizado y con referencias relacionadas para sustentar."
 
-→ Qué pasó: dicha el 2026-12-05 21:07 -0500. Claude propuso en la conversación una estrategia (pendiente de la aprobación del operador).
+→ Qué pasó: dicha el 2026-12-05 21:07 -0500. Claude propuso en la conversación una estrategia; el operador eligió (21:17)
+que vaya dentro del bloque H como H2 (`PLAN-MEJORAS.md`).

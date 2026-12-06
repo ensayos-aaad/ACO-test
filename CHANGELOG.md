@@ -29,8 +29,17 @@
   Artefacto 16 cerrado.
 - Idea del operador (`IDEAS.md`, 2026-12-05): ponerse al día con la deuda técnica antes del hardware. Aprobada como
   **bloque H** de `PLAN-MEJORAS.md` (línea base con el mapa técnico, compuerta, 5 bloques, quizzes de Gemini).
+- **Bloque H en marcha:** H1 hecho (107 de 107 temas del mapa en No, decisión del operador); H2 hecho: la estrategia es
+  formalizar (estado del arte, vigilancia tecnológica y reporte técnico) dentro del H, con compuerta por bloque (quiz
+  ≥ 80 %, temas en Sí o A medias, síntesis con referencias comprobadas).
+- `CRONOGRAMA.md` v0, aprobado por el operador: Gantt en Mermaid, plan contra real, 10 sesiones por semana, sin festivos;
+  118 sesiones, compuerta prevista el 2027-03-09.
+- `.handoff/plantillas/prompt_gemini_estudio.md`: paso 0 para Antigravity (paquete de fuentes fuera del repositorio) y
+  prompt para NotebookLM u otra herramienta de Gemini (quizzes, tarjetas, mapa mental, hoja de avance, vigilancia).
+- En claude.ai (privados del operador): documento de estrategia, tablero de avance y pizarra.
+- `GEMINI.md` apunta al bloque H.
 ### Pendiente
-- Bloque H: H1 (el operador marca el mapa técnico) y H2 (umbral de la compuerta).
+- T0 del cronograma (2026-12-07): `ESTUDIO.md` y los temas NL-1 a NL-8 en el mapa; luego el bloque 1.
 
 ## [Sesión 7] — 2026-12-03 (Claude Opus 5.5 con su equipo de agentes y Gemini como QA externo)
 ### Añadido

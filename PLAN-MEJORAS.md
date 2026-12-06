@@ -196,9 +196,22 @@ la deuda técnica "ya está muy alta" (`ASSUMPTIONS.md`, 2026-12-03; B-031 del b
       (107 filas: Sí / A medias / No). Claude cuenta el resultado; es el número de partida.
       **Hecho (2026-12-05 17:22 -0500): 107 de 107 en No** (decisión del operador: "por ahora solo opera la fe";
       conteo en la sección 9 del mapa).
-- [ ] **H2. Compuerta declarada antes de empezar** (la fija el operador; propuesta: quiz de cada bloque ≥ 80 % y las
+- [x] **H2. Compuerta declarada antes de empezar** (la fija el operador; propuesta: quiz de cada bloque ≥ 80 % y las
       filas del mapa que tocan el hardware en "Sí" o "A medias"). Hasta cumplirla, B1–B5 no se deciden.
       **Pendiente (operador, 2026-12-05 17:24 -0500, en vez de fijar el umbral):** «Definir estrategia de mejora para resolver el grave problema de deuda tecnica del operador».
+      **Decisión del operador (2026-12-05 21:17 -0500, opción A): la estrategia es una formalización dentro del H.**
+      Cada bloque de H3 se estudia como una pregunta de investigación (idea del operador en `IDEAS.md`, 21:07):
+      1. pregunta; 2. protocolo de búsqueda declarado antes de buscar (bases, cadenas, criterios de inclusión);
+      3. búsqueda por bola de nieve y una ficha por fuente, que lee el operador; 4. síntesis en el reporte técnico;
+      5. vigilancia tecnológica continua (alertas y boletín mensual). Métodos de partida, citados de memoria y sin
+      comprobar: revisión sistemática de Kitchenham y Charters (2007), bola de nieve de Wohlin (2014), norma
+      UNE 166006:2018; referencias en BibTeX (Zotero). **Regla:** ninguna referencia entra sin su DOI o enlace
+      comprobado (el revisor lo comprueba; F-028). El mapa técnico se vuelve a contar al cerrar cada pregunta.
+      El hardware espera a que termine el estudio de los 5 bloques. Borrador con inventario, tablero y pizarra en
+      claude.ai (privados del operador).
+      **Umbral fijado por el operador (2026-12-05 21:18 -0500), por cada uno de los 5 bloques:** quiz de Gemini ≥ 80 %, los temas
+      del mapa técnico de ese bloque en Sí o A medias, y su síntesis escrita con referencias comprobadas por el revisor.
+      El hardware (B1–B5) se desbloquea cuando los 5 bloques lo cumplen.
 - [ ] **H3. Bloques**, en el orden en que los necesita el hardware; cada uno es una sesión de pair programming invertido
       (el operador maneja, la IA navega):
   1. El modelo de Deneubourg y la feromona → B5.
@@ -214,5 +227,4 @@ la deuda técnica "ya está muy alta" (`ASSUMPTIONS.md`, 2026-12-03; B-031 del b
 - [ ] **H6. Privacidad:** a NotebookLM o a claude.ai solo van archivos del repositorio, pasados antes por
       `herramientas/revisar_privado.py`; ninguna captura de pantalla sin mirarla antes (F-041).
 
-Pendiente de definir con el operador al empezar: dónde se registran las sesiones (archivo nuevo o `KAIZEN.md`) y el
-umbral exacto de H2.
+Pendiente de definir con el operador al empezar: dónde se registran las sesiones (archivo nuevo o `KAIZEN.md`).

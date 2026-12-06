@@ -2,8 +2,8 @@
 
 TURNO: DESARROLLO
 RONDA: 011
-PASO: ronda 011 de QA PASA (0 hallazgos; 247 pruebas de QA, reproducidas por Claude a las 17:18); artefacto 16 cerrado; registros al día, sin commit
-TE TOCA HACER: aprobar (o no) el commit del cierre de la ronda 011 y del bloque H.
+PASO: bloque H preparado (2026-12-05 21:38 -0500): compuerta fijada, CRONOGRAMA.md v0 aprobado, prompt de estudio para Gemini con paso 0; commit y push aprobados ("Procede")
+TE TOCA HACER: darle a Antigravity el paso 0 de .handoff/plantillas/prompt_gemini_estudio.md con los valores del bloque 1.
 HUELLA: D-001 02=5464a432703271bf9180c429f08691adad3f1f9dfc7ee1a0212db82ec16ad3e4 03=11a6c074556486e60e2e887fc2ac7298ae0813d1eb0f8054920cd72fa9a4df62
 
 <!-- TURNO, RONDA y HUELLA: solo el operador (acuerdo, sección 3). Valores de TURNO: DESARROLLO | QA | OPERADOR.
