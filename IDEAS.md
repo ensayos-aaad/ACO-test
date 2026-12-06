@@ -131,3 +131,10 @@ anotó en el baúl como B-026.
 
 → Qué pasó: dicha en turno de QA (ronda 011), 2026-12-05 16:14 -0500; anotada al volver el turno (17:18). Claude propuso en la
 conversación una estrategia; el operador la aprobó ("Sí, así") y quedó como bloque H de `PLAN-MEJORAS.md`.
+
+### 2026-12-05 — Formalizar: vigilancia tecnológica, estado del arte y reporte técnico
+> "Vamos a enfocarnos en la reduccion de la deuda tecnica y por ahi derecho a pensar en una estrategia de formalizacion
+> donde se pueda realizar un proceso de vigilancia tecnologica, un estudio del estado del arte y reporte tecnico que de
+> alguna manera sea organizado y con referencias relacionadas para sustentar."
+
+→ Qué pasó: dicha el 2026-12-05 21:07 -0500. Claude propuso en la conversación una estrategia (pendiente de la aprobación del operador).
