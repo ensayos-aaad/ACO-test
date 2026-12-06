@@ -79,4 +79,19 @@ Orden de `CRONOGRAMA.md` (sección 2). Primero se ve algo; el protocolo de búsq
 
 | Fecha | Sesión | Tema | Qué se hizo | Quiz | Quedó flojo | Commit |
 |---|---|---|---|---|---|---|
-| 2026-12-05 | T0 | Preparación | Claude: este archivo y los temas NL-1 a NL-8 en el mapa (sección 8.1). Gemini: paquete de fuentes del bloque 1 (huellas comprobadas por Claude) y cuaderno en NotebookLM (en curso) | — | — | el de T0 |
+| 2026-12-05 | T0 | Preparación | Claude: este archivo y los temas NL-1 a NL-8 en el mapa (sección 8.1). Gemini: paquete de fuentes del bloque 1 (huellas comprobadas por Claude) y, según su entrega (pegada por el operador en el chat; Claude la leyó a las 22:19), las 7 piezas del bloque 1 (cuaderno, 51 preguntas de sesión, quiz del bloque de 12 con clave aparte, 17 tarjetas, mapa mental, hoja de avance, 4 alertas). Los enlaces son privados del operador: **Claude no los vio**; quiz del bloque NO PROBADO; audio no generado | — | — | el de T0 |
+
+---
+
+## Referencias del bloque 1 (comprobadas por Claude en Crossref)
+
+Las 4 que Gemini citó desde las fuentes del bloque y dejó "sin comprobar". Comprobados los metadatos, no el texto.
+
+| Referencia | DOI | Comprobada |
+|---|---|---|
+| Goss, S.; Aron, S.; Deneubourg, J. L.; Pasteels, J. M. (1989). *Self-organized shortcuts in the Argentine ant.* Naturwissenschaften, 76(12), 579–581 | https://doi.org/10.1007/BF00462870 | 2026-12-05 22:19 |
+| Deneubourg, J.-L.; Aron, S.; Goss, S.; Pasteels, J. M. (1990). *The self-organizing exploratory pattern of the argentine ant.* Journal of Insect Behavior, 3(2), 159–168 | https://doi.org/10.1007/BF01417909 | 2026-12-05 (antes, ficha Dom-1) |
+| Dorigo, M.; Stützle, T. (2004). *Ant Colony Optimization.* The MIT Press (monografía; ISBN electrónico 9780262256032) | https://doi.org/10.7551/mitpress/1290.001.0001 | 2026-12-05 22:19 |
+| Grassé, P.-P. (1959). *La reconstruction du nid et les coordinations interindividuelles chez Bellicositermes natalensis et Cubitermes sp. La théorie de la stigmergie…* Insectes Sociaux, 6(1), 41–80 | https://doi.org/10.1007/BF02223791 | 2026-12-05 22:19 |
+
+Para la compuerta, el revisor las vuelve a comprobar en la síntesis del bloque.
