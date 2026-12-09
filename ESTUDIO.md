@@ -8,7 +8,10 @@ mapa técnico (`gemelo/docs/divulgacion/08_mapa_tecnico.md`). Lo prepara Claude;
 2. Corre lo de "Para ver" y mira lo que pasa (unos 5 minutos).
 3. Lee la ficha (5 líneas). Si algo no se entiende, se pregunta en el chat.
 4. Haz el quiz de sesión en el cuaderno de NotebookLM del bloque (Gemini).
-5. Al cerrar, Claude anota la sesión en el registro y tú apruebas el commit.
+5. Marca la sesión en el tablero de rutina de claude.ai (privado del operador; decidido el 2026-12-08). Es una vista
+   cómoda: lo que manda es este archivo.
+6. Al cerrar, Claude anota la sesión en el registro y tú apruebas el commit. En el corte de cada viernes, Claude
+   compara tus marcas del tablero con este registro.
 
 Palabra de freno: **"pausa"**. Se para, se anota dónde quedamos y no se acumula nada.
 
@@ -40,7 +43,7 @@ vueltas con depósito antes de quedarse.
 | **Qué es** | Nido y comida unidos por dos ramas; la colonia acaba usando una (mapa técnico, Dom-1). |
 | **Por qué lo usamos** | Para validar el gemelo contra los notebooks de la referencia (decisión C3). |
 | **Dónde está** | `gemelo/aco_gemelo/mundo/escenarios.py`, función `puente_doble()`; `gemelo/configs/puente_doble.yaml`; notebooks en `referencia/ACO/experimento_doble-puente/`. |
-| **Fuente** | Deneubourg, J.-L.; Aron, S.; Goss, S.; Pasteels, J. M. (1990). *The self-organizing exploratory pattern of the argentine ant.* Journal of Insect Behavior, 3(2), 159–168. https://doi.org/10.1007/BF01417909 — **metadatos comprobados** en Crossref el 2026-12-05; el texto no se leyó (Springer pide inicio de sesión). |
+| **Fuente** | R-002: Deneubourg, J.-L.; Aron, S.; Goss, S.; Pasteels, J. M. (1990). *The self-organizing exploratory pattern of the argentine ant.* Journal of Insect Behavior, 3(2), 159–168. https://doi.org/10.1007/BF01417909 — **metadatos comprobados** en Crossref el 2026-12-05; el texto no se leyó (Springer pide inicio de sesión). |
 | **Pregunta para llevarte** | Si las dos ramas fueran iguales, ¿cuál elegiría la colonia? (Es el tema de la sesión 4, Dom-3.) |
 
 ---
@@ -84,6 +87,8 @@ Orden de `CRONOGRAMA.md` (sección 2). Primero se ve algo; el protocolo de búsq
 ---
 
 ## Referencias del bloque 1 (comprobadas por Claude en Crossref)
+
+Desde el 2026-12-08 las fichas viven en `bibliografia/BIBLIOGRAFIA.md` (R-001 a R-004, con lo que sostienen en el código); esta tabla queda como registro de la comprobación.
 
 Las 4 que Gemini citó desde las fuentes del bloque y dejó "sin comprobar". Comprobados los metadatos, no el texto.
 

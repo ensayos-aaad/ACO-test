@@ -58,6 +58,7 @@ colonia de agentes y una "madre" en el edge) que extiende ese método.
 | `PLAN-MEJORAS.md` | Plan de correcciones y mejoras: bloques A–E (análisis de Gemini), F (visores, cerrado) y G (método de diseño, en piloto) |
 | `CRONOGRAMA.md`  | Cronograma auditable del bloque H (Gantt en Mermaid, plan contra real, versiones congeladas) |
 | `ESTUDIO.md`     | La única puerta del operador en el bloque H: qué toca hoy, ficha, plan del bloque y registro de sesiones |
+| `bibliografia/`  | Fuentes externas: `BIBLIOGRAFIA.md` (fichas R-NNN con DOI comprobado y lo que sostienen en el código), `biblio.bib`; los PDF van en `pdf/`, fuera de git |
 | `.handoff/`       | Relevo Desarrollo ↔ QA (Gemini): `README.md` (reglamento), `ESTADO.md` (turno), `rondas/`, `pruebas_qa/`, `plantillas/` (ADR-004); `diseno/` (rondas de diseño D-NNN, piloto), `BITACORA-SESION.md` (señal `uso N`), **`ACUERDO.md`** (acuerdo de trabajo firmado por las tres partes) y `acuerdo/` (objeciones, cambios y `FIRMAS.md`) |
 | `.claude/agents/` | Agentes del equipo: `revisor` (solo lee), `experimentador` (experimentos y docs), `divulgador` (textos para no especialistas) |
 | `otras/`          | Trabajo de terceros: `gemini/` (Gemini, en la nube) y su análisis `ANALISIS-gemini-artefacto9.md` |
@@ -334,6 +335,9 @@ sesión empieza con el resumen de 5 líneas (PROMPT-ZERO §6). El modelo en uso 
 - Mantener actualizada la sección "Estado actual" cuando cambie la estructura del proyecto.
 
 ## Historial
+
+### 2026-12-08 20:56 -0500
+- El tablero de claude.ai pasa a ser la página de rutina del operador (sesiones con casilla, atrasadas, racha; elegido por el operador). Carpeta nueva `bibliografia/` aprobada ("procede"): fichas R-001 a R-004 con DOI comprobado y su vínculo con el código; los PDF quedan fuera de git. Sin commit.
 
 ### 2026-12-05 22:08 -0500
 - T0 del cronograma, adelantado a pedido del operador: `ESTUDIO.md` y temas NL-1 a NL-8 en el mapa técnico. Paquete de fuentes del bloque 1 (Gemini en Antigravity) comprobado: 11 de 11 huellas coinciden con `68d1d42` (con finales CRLF, B-025). Sin commit.
